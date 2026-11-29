@@ -67,7 +67,7 @@ jobs:
       - name: Save what was published
         if: always()
         run: |
-          if ! git diff --quiet clients/; then
+          if [ -n "$(git status --porcelain clients/)" ]; then
             git config user.name "zinai-publisher"
             git config user.email "zinai-publisher@users.noreply.github.com"
             git add clients/
