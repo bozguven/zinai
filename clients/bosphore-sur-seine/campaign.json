@@ -5,20 +5,22 @@
   "event": {
     "n": 2,
     "name": "Bosphore sur Seine #2",
-    "name_note": "Nom provisoire (Bertuğ, 29 nov.)",
+    "name_note": "Même nom, « #2 » en interne",
     "date": "2026-12-19",
     "weekday_fr": "samedi",
-    "venue": "[À CONFIRMER]",
-    "city": "[À CONFIRMER]",
+    "venue": "Nanna, Port de Montebello (75005), face à Notre-Dame",
+    "city": "Paris",
     "tickets": "[À CONFIRMER]",
-    "lineup": "[À CONFIRMER]"
+    "lineup": "NETAM · Ruşan Filiztek · QOSER · Friends · & poésie · Baazar (pop-up)",
+    "hours": "19h → 2h",
+    "theme": "solstice d'hiver"
   },
   "strategy": {
-    "title": "Stratégie #2 · du 30 novembre au 19 décembre",
+    "title": "Stratégie #2 · du 30 novembre au 19 décembre · Nanna",
     "summary": [
-      "La #1 a affiché complet : c'est notre meilleur argument. Les trois semaines qui viennent reposent sur une idée simple : transformer les 150 personnes du 27 novembre (et celles restées sur le quai) en premiers acheteurs de la #2.",
-      "Le lieu et les billets ne sont pas encore prêts. On n'attend pas : on annonce la date tout de suite et on fait s'inscrire les gens (pré-inscription Shotgun). Le jour où le lieu est confirmé, l'ouverture des ventes devient un événement en soi, avec un tarif réservé à celles et ceux qui étaient là.",
-      "Vidéo d'abord : les photos et vidéos du 27 deviennent la preuve. « Ce que vous avez manqué » vend mieux qu'une affiche."
+      "La #1 a affiché complet : c'est notre meilleur argument. On transforme les 150 personnes du 27 novembre (et celles restées sur le quai) en premiers acheteurs de la #2.",
+      "Le lieu est connu : Nanna, face à Notre-Dame, de 19h à 2h, autour du solstice (musiques, poésie, Baazar). On annonce dès que l'affiche est prête, puis on publie tous les jours jusqu'au 19 : une vidéo par jour, des stories chaque jour.",
+      "Pas de doublon : l'équipe publie aussi sur @birkleyn_sound. ZinAI lit le compte avant chaque publication et ne reposte jamais ce qui y est déjà."
     ],
     "phases": [
       {
@@ -33,46 +35,34 @@
         ]
       },
       {
-        "name": "2 · Gardez la date",
-        "dates": "1 → 6 déc.",
-        "goal": "Faire s'inscrire un maximum de personnes avant l'ouverture des ventes.",
+        "name": "2 · Annonce",
+        "dates": "1 → 3 déc.",
+        "goal": "Annoncer Nanna, le 19 et la programmation, ouvrir les ventes.",
         "actions": [
-          "Événement #2 publié sur Shotgun en pré-inscription (public) : Shotgun envoie une notification à nos abonnés et à ceux des artistes de la programmation",
-          "Site web : bandeau « #1 complet · merci » + « 19.12 · inscrivez-vous »",
-          "Reel « aftermovie » dès que les vidéos arrivent, puis le Reel « Gardez le 19 décembre »",
-          "Story avec sticker compte à rebours « 19.12 » + lien de pré-inscription"
+          "Shotgun : événement public, artistes ajoutés (notification aux abonnés)",
+          "Email aux acheteurs du 27",
+          "Annonce avec l'affiche de leur graphiste et leur texte, en collaboration avec les artistes et Nanna"
         ]
       },
       {
-        "name": "3 · Le lieu, la programmation, les billets",
-        "dates": "dès que le lieu est confirmé (idéalement ≤ 6 déc.)",
-        "goal": "Vendre la moitié de la jauge en 48 h, auprès des inscrits.",
+        "name": "3 · Rythme quotidien",
+        "dates": "4 → 16 déc.",
+        "goal": "Une vidéo par jour, des stories chaque jour : jamais plus de 24 h de silence.",
         "actions": [
-          "Veille : story « Billets demain, 12h »",
-          "Jour J : Reel d'annonce + carrousel programmation + notification Shotgun + email aux inscrits",
-          "Premier tarif réservé aux abonnés Shotgun et aux inscrits (24–48 h)",
-          "Artistes en collaboration sur l'annonce (leurs abonnés la voient)"
+          "« Ce que vous avez manqué » : les moments du 27",
+          "Un Reel par artiste (NETAM, Ruşan, QOSER, la poésie) et un pour le Baazar",
+          "Nanna et le solstice : le lieu comme personnage",
+          "Partenaires et publicité de relance dès l'ouverture des ventes"
         ]
       },
       {
-        "name": "4 · Vendre",
-        "dates": "jusqu'au 16 déc.",
-        "goal": "Remplir le reste, avec une vidéo par jour.",
-        "actions": [
-          "Un Reel par jour : moments du 27 (live, hybrid set, minuit avec Eliyo, la foule), puis répétitions de la #2",
-          "Partenaires : associations et anciens des lycées francophones d'Istanbul, pages culture turque à Paris (repartage, code ou places)",
-          "Publicité Meta de relance (~50–60 €) : personnes ayant vu nos vidéos ou interagi avec nos comptes, Paris",
-          "Changement de tarif annoncé à l'avance (« les Early Birds ferment dimanche »)"
-        ]
-      },
-      {
-        "name": "5 · Derniers jours",
+        "name": "4 · Les derniers jours",
         "dates": "17 → 19 déc.",
-        "goal": "Les derniers billets, et préparer la #3.",
+        "goal": "Les dernières places.",
         "actions": [
-          "Stories J-2, J-1, « Ce soir »",
-          "Email « dernières places » aux inscrits qui n'ont pas acheté",
-          "Le 19 au soir : stories en direct (la soirée vend la suivante)"
+          "Stories J-2, J-1, Ce soir + un Reel par jour",
+          "Email « dernières places »",
+          "Le 19 : stories en direct"
         ]
       }
     ],
@@ -92,12 +82,11 @@
   "decisions": {
     "title_open": "À confirmer par Ali et Ruşan",
     "items": [
-      "Le nom de la soirée : « Bosphore sur Seine #2 » ou autre (si le lieu n'est pas sur la Seine) ?",
-      "Ville, lieu, horaires, jauge.",
-      "Programmation et horaires des sets.",
-      "Prix et paliers des billets ; tarif réservé aux abonnés / aux présents du 27 ?",
-      "Peut-on annoncer publiquement la date du 19 décembre dès maintenant ?",
-      "Les photos du 27 : qui les a prises (crédit photographe) et peut-on toutes les publier ?"
+      "Qui sont NETAM et QOSER (bios, photos, comptes Instagram) ? Horaires des sets ?",
+      "Qui lit la poésie ? Quels créateurs au Baazar ?",
+      "Prix et paliers des billets ; un avantage pour les acheteurs du 27 ?",
+      "Qui publie l'annonce avec l'affiche : l'équipe ou ZinAI ? (pour éviter les doublons)",
+      "Crédit du photographe du 27 ; peut-on publier toutes les photos ?"
     ]
   },
   "items": [
@@ -108,17 +97,18 @@
       "channel": "instagram",
       "format": "carousel",
       "mode": "auto",
-      "title": "Carrousel « Merci » : les photos du 27 novembre, « identifiez-vous », et la suite",
-      "caption_fr": "Vendredi, Istanbul a remonté la Seine et la péniche était pleine.\nMerci d'avoir fait la traversée avec nous. Retrouvez-vous sur les photos et identifiez-vous.\n\nLa suite : samedi 19 décembre [À CONFIRMER : annonce publique]. Lieu bientôt annoncé.\n\nPhotos : [À CONFIRMER : crédit photographe]",
-      "visuals": [],
+      "title": "Carrousel « Merci » : les photos du 27, « identifiez-vous », et la suite le 19",
+      "caption_fr": "Vendredi, Istanbul a remonté la Seine et la péniche était pleine.\nMerci d'avoir fait la traversée avec nous. Retrouvez-vous sur les photos et identifiez-vous.\n\nOn remet ça le samedi 19 décembre, chez Nanna, face à Notre-Dame.\n\nPhotos : [À CONFIRMER : crédit photographe]",
       "needs": [
-        "Les photos de la soirée (10 maximum, verticales 4:5 de préférence)",
+        "Les photos de la soirée (10 maximum)",
         "Crédit du photographe",
-        "OK pour annoncer le 19 décembre en public"
+        "Vérifier que l'équipe n'a pas déjà posté ses photos (instagram-recent)"
       ],
-      "collaborators": ["rusanfiliztek", "eliyomusic"],
-      "status": "draft",
-      "approval": "standing"
+      "collaborators": [
+        "rusanfiliztek",
+        "eliyomusic"
+      ],
+      "status": "draft"
     },
     {
       "id": "R02",
@@ -127,12 +117,31 @@
       "channel": "instagram",
       "format": "story",
       "mode": "manual",
-      "title": "Stories : repartager les stories des invités du 27 (mentions @birkleyn_sound)",
+      "title": "Stories : repartager les stories des invités du 27",
       "text_fr": "Merci pour cette traversée.",
       "checklist": [
-        "Ouvrir les mentions de @birkleyn_sound dans Instagram",
-        "Repartager 5 à 10 stories d'invités (pas de verres ni d'alcool à l'image : Loi Évin)",
-        "Ajouter le texte « Merci pour cette traversée. » sur la première"
+        "Ouvrir les mentions de @birkleyn_sound",
+        "Repartager 5 à 10 stories d'invités (pas de verres à l'image : Loi Évin)"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "SG10",
+      "date": "2026-12-01",
+      "time": "10:00",
+      "channel": "shotgun",
+      "format": "event",
+      "mode": "shotgun",
+      "title": "Shotgun : événement du 19 en public (ou pré-inscription si les prix ne sont pas prêts), artistes ajoutés",
+      "checklist": [
+        "Description : leur texte (Merci d'avoir été si nombreux…) + programme + infos pratiques",
+        "Visibilité Public : Shotgun prévient nos abonnés et ceux des artistes",
+        "Ajouter NETAM, Ruşan Filiztek, QOSER comme artistes",
+        "Envoyer le lien à ZinAI (bio, site, emails)"
+      ],
+      "needs": [
+        "Prix et paliers",
+        "Affiche (couverture 1920×1005)"
       ],
       "status": "draft"
     },
@@ -143,33 +152,14 @@
       "channel": "shotgun newsletter",
       "format": "email",
       "mode": "shotgun",
-      "title": "Email « Merci » aux acheteurs du 27 : photos, la suite le 19 décembre, pré-inscription",
+      "title": "Email aux acheteurs du 27 : merci, photos, rendez-vous le 19 chez Nanna",
       "subject_fr": "Merci pour la traversée. On remet ça le 19 décembre.",
-      "body_fr": "Vendredi, le Bosphore est venu s'amarrer au pont Marie, et vous étiez à bord. Merci.\n\nQuelques images de la nuit : [lien vers le carrousel / les photos].\n\nLa traversée continue : samedi 19 décembre. Le lieu et la programmation arrivent dans quelques jours. Inscrivez-vous pour être prévenus les premiers, avec un tarif réservé à celles et ceux qui étaient là : [lien de pré-inscription Shotgun].\n\nÀ très vite, de l'autre côté du pont.\nAli, Ruşan et toute l'équipe",
-      "checklist": [
-        "Smartboard → Marketing → Campagnes → Promotionnelle",
-        "Destinataires : acheteurs du 27 novembre + liste d'attente",
-        "Coller le texte, ajouter 2–3 photos, lien de pré-inscription de la #2"
+      "body_fr": "Le 27 novembre, Istanbul est venue s'amarrer au pont Marie, et vous étiez à bord. Vos retours nous ont beaucoup touchés : merci.\n\nAlors on remet ça. Le samedi 19 décembre, de 19h à 2h, on se retrouve chez Nanna, la péniche face à Notre-Dame. À l'approche du solstice : musiques, poésie, et les stands d'artistes et de créateurs du Baazar.\n\nVous étiez là la première fois : [À CONFIRMER : tarif ou accès prioritaire pour vous]. Billets : [lien Shotgun].\n\nÀ très vite, de l'autre côté du pont.\nAli, Ruşan et toute l'équipe",
+      "needs": [
+        "Lien Shotgun",
+        "Photos",
+        "Avantage pour les acheteurs du 27 ?"
       ],
-      "needs": ["Événement #2 en pré-inscription sur Shotgun (SG10)", "Photos de la soirée"],
-      "status": "draft"
-    },
-    {
-      "id": "SG10",
-      "date": "2026-12-01",
-      "time": "10:00",
-      "channel": "shotgun",
-      "format": "event",
-      "mode": "shotgun",
-      "title": "Créer l'événement #2 sur Shotgun en pré-inscription (public)",
-      "checklist": [
-        "Smartboard → Créer un événement · Nom : [À CONFIRMER] · Date : samedi 19 décembre",
-        "Lancer en pré-inscription (les ventes ouvriront plus tard) · Visibilité : Public, pour que Shotgun envoie la notification à nos abonnés",
-        "Ajouter les artistes de la programmation : leurs abonnés près du lieu reçoivent aussi une notification",
-        "Ajouter le co-organisateur si besoin (les acheteurs arrivent dans les contacts des deux comptes)",
-        "Lien de pré-inscription → à envoyer à ZinAI pour le site, l'email et la story"
-      ],
-      "needs": ["Nom de la soirée", "Ville / lieu (au moins la ville)"],
       "status": "draft"
     },
     {
@@ -179,172 +169,299 @@
       "channel": "website",
       "format": "banner",
       "mode": "website",
-      "title": "Site : la #1 passe en « complet · merci », bandeau « 19.12 · inscrivez-vous »",
+      "title": "Site : #1 « complète · merci » ; #2 chez Nanna, 19 décembre",
       "site": {
         "banner": {
-          "fr": "La #1 était complète. Merci. Prochaine traversée : samedi 19 décembre · Inscrivez-vous"
+          "fr": "La première traversée était complète. Merci. Prochaine escale : samedi 19 décembre, chez Nanna, face à Notre-Dame"
         }
       },
-      "needs": ["Lien de pré-inscription (SG10)", "OK de Bertuğ pour la mise en ligne"],
+      "needs": [
+        "Lien Shotgun",
+        "OK de Bertuğ"
+      ],
       "status": "draft"
     },
     {
       "id": "R03",
       "date": "2026-12-02",
-      "time": "13:00",
+      "time": "18:30",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
       "title": "Reel aftermovie du 27 : de 20h30 à 4h en 30 secondes",
-      "caption_fr": "De 20h30 à l'aube, Istanbul a tenu la Seine éveillée.\nPour celles et ceux qui étaient à bord, et pour les autres : la prochaine traversée part le samedi 19 décembre.\n\nInscription : lien en bio",
-      "visuals": ["video:reel-r03"],
-      "shots": [
-        "L'embarquement, la péniche qui se remplit",
-        "Le live (Ruşan, Doğan, Michaël)",
-        "Le passage au hybrid set",
-        "Minuit : Eliyo, la foule qui danse",
-        "La fin de nuit, les lumières sur l'eau"
+      "caption_fr": "De 20h30 à l'aube, Istanbul a tenu la Seine éveillée.\nPour celles et ceux qui étaient à bord, et pour les autres : prochaine escale le samedi 19 décembre, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "visuals": [
+        "video:reel-r03"
       ],
-      "needs": ["Les vidéos de la soirée", "Musique (Natackha ou Tarlabaşı, comme pour la #1 ?)"],
-      "trigger": "vidéos de la soirée reçues",
-      "status": "draft"
-    },
-    {
-      "id": "STD1",
-      "date": "2026-12-02",
-      "time": "18:30",
-      "channel": "instagram",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel « Gardez le 19 décembre » : annonce de la #2, lien de pré-inscription",
-      "caption_fr": "Le pont reste ouvert. Le samedi 19 décembre, Istanbul revient à Paris pour une deuxième traversée.\nLe lieu et la programmation arrivent bientôt : inscrivez-vous pour être prévenus les premiers.\n\nSamedi 19 décembre · [À CONFIRMER : ville / lieu]\nInscription : lien en bio",
-      "visuals": ["video:reel-std1"],
-      "needs": ["OK pour annoncer le 19 décembre", "Lien de pré-inscription (SG10)", "Nom de la soirée"],
-      "status": "draft"
-    },
-    {
-      "id": "STD2",
-      "date": "2026-12-02",
-      "time": "20:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Story compte à rebours « 19.12 » + lien de pré-inscription",
-      "text_fr": "Istanbul revient le 19.12.",
-      "sticker_spec": {
-        "type": "compte à rebours",
-        "titre": "Bosphore sur Seine #2",
-        "date": "19 décembre",
-        "plus": "sticker lien : pré-inscription Shotgun"
-      },
-      "needs": ["Lien de pré-inscription (SG10)"],
-      "status": "draft"
-    },
-    {
-      "id": "ANN0",
-      "date": "trigger",
-      "time": "20:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Veille d'ouverture : story « Billets demain, 12h » (sticker rappel)",
-      "text_fr": "Billets demain, 12h.",
-      "sticker_spec": { "type": "compte à rebours", "titre": "Ouverture des billets", "plus": "rappel activé" },
-      "trigger": "la veille de l'ouverture des ventes",
+      "needs": [
+        "Les vidéos de la soirée (arrivent le 30)",
+        "Musique"
+      ],
       "status": "draft"
     },
     {
       "id": "ANN1",
-      "date": "trigger",
-      "time": "12:00",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Ouverture des ventes : Reel d'annonce (lieu + programmation), artistes en collaboration",
-      "caption_fr": "[Image d'ouverture selon le lieu : à écrire quand il est confirmé.]\nLa deuxième traversée est ouverte. Les premiers billets sont réservés à celles et ceux qui se sont inscrits.\n\nSamedi 19 décembre · [À CONFIRMER : horaires]\n[À CONFIRMER : lieu]\nBillets : lien en bio",
-      "needs": ["Lieu", "Programmation et horaires", "Prix et paliers", "Vidéo ou visuel d'annonce"],
-      "trigger": "lieu, programmation et billets confirmés",
-      "status": "draft"
-    },
-    {
-      "id": "ANN2",
-      "date": "trigger",
-      "time": "12:15",
+      "date": "2026-12-03",
+      "time": "13:00",
       "channel": "instagram",
-      "format": "carousel",
+      "format": "post",
       "mode": "auto",
-      "title": "Carrousel programmation : un artiste par image, avec sa courte biographie",
-      "needs": ["Programmation", "Photos des artistes", "Bios courtes"],
-      "trigger": "même jour que ANN1",
-      "status": "draft"
-    },
-    {
-      "id": "SG11",
-      "date": "trigger",
-      "time": "12:00",
-      "channel": "shotgun",
-      "format": "event",
-      "mode": "shotgun",
-      "title": "Ouverture des ventes Shotgun : tarif réservé aux abonnés + push + email aux inscrits",
-      "checklist": [
-        "Passer l'événement de la pré-inscription à la vente (les inscrits reçoivent la notification automatiquement)",
-        "Créer le premier tarif « réservé aux abonnés » (24–48 h) [À CONFIRMER : prix]",
-        "Créer des liens promoteurs pour Ali, Ruşan, Eliyo et les partenaires (pour savoir qui vend quoi)",
-        "Email aux inscrits et aux acheteurs du 27"
+      "title": "Annonce : l'affiche du 19 (leur texte), en collaboration avec les artistes et Nanna",
+      "caption_fr": "Merci d'avoir été si nombreux le 27 novembre 🖤 Vos retours nous ont beaucoup touchés. Ces retrouvailles sincères, on en a tous besoin.\nAlors on remet ça : le samedi 19 décembre, on se retrouve chez Nanna, face à Notre-Dame. À l'approche du solstice, Istanbul revient au chaud, entre musiques, poésie et stands d'artistes et de créateurs.\n\nNETAM · Ruşan Filiztek · QOSER · Friends\n& poésie · Baazar (pop-up)\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "L'affiche (1080×1350) de leur graphiste",
+        "Qui poste l'annonce : l'équipe ou ZinAI ? (pas de doublon)",
+        "Handles Instagram NETAM, QOSER, Nanna"
       ],
-      "trigger": "lieu, programmation et billets confirmés",
+      "collaborators": [
+        "rusanfiliztek",
+        "nanna.paris"
+      ],
       "status": "draft"
     },
     {
-      "id": "V10",
-      "date": "trigger",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Série « Ce que vous avez manqué » : un moment du 27 par Reel (live, hybrid set, minuit, la foule)",
-      "caption_fr": "[Une image par moment, écrite au montage.]\nLa prochaine traversée part le samedi 19 décembre.\n\nBillets : lien en bio",
-      "needs": ["Les vidéos de la soirée"],
-      "trigger": "vidéos reçues · un Reel par jour à partir de l'ouverture des ventes",
+      "id": "ANN1S",
+      "date": "2026-12-03",
+      "time": "13:05",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Story : l'affiche + sticker lien billets",
+      "sticker_spec": {
+        "type": "lien",
+        "texte": "Billets"
+      },
+      "needs": [
+        "Affiche story 1080×1920",
+        "Lien Shotgun"
+      ],
       "status": "draft"
     },
     {
       "id": "PART1",
       "date": "2026-12-03",
-      "time": "10:00",
+      "time": "15:00",
       "channel": "partenaires",
       "format": "outreach",
       "mode": "shotgun",
-      "title": "Partenaires : liste et premiers messages (anciens des lycées francophones d'Istanbul, associations, pages culture turque à Paris)",
+      "title": "Partenaires : Nanna (repartage, newsletter), anciens des lycées francophones d'Istanbul, associations",
       "checklist": [
-        "ZinAI prépare la liste et le message (français / turc)",
-        "Ali et Ruşan envoient depuis leurs comptes",
-        "Proposer : repartage + lien promoteur Shotgun (ou 2 places à faire gagner)"
+        "ZinAI écrit les messages (français / turc)",
+        "Ali et Ruşan envoient",
+        "Lien promoteur Shotgun pour chacun"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V11",
+      "date": "2026-12-04",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "« Ce que vous avez manqué » #1 : le live du 27",
+      "caption_fr": "21h, la péniche se tait et Istanbul prend la parole.\nLe 19 décembre, la suite s'écrit chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Vidéos de la soirée"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDS1",
+      "date": "2026-12-04",
+      "time": "20:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Story compte à rebours « 19.12 »",
+      "text_fr": "Istanbul revient le 19.12.",
+      "sticker_spec": {
+        "type": "compte à rebours",
+        "titre": "Bosphore sur Seine",
+        "date": "19 décembre, 19h"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "V12",
+      "date": "2026-12-06",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "« Ce que vous avez manqué » #2 : minuit, la foule",
+      "caption_fr": "Minuit, et plus personne n'était assis.\nLe 19 décembre, on recommence, face à Notre-Dame, avec le son d'Istanbul.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Vidéos de la soirée"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "ANN2",
+      "date": "2026-12-07",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "carousel",
+      "mode": "auto",
+      "title": "Carrousel programmation : NETAM, Ruşan Filiztek, QOSER, la poésie, le Baazar",
+      "needs": [
+        "Photos et bios courtes des artistes",
+        "Qui lit la poésie ?",
+        "Horaires des sets"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V13",
+      "date": "2026-12-08",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Nanna » : la péniche face à Notre-Dame, le solstice",
+      "caption_fr": "Face à Notre-Dame, une péniche pleine de livres. Le 19 décembre, Istanbul y apporte sa musique, ses poèmes et la nuit la plus longue de l'année.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Images de Nanna (leur compte, avec accord) ou à filmer"
       ],
       "status": "draft"
     },
     {
       "id": "ADS2",
-      "date": "trigger",
+      "date": "2026-12-08",
       "time": "12:00",
       "channel": "meta ads",
       "format": "ad",
       "mode": "meta-ads",
-      "title": "Publicité de relance #2 (~50–60 €) : vidéos vues + comptes Instagram, Paris",
-      "needs": ["Ouverture des ventes", "Budget confirmé par Ali et Ruşan", "Résultats de la relance #1 (clics, coût par clic)"],
-      "trigger": "48 h après l'ouverture des ventes",
+      "title": "Pub de relance (~50–60 €) : vidéos vues + comptes Instagram, Paris",
+      "needs": [
+        "Billetterie ouverte",
+        "Budget confirmé"
+      ],
       "status": "draft"
     },
     {
-      "id": "EM04",
-      "date": "2026-12-17",
-      "time": "11:00",
-      "channel": "shotgun newsletter",
-      "format": "email",
-      "mode": "shotgun",
-      "title": "Email « dernières places » aux inscrits qui n'ont pas encore leur billet",
-      "subject_fr": "Samedi, Istanbul revient. Dernières places en ligne.",
-      "needs": ["Ventes en cours"],
+      "id": "V14",
+      "date": "2026-12-09",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel artiste : NETAM",
+      "needs": [
+        "Vidéo de NETAM",
+        "Qui est NETAM (bio, handle)"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "BZ1",
+      "date": "2026-12-10",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "carousel",
+      "mode": "auto",
+      "title": "Le Baazar : les artistes et créateurs des stands",
+      "needs": [
+        "Liste des stands, photos"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "QZ1",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Story quiz / question : « Un poème pour la nuit la plus longue ? »",
+      "sticker_spec": {
+        "type": "question",
+        "texte": "Un vers qui vous accompagne ?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "V15",
+      "date": "2026-12-11",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel artiste : Ruşan Filiztek (live session)",
+      "caption_fr": "Avant le solstice, une voix d'Istanbul.\nRuşan Filiztek, le samedi 19 décembre chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Extrait vidéo"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V16",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel artiste : QOSER",
+      "needs": [
+        "Vidéo de QOSER",
+        "Bio, handle"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "TIER1",
+      "date": "2026-12-13",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story : changement de tarif annoncé (« Les premiers billets ferment… »)",
+      "needs": [
+        "Paliers et dates de changement"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V17",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel : la poésie (lecture, voix)",
+      "needs": [
+        "Vidéo du ou de la poète"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V18",
+      "date": "2026-12-15",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Il y a trois semaines » : le meilleur moment du 27",
+      "caption_fr": "Il y a trois semaines, Istanbul remontait la Seine. Samedi, elle revient.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Vidéos de la soirée"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V19",
+      "date": "2026-12-16",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel : répétition / préparation du 19",
+      "needs": [
+        "Images de la répétition (à filmer)"
+      ],
       "status": "draft"
     },
     {
@@ -359,6 +476,33 @@
       "status": "draft"
     },
     {
+      "id": "EM04",
+      "date": "2026-12-17",
+      "time": "11:00",
+      "channel": "shotgun newsletter",
+      "format": "email",
+      "mode": "shotgun",
+      "title": "Email « dernières places »",
+      "subject_fr": "Samedi, Istanbul revient chez Nanna. Dernières places en ligne.",
+      "needs": [
+        "État des ventes"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V20",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel J-2 : le programme heure par heure",
+      "needs": [
+        "Horaires des sets"
+      ],
+      "status": "draft"
+    },
+    {
       "id": "CD18B",
       "date": "2026-12-18",
       "time": "10:00",
@@ -370,6 +514,20 @@
       "status": "draft"
     },
     {
+      "id": "V21",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel J-1 : « Demain, chez Nanna »",
+      "caption_fr": "Demain, la nuit la plus longue de l'année commence à 19h, face à Notre-Dame. Istanbul vous attend à bord.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [
+        "Vidéo"
+      ],
+      "status": "draft"
+    },
+    {
       "id": "CD19B",
       "date": "2026-12-19",
       "time": "10:00",
@@ -377,7 +535,35 @@
       "format": "story",
       "mode": "auto",
       "title": "Story « Ce soir »",
-      "text_fr": "Ce soir, Istanbul est à Paris.",
+      "text_fr": "Ce soir, Istanbul est chez Nanna.",
+      "status": "draft"
+    },
+    {
+      "id": "LIVE1",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Stories en direct pendant la soirée (sans verres à l'image)",
+      "checklist": [
+        "Une story par heure : arrivée, live, poésie, Baazar, la piste",
+        "Pas d'alcool à l'image"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "ST05",
+      "date": "2026-12-05",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story : un moment du 27 en boucle + « Le 19, chez Nanna »",
+      "text_fr": "Le 19, Istanbul revient. Chez Nanna.",
+      "needs": [
+        "Vidéos de la soirée"
+      ],
       "status": "draft"
     }
   ]

@@ -162,10 +162,15 @@ Sold out (~150), 50+ on the waiting list, 1,000+ opted-in contacts, +500 Instagr
 - Sold out: all tickets sold, people enjoyed it (Bertuğ, 29 Nov). Campaign archived in `archive/01-2026-11-27-marcounet/`.
 - Photos were taken that night (files not received yet; photographer credit [À CONFIRMER]). Videos are coming.
 
-## Edition #2 (29 Nov 2026, Bertuğ after talking with Ali and Ruşan)
+## Edition #2 (confirmed 29 Nov 2026 from the poster brief Ali and Ruşan sent their designer + their event text)
 
-- **Date:** Saturday 19 December 2026.
-- **Name:** "Bosphore sur Seine #2" for now (provisional).
-- **Venue / city, tickets, line-up, hours:** [À CONFIRMER] ("somewhere else", not the Marcounet).
-- **Public announcement of the date:** [À CONFIRMER].
+- **Name:** Bosphore sur Seine (same name; "#2" only internally).
+- **Date and hours:** samedi 19 décembre 2026, 19h00 → 02h00.
+- **Venue:** Nanna, péniche littéraire, Port de Montebello, 75005 Paris, face à Notre-Dame (Artflux group, like the Marcounet). Métro 10 Maubert-Mutualité, RER B/C Saint-Michel Notre-Dame.
+- **Line-up (poster order):** NETAM · RUŞAN FILIZTEK · QOSER · Friends · & POÉSIE · BAAZAR (pop-up). Who NETAM and QOSER are, set times, Instagram handles: [À CONFIRMER].
+- **Theme:** the winter solstice ("À l'approche du solstice, on accueille le retour des jours plus longs"): music, poetry, stands of artists and creators (Baazar pop-up), "au chaud".
+- **Their own event text (description, 29 Nov):** "Merci d'avoir été si nombreux le 27 novembre ! 🖤 Vos retours nous ont beaucoup touchés. Ces retrouvailles sincères, on en a tous besoin, et elles font du bien à tout le monde. Alors on remet ça. Le samedi 19 décembre, on se retrouve chez Nanna, face à Notre-Dame. À l'approche du solstice, on accueille le retour des jours plus longs et on fait le plein d'énergie, au chaud, entre musiques, poésie et stands d'artistes et de créateurs." Their voice here is warm and uses "on"; our copy stays close to it.
+- **Poster:** being made by their designer (post 1080×1350, story 1080×1920, cover 1920×1005), logos Nanna + Birkleyn Sound. Use it when it arrives; don't make a competing poster.
+- **Tickets / prices:** [À CONFIRMER].
+- **The team posts on @birkleyn_sound themselves:** before scheduling anything, check `reports/instagram-recent.json` (written by the publisher every run) so we never post the same thing twice.
 - Same night in Paris: Disco Salam at L'Alimentation Générale (SWANA electronic, 19 Dec 2026).
