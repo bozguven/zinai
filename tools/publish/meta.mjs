@@ -6,6 +6,8 @@
 //   node tools/publish/meta.mjs plan            what is queued, when, and what blocks it
 //   node tools/publish/meta.mjs media           video/image files the queued items need (one per line)
 //   node tools/publish/meta.mjs check           checks the token: Page name, Instagram account
+//   node tools/publish/meta.mjs recent          writes the account's latest posts + live stories to reports/instagram-recent.json
+//                                               (so ZinAI sees what the team posted by hand and never posts it twice)
 //   node tools/publish/meta.mjs run             publishes what is due (dry run unless PUBLISH_ENABLED=true)
 //   node tools/publish/meta.mjs run --now <id>  publishes one approved item now (still needs PUBLISH_ENABLED=true)
 //
@@ -223,6 +225,24 @@ if (cmd === 'plan') {
   const lim = await api('GET', `${x.ig}/content_publishing_limit`, { fields: 'quota_usage,config' }).catch((e) => ({ error: e.message }));
   log(`OK · Page "${x.name}" (${x.page}) · Instagram @${x.username} (${x.ig}) · publishing limit: ${JSON.stringify(lim.data?.[0] || lim)}`);
   log(`Mode: ${LIVE ? 'LIVE' : 'dry run'}`);
+} else if (cmd === 'recent') {
+  if (!TOKEN) { log('META_PAGE_TOKEN is not set.'); process.exit(0); }
+  const x = await ids();
+  const f = 'id,caption,media_type,media_product_type,timestamp,permalink';
+  const posts = (await api('GET', `${x.ig}/media`, { fields: f, limit: '30' })).data || [];
+  const stories = (await api('GET', `${x.ig}/stories`, { fields: f }).catch(() => ({ data: [] }))).data || [];
+  const mine = new Set(c.items.flatMap((i) => Object.values(i.published || {}).map((p) => p?.id || p)).filter(Boolean).map(String));
+  for (const dir of fs.existsSync(path.join(ROOT, 'clients', CLIENT, 'archive')) ? fs.readdirSync(path.join(ROOT, 'clients', CLIENT, 'archive')) : []) {
+    const a = path.join(ROOT, 'clients', CLIENT, 'archive', dir, 'campaign.json');
+    if (fs.existsSync(a)) for (const i of JSON.parse(fs.readFileSync(a, 'utf8')).items) for (const p of Object.values(i.published || {})) if (p) mine.add(String(p.id || p));
+  }
+  const tag = (m) => ({ ...m, by: mine.has(m.id) ? 'zinai' : 'team' });
+  const out = { account: x.username, posts: posts.map(tag), stories: stories.map(tag) };
+  const file = path.join(ROOT, 'clients', CLIENT, 'reports', 'instagram-recent.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const txt = JSON.stringify(out, null, 2) + '\n';
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== txt) fs.writeFileSync(file, txt);
+  log(`recent: ${posts.length} posts, ${stories.length} stories (${[...posts, ...stories].filter((m) => !mine.has(m.id)).length} posted by the team)`);
 } else if (cmd === 'run') {
   const only = args[0] === '--now' ? args[1] : null;
   if (LIVE && !TOKEN) { log('PUBLISH_ENABLED is true but META_PAGE_TOKEN is missing.'); process.exit(1); }

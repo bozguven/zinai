@@ -63,6 +63,7 @@ jobs:
           if [ "$CMD" = "run" ]; then
             if [ -n "$ITEM" ]; then node tools/publish/meta.mjs run --now "$ITEM"; else node tools/publish/meta.mjs run; fi
           fi
+          node tools/publish/meta.mjs recent || true
       - name: Save what was published
         if: always()
         run: |
