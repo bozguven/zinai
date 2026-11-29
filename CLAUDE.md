@@ -47,9 +47,10 @@ Every post is written for a bilingual French–Turkish audience in Paris:
 ```
 clients/<client>/
   brief.md          facts, audience, voice — the source of truth
-  campaign.json     every scheduled item: id, date, time, channel, format, mode, captions FR/TR,
+  campaign.json     the ACTIVE event (now #2, 19 Dec 2026): every scheduled item: id, date, time, channel, format, mode, captions FR/TR,
                     visuals, sticker, checklist, needs, status, approval
   ads/meta.json     Meta ad campaigns (created paused), audiences, copy, tracking
+  archive/<n-date-venue>/  past events (campaign.json + ads); the board shows their published items under « Archives »
   links.json        board artifact slug, website repo, Shotgun link
   setup.md          what still has to be connected or confirmed (accounts, approvals, handles)
   posts/            older drafts (archive; campaign.json replaces them)

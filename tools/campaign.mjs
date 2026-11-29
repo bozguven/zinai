@@ -100,14 +100,15 @@ function buildBoard() {
 
   const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
   const todayP = now.slice(0, 10);
-  const cat = (i) => (i.collab_todo && i.collab_todo.length && !i.collab_done) ? 'todo' : (i.status === 'published' || (i.published && Object.keys(i.published).length)) ? 'pub'
+  const cat = (i) => i._archived ? 'pub' : (i.collab_todo && i.collab_todo.length && !i.collab_done) ? 'todo' : (i.status === 'published' || (i.published && Object.keys(i.published).length)) ? 'pub'
     : (['approved', 'publishing', 'scheduled'].includes(i.status) && i.mode === 'auto') ? 'prog'
     : ((['shotgun', 'website'].includes(i.mode) || (i.mode === 'manual' && i.status === 'approved') || (i.mode === 'meta-ads' && i.status === 'draft')) && !['done', 'retired', 'missed', 'failed'].includes(i.status) && (i.date === 'trigger' || i.date >= todayP)) ? 'todo'
+    : (i.status === 'draft' && ['auto', 'manual'].includes(i.mode) && (i.date === 'trigger' || i.date >= todayP)) ? 'wait'
     : 'arch';
   const live = [...c.items].filter((x) => x.status !== 'retired').sort(byTime);
   const group = (arr) => { const d = {}; for (const i of arr) (d[i.date] ||= []).push(i); return d; };
-  const prog = live.filter((i) => ['prog', 'pub'].includes(cat(i)));
-  const upcoming = prog.filter((i) => cat(i) === 'prog' || i.date >= todayP), past = prog.filter((i) => cat(i) === 'pub' && i.date < todayP);
+  const prog = live.filter((i) => ['prog', 'pub', 'wait'].includes(cat(i)));
+  const upcoming = prog.filter((i) => ['prog', 'wait'].includes(cat(i)) || i.date >= todayP), past = prog.filter((i) => cat(i) === 'pub' && i.date < todayP);
   const todo = live.filter((i) => cat(i) === 'todo'), arch = live.filter((i) => cat(i) === 'arch');
   const next = live.find((i) => cat(i) === 'prog' && (i.date + 'T' + (i.time || '00:00')) >= now);
   const daysHtml = (arr, open = true) => { const g = group(arr); return Object.keys(g).sort((a, b) => (a === 'trigger') - (b === 'trigger') || a.localeCompare(b))
@@ -150,22 +151,39 @@ function buildBoard() {
     if (i.site?.banner) blocks.push(`<p class="sticker">Bandeau : ${esc(i.site.banner.fr)}</p>`);
     if (i.checklist) blocks.push(`<ul class="check">${i.checklist.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>`);
     if (i.collaborators) blocks.push(`<p class="tags">Collab : ${mark(i.collaborators.join(', '))}</p>`);
-    if (i.needs?.length) blocks.push(`<ul class="needs">${i.needs.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>`);
+    if (i.needs?.length && !i._archived) blocks.push(`<ul class="needs">${i.needs.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>`);
     if (i.preview_note) blocks.push(`<p class="tags">${mark(i.preview_note)}</p>`);
     if (i.shots) blocks.push(`<details><summary>Plans à filmer</summary><ul class="check">${i.shots.map((x) => `<li>${mark(x)}</li>`).join('')}</ul></details>`);
     if (i.trigger) blocks.push(`<p class="tags">Déclencheur : ${esc(i.trigger)}</p>`);
     const k = cat(i), kind = { reel: 'Reel', story: 'Story', post: 'Post', carousel: 'Carrousel' }[i.format] || label[i.mode] || i.format;
-    const chip = { pub: 'Publié ✓', prog: 'Programmé · ZinAI', todo: 'À faire', arch: 'Brouillon' }[k];
+    const chip = { pub: 'Publié ✓', prog: 'Programmé · ZinAI', todo: 'À faire', wait: 'Prévu · en attente d’infos', arch: 'Brouillon' }[k];
     return `<article class="card m-${i.mode} k-${k}" data-mode="${i.mode}" data-status="${i.status}">
   <header><span class="time">${esc(i.time || '')}</span><span class="kind">${esc(kind)}</span><span class="chip c-${k}">${chip}</span></header>
   <h3>${mark((i.caption_fr || '').split(/(?<=[.!?…])\s|\n/)[0] || i.title)}</h3>${i.caption_fr ? `<p class="idl">${mark(i.title)}</p>` : ''}
   ${imgs ? `<div class="imgs">${imgs}</div>` : ''}
   ${blocks.join('\n  ')}
-  ${i.collab_todo && i.collab_todo.length && !i.collab_done ? `<p class="next">À faire après publication : inviter en collaboration ${i.collab_todo.map((h) => '@' + esc(h)).join(', ')} (Reel → ⋯ → Modifier → Identifier des personnes → Inviter un collaborateur).</p>` : ''}
+  ${i.collab_todo && i.collab_todo.length && !i.collab_done && !i._archived ? `<p class="next">À faire après publication : inviter en collaboration ${i.collab_todo.map((h) => '@' + esc(h)).join(', ')} (Reel → ⋯ → Modifier → Identifier des personnes → Inviter un collaborateur).</p>` : ''}
   <p class="idl">${esc(i.id)}${k === 'todo' ? ' · ' + esc(label[i.mode] || '') : ''}</p>
 </article>`;
   };
 
+  // past events: clients/<client>/archive/<slug>/campaign.json, published items only
+  const archDir = path.join(ROOT, 'clients', CLIENT, 'archive');
+  const archives = fs.existsSync(archDir) ? fs.readdirSync(archDir).sort().reverse()
+    .map((d) => path.join(archDir, d, 'campaign.json')).filter((f) => fs.existsSync(f))
+    .map((f) => JSON.parse(fs.readFileSync(f, 'utf8'))).map((a) => { a.items.forEach((i) => { i._archived = true; }); return a; }) : [];
+  const archivesHtml = archives.map((a) => {
+    const pub = a.items.filter((i) => i.status === 'published' || (i.published && Object.keys(i.published).length)).sort(byTime);
+    const e = a.event || {};
+    return `<details class="pastd" open><summary>${esc(e.name || 'Édition précédente')} · ${e.date ? fmtDay(e.date) : ''}${e.venue ? ' · ' + esc(e.venue) : ''}${e.result_fr ? ' · ' + esc(e.result_fr) : ''} (${pub.length} publications)</summary>${daysHtml(pub)}</details>`;
+  }).join('\n');
+  const ev = c.event || {};
+  const st = c.strategy;
+  const strategyHtml = st ? `<section class="strat"><h2>${esc(st.title)}</h2>${(st.summary || []).map((x) => `<p>${mark(x)}</p>`).join('')}
+${(st.phases || []).map((ph) => `<div class="phase"><h3>${esc(ph.name)} <span class="tags">${esc(ph.dates)}</span></h3><p class="goal">${mark(ph.goal)}</p><ul class="check">${ph.actions.map((x) => `<li>${mark(x)}</li>`).join('')}</ul></div>`).join('\n')}
+${st.competition ? `<h2>Ce que font les autres</h2><ul class="check">${st.competition.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>` : ''}
+${st.kpis ? `<h2>Objectifs</h2><ul class="check">${st.kpis.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>` : ''}
+${c.decisions ? `<section class="decide"><h2>${esc(c.decisions.title_open || 'Encore ouvert')}</h2><ol>${c.decisions.items.map((x) => `<li>${mark(x)}</li>`).join('')}</ol></section>` : ''}</section>` : '';
   const counts = Object.fromEntries(Object.keys(label).map((m) => [m, c.items.filter((i) => i.mode === m).length]));
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -204,16 +222,19 @@ ul{margin:0;padding-left:18px;font-size:13.5px}.needs li{color:#a33a26}mark{back
 .lb button:hover{background:rgba(255,255,255,.28)}.lb .x{top:10px;right:12px}.lb .prev{left:10px;top:50%;transform:translateY(-50%)}.lb .next{right:10px;top:50%;transform:translateY(-50%)}
 .lb .cap{position:absolute;top:18px;left:18px;color:#fff;font:600 15px system-ui;opacity:.85}
 @media (max-width:600px){.lb{padding:52px 6px 10px}.lb .prev,.lb .next{top:auto;bottom:14px;transform:none}}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.stats span,.chip{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}.c-pub{background:#dff1e5;color:#2f7d4a}.c-prog{background:#e4e8f7;color:var(--blue)}.c-todo{background:#faf0c8;color:#7a5a00}.c-arch{background:#eee;color:#777}.next{margin:0 0 10px;font-size:15px}.kind{font-weight:700}.chip{margin-left:auto}.idl{margin:0;font-size:11.5px;color:var(--grey)}.k-pub{opacity:.75}.pastd{margin-top:26px;background:none}.pastd>summary{font-size:15px}\n.decide{margin:22px 0 6px;background:#faf6d8;border-radius:12px;padding:14px 18px}.decide h2{font:700 17px Unbounded,system-ui,sans-serif;color:var(--blue);margin:0 0 8px}.decide ol{margin:0;padding-left:22px;font-size:15px}.decide li{margin:3px 0}.decide ul.done{margin:0 0 14px;padding-left:22px;list-style:'✓  '}.decide h2+ul,.decide h2+ol{margin-top:0}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.stats span,.chip{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}.c-pub{background:#dff1e5;color:#2f7d4a}.c-prog{background:#e4e8f7;color:var(--blue)}.c-todo{background:#faf0c8;color:#7a5a00}.c-arch{background:#eee;color:#777}.c-wait{background:#f1e9ff;color:#6b4bb3}.next{margin:0 0 10px;font-size:15px}.kind{font-weight:700}.chip{margin-left:auto}.idl{margin:0;font-size:11.5px;color:var(--grey)}.k-pub{opacity:.75}.pastd{margin-top:26px;background:none}.pastd>summary{font-size:15px}\n.evline{margin:2px 0 0;font-weight:700;color:var(--ink)}.strat{max-width:900px}.strat>h2{font:700 18px Unbounded,system-ui,sans-serif;color:var(--blue);margin:24px 0 8px}.strat p{font-size:15.5px;margin:6px 0}.phase{border-left:4px solid var(--yellow);padding:4px 0 6px 14px;margin:14px 0}.phase h3{font-size:16px}.goal{color:var(--grey);margin:2px 0 6px!important;font-size:14.5px!important}.strat .check{font-size:14.5px}.strat li{margin:3px 0}\n.decide{margin:22px 0 6px;background:#faf6d8;border-radius:12px;padding:14px 18px}.decide h2{font:700 17px Unbounded,system-ui,sans-serif;color:var(--blue);margin:0 0 8px}.decide ol{margin:0;padding-left:22px;font-size:15px}.decide li{margin:3px 0}.decide ul.done{margin:0 0 14px;padding-left:22px;list-style:'✓  '}.decide h2+ul,.decide h2+ol{margin-top:0}
 </style></head><body>
-<div class="top"><h1>Bosphore sur Seine · Campagne</h1>
+<div class="top"><h1>${esc(ev.name || 'Bosphore sur Seine')} · Campagne</h1>
+${ev.date ? `<p class="evline">${(([d]) => d.toUpperCase() + fmtDay(ev.date).slice(1))(fmtDay(ev.date))} 2026 · ${mark(ev.venue || '')}${ev.name_note ? ' · ' + esc(ev.name_note) : ''}</p>` : ''}
 <p class="sub">ZinAI publie tout seul sur Instagram à l’heure indiquée. Pour changer ou arrêter un post, dites-le à Bertuğ avant l’heure. Mis à jour le ${esc(new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(new Date()))}.</p>
-<div class="stats"><span class="c-pub">${prog.filter((i) => cat(i) === 'pub').length} publiés</span><span class="c-prog">${prog.filter((i) => cat(i) === 'prog').length} programmés</span><span class="c-todo">${todo.length} à faire par une personne</span></div>
+<div class="stats"><span class="c-pub">${prog.filter((i) => cat(i) === 'pub').length} publiés</span><span class="c-prog">${prog.filter((i) => cat(i) === 'prog').length} programmés</span><span class="c-todo">${todo.length} à faire par une personne</span>${prog.some((i) => cat(i) === 'wait') ? `<span class="c-wait">${prog.filter((i) => cat(i) === 'wait').length} prévus, en attente d’infos</span>` : ''}</div>
 ${next ? `<p class="next">Prochain post : <b>${fmtDay(next.date)} à ${esc(next.time)}</b> · ${esc(({ reel: 'Reel', story: 'Story', post: 'Post' })[next.format] || next.format)} · ${mark(next.title)}</p>` : ''}
 <div class="filters tabs" role="tablist">
 <button role="tab" aria-pressed="true" data-t="prog">Programme</button>
 <button role="tab" aria-pressed="false" data-t="todo">À faire (${todo.length})</button>
-<button role="tab" aria-pressed="false" data-t="arch">Brouillons et anciens (${arch.length})</button>
+${st ? '<button role="tab" aria-pressed="false" data-t="strat">Stratégie</button>' : ''}
+<button role="tab" aria-pressed="false" data-t="arch">Brouillons (${arch.length})</button>
+${archives.length ? `<button role="tab" aria-pressed="false" data-t="past">Archives (${archives.map((a) => esc((a.event || {}).name || '')).join(', ')})</button>` : ''}
 </div></div>
 <main>
 <div class="tab" data-t="prog">
@@ -223,8 +244,10 @@ ${past.length ? `<details class="pastd"><summary>Déjà publié avant aujourd’
 <div class="tab hide" data-t="todo">
 <p class="sub">Ce que ZinAI ne peut pas faire seul : Shotgun et réglages faits à la main. Les publicités sont suivies à part (plan dans ZinAI, lancées par Ruşan).</p>
 ${daysHtml(todo)}
-${c.decisions ? `<section class="decide"><h2>${esc(c.decisions.title_open || 'Encore ouvert')}</h2><ol>${c.decisions.items.map((x) => `<li>${mark(x)}</li>`).join('')}</ol></section>` : ''}
+${c.decisions && !st ? `<section class="decide"><h2>${esc(c.decisions.title_open || 'Encore ouvert')}</h2><ol>${c.decisions.items.map((x) => `<li>${mark(x)}</li>`).join('')}</ol></section>` : ''}
 </div>
+<div class="tab hide" data-t="strat">${strategyHtml}</div>
+<div class="tab hide" data-t="past"><p class="sub">Tout ce qui a été publié pour les éditions précédentes.</p>${archivesHtml}</div>
 <div class="tab hide" data-t="arch">
 <p class="sub">Idées et versions plus anciennes qui ne seront pas publiées telles quelles.</p>
 ${daysHtml(arch)}

@@ -156,3 +156,16 @@ Use them as images, not a list: one or two per caption, the hook first. Hashtags
 ## Goals for edition 1
 
 Sold out (~150), 50+ on the waiting list, 1,000+ opted-in contacts, +500 Instagram followers.
+
+## Edition #1 result (27 Nov 2026)
+
+- Sold out: all tickets sold, people enjoyed it (Bertuğ, 29 Nov). Campaign archived in `archive/01-2026-11-27-marcounet/`.
+- Photos were taken that night (files not received yet; photographer credit [À CONFIRMER]). Videos are coming.
+
+## Edition #2 (29 Nov 2026, Bertuğ after talking with Ali and Ruşan)
+
+- **Date:** Saturday 19 December 2026.
+- **Name:** "Bosphore sur Seine #2" for now (provisional).
+- **Venue / city, tickets, line-up, hours:** [À CONFIRMER] ("somewhere else", not the Marcounet).
+- **Public announcement of the date:** [À CONFIRMER].
+- Same night in Paris: Disco Salam at L'Alimentation Générale (SWANA electronic, 19 Dec 2026).
