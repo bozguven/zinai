@@ -182,6 +182,7 @@ function buildBoard() {
   const strategyHtml = st ? `<section class="strat"><h2>${esc(st.title)}</h2>${(st.summary || []).map((x) => `<p>${mark(x)}</p>`).join('')}
 ${(st.phases || []).map((ph) => `<div class="phase"><h3>${esc(ph.name)} <span class="tags">${esc(ph.dates)}</span></h3><p class="goal">${mark(ph.goal)}</p><ul class="check">${ph.actions.map((x) => `<li>${mark(x)}</li>`).join('')}</ul></div>`).join('\n')}
 ${st.competition ? `<h2>Ce que font les autres</h2><ul class="check">${st.competition.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>` : ''}
+${c.account_check ? `<h2>Déjà sur le compte (vérifié le ${esc(c.account_check.date)})</h2><ul class="check">${c.account_check.seen.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>` : ''}
 ${st.kpis ? `<h2>Objectifs</h2><ul class="check">${st.kpis.map((x) => `<li>${mark(x)}</li>`).join('')}</ul>` : ''}
 ${c.decisions ? `<section class="decide"><h2>${esc(c.decisions.title_open || 'Encore ouvert')}</h2><ol>${c.decisions.items.map((x) => `<li>${mark(x)}</li>`).join('')}</ol></section>` : ''}</section>` : '';
   const counts = Object.fromEntries(Object.keys(label).map((m) => [m, c.items.filter((i) => i.mode === m).length]));

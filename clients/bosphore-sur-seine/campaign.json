@@ -82,6 +82,7 @@
   "decisions": {
     "title_open": "À confirmer par Ali et Ruşan",
     "items": [
+      "Le lien en bio pointe encore vers la billetterie du 27 : le changer dès que la billetterie du 19 existe.",
       "Qui sont NETAM et QOSER (bios, photos, comptes Instagram) ? Horaires des sets ?",
       "Qui lit la poésie ? Quels créateurs au Baazar ?",
       "Prix et paliers des billets ; un avantage pour les acheteurs du 27 ?",
@@ -97,8 +98,8 @@
       "channel": "instagram",
       "format": "carousel",
       "mode": "auto",
-      "title": "Carrousel « Merci » : les photos du 27, « identifiez-vous », et la suite le 19",
-      "caption_fr": "Vendredi, Istanbul a remonté la Seine et la péniche était pleine.\nMerci d'avoir fait la traversée avec nous. Retrouvez-vous sur les photos et identifiez-vous.\n\nOn remet ça le samedi 19 décembre, chez Nanna, face à Notre-Dame.\n\nPhotos : [À CONFIRMER : crédit photographe]",
+      "title": "Carrousel photos du 27 : « identifiez-vous » (le merci et l'annonce ont déjà été postés par l'équipe le 29)",
+      "caption_fr": "Les visages du 27 novembre, au pied du pont Marie, quand Istanbul remontait la Seine.\nRetrouvez-vous sur les photos et identifiez-vous, puis envoyez-les à celles et ceux qui viennent le 19.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\n\nPhotos : [À CONFIRMER : crédit photographe]",
       "needs": [
         "Les photos de la soirée (10 maximum)",
         "Crédit du photographe",
@@ -197,7 +198,8 @@
         "Les vidéos de la soirée (arrivent le 30)",
         "Musique"
       ],
-      "status": "draft"
+      "status": "retired",
+      "retired_why": "L'équipe a déjà posté un Reel souvenir du 27 (29 nov., 11h03) avec l'annonce du 19 chez Nanna : pas de doublon."
     },
     {
       "id": "ANN1",
@@ -207,11 +209,11 @@
       "format": "post",
       "mode": "auto",
       "title": "Annonce : l'affiche du 19 (leur texte), en collaboration avec les artistes et Nanna",
-      "caption_fr": "Merci d'avoir été si nombreux le 27 novembre 🖤 Vos retours nous ont beaucoup touchés. Ces retrouvailles sincères, on en a tous besoin.\nAlors on remet ça : le samedi 19 décembre, on se retrouve chez Nanna, face à Notre-Dame. À l'approche du solstice, Istanbul revient au chaud, entre musiques, poésie et stands d'artistes et de créateurs.\n\nNETAM · Ruşan Filiztek · QOSER · Friends\n& poésie · Baazar (pop-up)\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "caption_fr": "Le samedi 19 décembre, on se retrouve chez Nanna, face à Notre-Dame. À l'approche du solstice, Istanbul revient au chaud, entre musiques, poésie et stands d'artistes et de créateurs.\n\nNETAM · Ruşan Filiztek · QOSER · Friends\n& poésie · Baazar (pop-up)\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "needs": [
         "L'affiche (1080×1350) de leur graphiste",
-        "Qui poste l'annonce : l'équipe ou ZinAI ? (pas de doublon)",
-        "Handles Instagram NETAM, QOSER, Nanna"
+        "Qui poste l'affiche : l'équipe ou ZinAI ? (la date est déjà annoncée par l'équipe le 29)",
+        "Handles Instagram NETAM, QOSER"
       ],
       "collaborators": [
         "rusanfiliztek",
@@ -262,7 +264,8 @@
       "title": "« Ce que vous avez manqué » #1 : le live du 27",
       "caption_fr": "21h, la péniche se tait et Istanbul prend la parole.\nLe 19 décembre, la suite s'écrit chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "needs": [
-        "Vidéos de la soirée"
+        "Vidéos de la soirée",
+        "Un moment différent du Reel posté par l'équipe le 29 nov."
       ],
       "status": "draft"
     },
@@ -566,5 +569,14 @@
       ],
       "status": "draft"
     }
-  ]
+  ],
+  "account_check": {
+    "date": "2026-11-29",
+    "seen": [
+      "29 nov. 11h03 · Reel de l'équipe : merci + extrait live + « le 19 décembre sur la péniche @nanna.paris »",
+      "29 nov. · 2 stories de l'équipe (artistes identifiés)",
+      "26 nov. 10h24 · l'équipe a reposté le Reel du saxophone déjà publié par ZinAI le 25 (doublon)",
+      "Bio : le lien pointe encore vers la billetterie du 27"
+    ]
+  }
 }
