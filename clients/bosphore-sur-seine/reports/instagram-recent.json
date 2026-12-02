@@ -272,5 +272,24 @@
       "by": "team"
     }
   ],
-  "stories": []
+  "stories": [
+    {
+      "id": "18092494127726638",
+      "caption": "@cecileevrot 🍂",
+      "media_product_type": "STORY",
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/stories/birkleyn_sound/4043207857915795447",
+      "timestamp": "2026-12-02T10:39:05+0000",
+      "by": "team"
+    },
+    {
+      "id": "18138084409818194",
+      "caption": "@cecileevrot \n✨ @bleueeva ✨",
+      "media_product_type": "STORY",
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/stories/birkleyn_sound/4043207034481555398",
+      "timestamp": "2026-12-02T10:37:39+0000",
+      "by": "team"
+    }
+  ]
 }
