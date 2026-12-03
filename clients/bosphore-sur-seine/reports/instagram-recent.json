@@ -272,23 +272,5 @@
       "by": "team"
     }
   ],
-  "stories": [
-    {
-      "id": "18134107487477618",
-      "media_product_type": "STORY",
-      "media_type": "IMAGE",
-      "permalink": "https://www.instagram.com/stories/birkleyn_sound/4043507448293218568",
-      "timestamp": "2026-12-02T20:34:31+0000",
-      "by": "team"
-    },
-    {
-      "id": "18012796682786623",
-      "caption": "@qoser___ \n@baajar.paris \n@mathipi19 \n@mathipinblu \n@rusanfiliztek \n@eliyomusic \n@sitargehfestivite \n@stephanieandresartiste \n@netammusic \n@nanna.paris \n@ines.echonoir \n@dida.broderie \n@didagunduz",
-      "media_product_type": "STORY",
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/stories/birkleyn_sound/4043506491790600765",
-      "timestamp": "2026-12-02T20:32:37+0000",
-      "by": "team"
-    }
-  ]
+  "stories": []
 }
