@@ -93,7 +93,7 @@
   "items": [
     {
       "id": "R01",
-      "date": "2026-11-30",
+      "date": "trigger",
       "time": "13:00",
       "channel": "instagram",
       "format": "carousel",
@@ -109,7 +109,8 @@
         "rusanfiliztek",
         "eliyomusic"
       ],
-      "status": "draft"
+      "status": "draft",
+      "trigger": "photos de la soirée reçues (le Drive n'a que des vidéos)"
     },
     {
       "id": "R02",
@@ -128,12 +129,12 @@
     },
     {
       "id": "SG10",
-      "date": "2026-12-01",
+      "date": "2026-12-05",
       "time": "10:00",
       "channel": "shotgun",
       "format": "event",
       "mode": "shotgun",
-      "title": "Shotgun : événement du 19 en public (ou pré-inscription si les prix ne sont pas prêts), artistes ajoutés",
+      "title": "Shotgun : vérifier la page du 19 (artistes ajoutés pour la notification, description, lien en bio)",
       "checklist": [
         "Description : leur texte (Merci d'avoir été si nombreux…) + programme + infos pratiques",
         "Visibilité Public : Shotgun prévient nos abonnés et ceux des artistes",
@@ -148,7 +149,7 @@
     },
     {
       "id": "EM03",
-      "date": "2026-12-01",
+      "date": "2026-12-06",
       "time": "11:00",
       "channel": "shotgun newsletter",
       "format": "email",
@@ -157,15 +158,14 @@
       "subject_fr": "Merci pour la traversée. On remet ça le 19 décembre.",
       "body_fr": "Le 27 novembre, Istanbul est venue s'amarrer au pont Marie, et vous étiez à bord. Vos retours nous ont beaucoup touchés : merci.\n\nAlors on remet ça. Le samedi 19 décembre, de 19h à 2h, on se retrouve chez Nanna, la péniche face à Notre-Dame. À l'approche du solstice : musiques, poésie, et les stands d'artistes et de créateurs du Baazar.\n\nVous étiez là la première fois : [À CONFIRMER : tarif ou accès prioritaire pour vous]. Billets : [lien Shotgun].\n\nÀ très vite, de l'autre côté du pont.\nAli, Ruşan et toute l'équipe",
       "needs": [
-        "Lien Shotgun",
-        "Photos",
+        "Lien Shotgun du 19",
         "Avantage pour les acheteurs du 27 ?"
       ],
       "status": "draft"
     },
     {
       "id": "W10",
-      "date": "2026-12-01",
+      "date": "2026-12-06",
       "time": "12:00",
       "channel": "website",
       "format": "banner",
@@ -219,7 +219,8 @@
         "rusanfiliztek",
         "nanna.paris"
       ],
-      "status": "draft"
+      "status": "retired",
+      "retired_why": "L'équipe a posté l'affiche et l'annonce le 2 déc. (18h41) : pas de doublon."
     },
     {
       "id": "ANN1S",
@@ -237,11 +238,12 @@
         "Affiche story 1080×1920",
         "Lien Shotgun"
       ],
-      "status": "draft"
+      "status": "retired",
+      "retired_why": "L'équipe a posté l'affiche et l'annonce le 2 déc. (18h41) : pas de doublon."
     },
     {
       "id": "PART1",
-      "date": "2026-12-03",
+      "date": "2026-12-06",
       "time": "15:00",
       "channel": "partenaires",
       "format": "outreach",
@@ -256,22 +258,27 @@
     },
     {
       "id": "V11",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "time": "18:30",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
-      "title": "« Ce que vous avez manqué » #1 : le live du 27",
-      "caption_fr": "21h, la péniche se tait et Istanbul prend la parole.\nLe 19 décembre, la suite s'écrit chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Vidéos de la soirée",
-        "Un moment différent du Reel posté par l'équipe le 29 nov."
+      "title": "Reel « Personne n'était assis » : la piste du 27 vue depuis la scène (son en direct)",
+      "caption_fr": "Le 27 novembre, vu depuis la scène : Ruşan Filiztek au saz, et devant lui, plus personne n'était assis.\nLe son d'Istanbul revient le samedi 19 décembre, chez Nanna, face à Notre-Dame. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [],
+      "status": "approved",
+      "visuals": [
+        "video:reel-v11"
       ],
-      "status": "draft"
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "approval": "standing",
+      "source": "Drive d'Ali, DJI_20261127234852_0063 (0–22 s), son en direct"
     },
     {
       "id": "CDS1",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "time": "20:00",
       "channel": "instagram",
       "format": "story",
@@ -292,10 +299,10 @@
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
-      "title": "« Ce que vous avez manqué » #2 : minuit, la foule",
+      "title": "Reel « Ce que vous avez manqué » : le sourire de Doğan, la piste (son en direct)",
       "caption_fr": "Minuit, et plus personne n'était assis.\nLe 19 décembre, on recommence, face à Notre-Dame, avec le son d'Istanbul.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "needs": [
-        "Vidéos de la soirée"
+        "Montage à faire : DJI_0062 (56–63 s) + DJI_0053"
       ],
       "status": "draft"
     },
@@ -385,20 +392,23 @@
     },
     {
       "id": "V15",
-      "date": "2026-12-11",
+      "date": "2026-12-07",
       "time": "18:30",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
-      "title": "Reel artiste : Ruşan Filiztek (live session)",
-      "caption_fr": "Avant le solstice, une voix d'Istanbul.\nRuşan Filiztek, le samedi 19 décembre chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Extrait vidéo"
-      ],
+      "title": "Reel Ruşan Filiztek : il chante et montre la salle (son en direct)",
+      "caption_fr": "Ruşan Filiztek, le 27 novembre sur la péniche : une voix d'Istanbul, et toute la salle avec lui.\nSamedi 19 décembre, il revient chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [],
       "collaborators": [
         "rusanfiliztek"
       ],
-      "status": "draft"
+      "status": "approved",
+      "visuals": [
+        "video:reel-v15"
+      ],
+      "approval": "standing",
+      "source": "Drive d'Ali, DJI_20261127234006_0060 (43–62 s), son en direct"
     },
     {
       "id": "V16",
@@ -558,25 +568,42 @@
     {
       "id": "ST05",
       "date": "2026-12-05",
-      "time": "12:00",
+      "time": "18:45",
       "channel": "instagram",
       "format": "story",
-      "mode": "auto",
-      "title": "Story : un moment du 27 en boucle + « Le 19, chez Nanna »",
+      "mode": "manual",
+      "title": "Story : partager le Reel du jour + sticker lien « Billets »",
       "text_fr": "Le 19, Istanbul revient. Chez Nanna.",
-      "needs": [
-        "Vidéos de la soirée"
-      ],
-      "status": "draft"
+      "needs": [],
+      "status": "approved",
+      "checklist": [
+        "Après 18h30 : ouvrir le Reel « Personne n'était assis » → Partager en story",
+        "Ajouter le sticker lien vers la billetterie (texte : Billets)"
+      ]
     }
   ],
   "account_check": {
-    "date": "2026-11-29",
+    "date": "2026-12-05",
     "seen": [
-      "29 nov. 11h03 · Reel de l'équipe : merci + extrait live + « le 19 décembre sur la péniche @nanna.paris »",
-      "29 nov. · 2 stories de l'équipe (artistes identifiés)",
-      "26 nov. 10h24 · l'équipe a reposté le Reel du saxophone déjà publié par ZinAI le 25 (doublon)",
-      "Bio : le lien pointe encore vers la billetterie du 27"
+      "2 déc. 18h41 · affiche + annonce du 19 (avec @netammusic qui vient d'Allemagne, ateliers, broderie) : ZinAI ne la refait pas",
+      "4 déc. 13h06 · une story vidéo de l'équipe",
+      "29 nov. · Reel souvenir de l'équipe (extrait live)",
+      "Les Reels de ZinAI utilisent d'autres moments du 27 (pas ceux du 29 nov.)"
+    ]
+  },
+  "footage": {
+    "source": "Drive d'Ali « BOSPHORE SUR SEINE » : 16 vidéos DJI 1080p horizontales, 21h29 → 23h53 le 27 nov., son de la caméra (fort et propre). Pas de photos.",
+    "best": [
+      "0063 0–24 s : depuis la scène, Ruşan de dos et la piste pleine qui danse → V11",
+      "0060 43–62 s : Ruşan chante et montre la salle → V15",
+      "0062 56–63 s : Doğan rit aux percussions",
+      "0049 33–51 s : Michaël Wakko Havard au saxophone, Doğan derrière (il n'est pas à l'affiche du 19 : à présenter comme souvenir du 27)",
+      "0053 / 0061 : Ruşan et la foule ; 0061 fin : foule qui danse"
+    ],
+    "avoid": [
+      "0061 vers 2:10–2:20 : un gobelet en main (Loi Évin)",
+      "0027 / 0030 / 0033 : premières parties non identifiées, ne pas nommer",
+      "Tout est en lumière rouge : on garde l'ambiance, on baisse un peu la saturation"
     ]
   }
 }

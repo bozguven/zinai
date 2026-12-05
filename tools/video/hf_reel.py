@@ -91,7 +91,7 @@ def build(recipe_path, render=False):
         if not os.path.exists(out) and shared:
             os.link(shared[0], out) if os.stat(shared[0]).st_dev == os.stat(media).st_dev else shutil.copy(shared[0], out)
         if not os.path.exists(out):
-            sh(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(src_dir, clip), '-an', '-vf', 'scale=1080:1920,fps=30',
+            sh(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(src_dir, clip), '-an', '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', out])
 
     # shots on the beat grid; the last shot is stretched to the end
@@ -99,6 +99,8 @@ def build(recipe_path, render=False):
     for k, (clip, ms, nb) in enumerate(r['shots']):
         if t >= total_beats: break
         nb = total_beats - t if k == len(r['shots']) - 1 else min(nb, total_beats - t)
+        if ms == 'sync':  # live footage: picture follows its own sound (clip == audio src)
+            ms = round(a['start'] + first + t * B, 3)
         shots.append((f's{k+1}', clip, ms, t, nb)); t += nb
     end_from = total_beats - r.get('end_beats', 8)
 
@@ -174,10 +176,10 @@ def build(recipe_path, render=False):
       <div id="brand" class="t clip" data-start="0" data-duration="{dur}" data-track-index="3">BOSPHORE SUR SEINE</div>
 {tdivs}
       <div id="endline" class="t clip" data-start="{es}" data-duration="{ed}" data-track-index="4">{E(r["end_line"])}</div>
-      <div id="info" class="t clip" data-start="{info_s}" data-duration="{round(dur-info_s,3)}" data-track-index="5">Vendredi 27.11 · 20h30 → 4h<br />Péniche Le Marcounet · Pont Marie</div>
+      <div id="info" class="t clip" data-start="{info_s}" data-duration="{round(dur-info_s,3)}" data-track-index="5">{r.get("info_html", "Vendredi 27.11 · 20h30 → 4h<br />Péniche Le Marcounet · Pont Marie")}</div>
       <div id="lineup" class="t clip" data-start="{info_s}" data-duration="{round(dur-info_s,3)}" data-track-index="9">{r.get("lineup_html", LINEUP)}</div>
       <div id="cta" class="t clip" data-start="{cta_s}" data-duration="{round(dur-cta_s,3)}" data-track-index="6"><span>{E(cta_text)}</span></div>
-      <div id="presented" class="t clip" data-start="{es}" data-duration="{ed}" data-track-index="8">{E(r.get("presented_by", "Présenté par L'Heur du Spectacle"))}</div>
+      {f'<div id="presented" class="t clip" data-start="{es}" data-duration="{ed}" data-track-index="8">{E(r.get("presented_by", "Présenté par L'Heur du Spectacle"))}</div>' if r.get("presented_by", "Présenté par L'Heur du Spectacle") else ''}
       <div id="credit" class="t clip" data-start="0" data-duration="{dur}" data-track-index="7">{E(r.get("credit",""))}</div>
       <audio id="music" src="assets/media/track.wav" data-start="0" data-duration="{dur}" data-volume="1" data-fade-in="0.05" data-fade-out="1.2" data-track-index="8"></audio>
     </div>
