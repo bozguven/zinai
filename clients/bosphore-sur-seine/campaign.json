@@ -101,7 +101,7 @@
       "title": "Reel « Personne n'était assis » : la piste du 27 vue depuis la scène (son en direct)",
       "caption_fr": "Le 27 novembre, vu depuis la scène : Ruşan Filiztek au saz, et devant lui, plus personne n'était assis.\nLe son d'Istanbul revient le samedi 19 décembre, chez Nanna, face à Notre-Dame. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "visuals": [
         "video:reel-v11"
       ],
@@ -109,7 +109,16 @@
         "rusanfiliztek"
       ],
       "approval": "standing",
-      "source": "Drive d'Ali, DJI_20261127234852_0063 (0–22 s), son en direct"
+      "source": "Drive d'Ali, DJI_20261127234852_0063 (0–22 s), son en direct",
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18189541453422209",
+          "at": "2026-12-05T17:32:25.140Z"
+        }
+      }
     },
     {
       "id": "ST05",
