@@ -92,38 +92,474 @@
   },
   "items": [
     {
-      "id": "R01",
-      "date": "trigger",
+      "id": "V11",
+      "date": "2026-12-05",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Personne n'était assis » : la piste du 27 vue depuis la scène (son en direct)",
+      "caption_fr": "Le 27 novembre, vu depuis la scène : Ruşan Filiztek au saz, et devant lui, plus personne n'était assis.\nLe son d'Istanbul revient le samedi 19 décembre, chez Nanna, face à Notre-Dame. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [],
+      "status": "approved",
+      "visuals": [
+        "video:reel-v11"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "approval": "standing",
+      "source": "Drive d'Ali, DJI_20261127234852_0063 (0–22 s), son en direct"
+    },
+    {
+      "id": "ST05",
+      "date": "2026-12-05",
+      "time": "18:45",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Story : partager le Reel du jour + sticker lien « Billets »",
+      "text_fr": "Le 19, Istanbul revient. Chez Nanna.",
+      "needs": [],
+      "status": "approved",
+      "checklist": [
+        "Après 18h30 : ouvrir le Reel « Personne n'était assis » → Partager en story",
+        "Ajouter le sticker lien vers la billetterie (texte : Billets)"
+      ]
+    },
+    {
+      "id": "PH1",
+      "date": "2026-12-06",
       "time": "13:00",
       "channel": "instagram",
       "format": "carousel",
       "mode": "auto",
-      "title": "Carrousel photos du 27 : « identifiez-vous » (le merci et l'annonce ont déjà été postés par l'équipe le 29)",
-      "caption_fr": "Les visages du 27 novembre, au pied du pont Marie, quand Istanbul remontait la Seine.\nRetrouvez-vous sur les photos et identifiez-vous, puis envoyez-les à celles et ceux qui viennent le 19.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\n\nPhotos : [À CONFIRMER : crédit photographe]",
-      "needs": [
-        "Les photos de la soirée (10 maximum)",
-        "Crédit du photographe",
-        "Vérifier que l'équipe n'a pas déjà posté ses photos (instagram-recent)"
+      "title": "Carrousel photos du 27 : « Retrouvez-vous » (9 images tirées des vidéos)",
+      "visuals": [
+        "img/ph1-1",
+        "img/ph1-2",
+        "img/ph1-3",
+        "img/ph1-4",
+        "img/ph1-5",
+        "img/ph1-6",
+        "img/ph1-7",
+        "img/ph1-8",
+        "img/ph1-9"
       ],
       "collaborators": [
         "rusanfiliztek",
-        "eliyomusic"
+        "d_g_npoy",
+        "michael_wakko_havard"
       ],
-      "status": "draft",
-      "trigger": "photos de la soirée reçues (le Drive n'a que des vidéos)"
+      "caption_fr": "Le 27 novembre, au pied du pont Marie, quand le son d'Istanbul remontait la Seine.\nRetrouvez-vous sur les photos et identifiez-vous, puis envoyez-les à celles et ceux qui viennent le 19. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "status": "approved",
+      "approval": "standing"
     },
     {
-      "id": "R02",
-      "date": "2026-11-30",
+      "id": "V12",
+      "date": "2026-12-06",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Ces sourires-là » : la basse, les percussions de Doğan (son en direct)",
+      "visuals": [
+        "video:reel-v12"
+      ],
+      "collaborators": [
+        "d_g_npoy",
+        "rusanfiliztek"
+      ],
+      "caption_fr": "Ces sourires-là, le 27 novembre sur la péniche : la basse, les percussions de Doğan Poyraz, Ruşan Filiztek au milieu, et Istanbul dans toute la salle.\nLe 19 décembre, la traversée continue chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0062 49–64 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "CDS1",
+      "date": "2026-12-06",
       "time": "20:00",
       "channel": "instagram",
       "format": "story",
       "mode": "manual",
-      "title": "Stories : repartager les stories des invités du 27",
-      "text_fr": "Merci pour cette traversée.",
+      "title": "Story compte à rebours « 19.12 »",
+      "text_fr": "Istanbul revient le 19.12.",
+      "sticker_spec": {
+        "type": "compte à rebours",
+        "titre": "Bosphore sur Seine",
+        "date": "19 décembre, 19h"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "ANN2",
+      "date": "2026-12-07",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "carousel",
+      "mode": "auto",
+      "title": "Carrousel programme du 19 : NETAM, Ruşan Filiztek, QOSER, Friends & poésie, Baazar",
+      "visuals": [
+        "img/ann2-1",
+        "img/ann2-2",
+        "img/ann2-3",
+        "img/ann2-4",
+        "img/ann2-5",
+        "img/ann2-6",
+        "img/ann2-7"
+      ],
+      "collaborators": [
+        "rusanfiliztek",
+        "netammusic",
+        "nanna.paris"
+      ],
+      "caption_fr": "Le programme du samedi 19 décembre, chez Nanna, face à Notre-Dame.\nNETAM, qui nous rejoint spécialement d'Allemagne, Ruşan Filiztek, QOSER, Friends et la poésie. Et tout au long de la soirée, le Baazar : stands de créateurs et d'artistes, broderie, ateliers participatifs.\nD'Istanbul à Paris, la nuit la plus longue de l'année se passe en musique.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "V15",
+      "date": "2026-12-07",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel Ruşan Filiztek : il chante et montre la salle (son en direct)",
+      "caption_fr": "Ruşan Filiztek, le 27 novembre sur la péniche : une voix d'Istanbul, et toute la salle avec lui.\nSamedi 19 décembre, il revient chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "needs": [],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "status": "approved",
+      "visuals": [
+        "video:reel-v15"
+      ],
+      "approval": "standing",
+      "source": "Drive d'Ali, DJI_20261127234006_0060 (43–62 s), son en direct"
+    },
+    {
+      "id": "ST08",
+      "date": "2026-12-08",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo « Le 19, Istanbul revient »",
+      "visuals": [
+        "video:story-st08"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "V13",
+      "date": "2026-12-08",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Le saxophone » : Michaël Wakko Havard le 27 (souvenir, son en direct)",
+      "visuals": [
+        "video:reel-v13"
+      ],
+      "collaborators": [
+        "michael_wakko_havard",
+        "d_g_npoy"
+      ],
+      "caption_fr": "Le 27 novembre, le saxophone de Michaël Wakko Havard sur la péniche, et le son d'Istanbul tout autour.\nLa traversée continue le samedi 19 décembre, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0049 33–51 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "INFO1",
+      "date": "2026-12-09",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "post",
+      "mode": "auto",
+      "title": "Post infos pratiques : horaires, adresse, métro",
+      "visuals": [
+        "img/info1-1"
+      ],
+      "caption_fr": "Tout ce qu'il faut savoir pour samedi 19 décembre.\n19h → 2h, chez Nanna, la péniche du port de Montebello, face à Notre-Dame.\nMétro 10 Maubert-Mutualité · RER B et C Saint-Michel Notre-Dame.\nEnregistrez ce post, et venez écouter Istanbul de l'autre côté de la Seine.\n\nBillets : lien en bio",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "QZ1",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Story quiz / question : « Un poème pour la nuit la plus longue ? »",
+      "sticker_spec": {
+        "type": "question",
+        "texte": "Un vers qui vous accompagne ?"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "V16",
+      "date": "2026-12-10",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Toute la salle » (son en direct)",
+      "visuals": [
+        "video:reel-v16"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "caption_fr": "Toute la salle, le 27 novembre au Marcounet : Ruşan Filiztek sur scène, et devant lui, le son d'Istanbul repris par tout le monde.\nLe 19 décembre, on remet ça chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0053 18–32 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "V19",
+      "date": "2026-12-11",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Le saz et les platines » (son en direct)",
+      "visuals": [
+        "video:reel-v19"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "caption_fr": "Le saz de Ruşan Filiztek et les platines, la même nuit, sur la même péniche. C'est ça, le son d'Istanbul à Paris.\nSamedi 19 décembre, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0044 0–20 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "ST12",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo « Dans une semaine »",
+      "visuals": [
+        "video:story-st12"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "V18",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Ça commence doucement » (son en direct)",
+      "visuals": [
+        "video:reel-v18"
+      ],
+      "collaborators": [
+        "rusanfiliztek",
+        "d_g_npoy"
+      ],
+      "caption_fr": "Au début, ça commence doucement : un saz, des percussions, et Istanbul qui s'installe sur la Seine.\nDans une semaine, le samedi 19 décembre, tout recommence dès 19h chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0042 0–24 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "TIER1",
+      "date": "2026-12-13",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story : changement de tarif annoncé (« Les premiers billets ferment… »)",
+      "needs": [
+        "Paliers et dates de changement"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V14",
+      "date": "2026-12-13",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel artiste : NETAM",
+      "needs": [
+        "Vidéo de NETAM",
+        "Qui est NETAM (bio, handle)"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V20",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel « Minuit approchait » : la piste (son en direct)",
+      "visuals": [
+        "video:reel-v20"
+      ],
+      "caption_fr": "Minuit approchait, et la piste ne désemplissait pas. Le 27 novembre, le son d'Istanbul a tenu toute la péniche.\nSamedi, on remet ça chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "DJI_0061 126–150 s",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "ST15",
+      "date": "2026-12-15",
+      "time": "12:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo « Plus que 4 jours »",
+      "visuals": [
+        "video:story-st15"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "QOS1",
+      "date": "2026-12-15",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel artiste : QOSER",
+      "needs": [
+        "Vidéo de QOSER",
+        "Bio, handle"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V17",
+      "date": "2026-12-16",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel : la poésie (lecture, voix)",
+      "needs": [
+        "Vidéo du ou de la poète"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CD17",
+      "date": "2026-12-17",
+      "time": "10:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo J-2",
+      "visuals": [
+        "video:story-cd17"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "EM04",
+      "date": "2026-12-17",
+      "time": "11:00",
+      "channel": "shotgun newsletter",
+      "format": "email",
+      "mode": "shotgun",
+      "title": "Email « dernières places »",
+      "subject_fr": "Samedi, Istanbul revient chez Nanna. Dernières places en ligne.",
+      "needs": [
+        "État des ventes"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "V22",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel J-2 « Dans deux jours » (son en direct)",
+      "visuals": [
+        "video:reel-v22"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "caption_fr": "Dans deux jours, le son d'Istanbul revient sur la Seine.\nSamedi 19 décembre : NETAM, Ruşan Filiztek, QOSER, Friends, la poésie et le Baazar, chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "CD18B",
+      "date": "2026-12-18",
+      "time": "10:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo J-1",
+      "visuals": [
+        "video:story-cd18b"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "V23",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "channel": "instagram + tiktok + youtube shorts",
+      "format": "reel",
+      "mode": "auto",
+      "title": "Reel J-1 « Demain » (son en direct)",
+      "visuals": [
+        "video:reel-v23"
+      ],
+      "collaborators": [
+        "rusanfiliztek",
+        "netammusic"
+      ],
+      "caption_fr": "Demain, 19h. Ruşan Filiztek, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "CD19B",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "auto",
+      "title": "Story vidéo « Ce soir »",
+      "visuals": [
+        "video:story-cd19b"
+      ],
+      "status": "approved",
+      "approval": "standing"
+    },
+    {
+      "id": "LIVE1",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "channel": "instagram",
+      "format": "story",
+      "mode": "manual",
+      "title": "Stories en direct pendant la soirée (sans verres à l'image)",
       "checklist": [
-        "Ouvrir les mentions de @birkleyn_sound",
-        "Repartager 5 à 10 stories d'invités (pas de verres à l'image : Loi Évin)"
+        "Une story par heure : arrivée, live, poésie, Baazar, la piste",
+        "Pas d'alcool à l'image"
       ],
       "status": "draft"
     },
@@ -183,6 +619,70 @@
       "status": "draft"
     },
     {
+      "id": "PART1",
+      "date": "2026-12-06",
+      "time": "15:00",
+      "channel": "partenaires",
+      "format": "outreach",
+      "mode": "shotgun",
+      "title": "Partenaires : Nanna (repartage, newsletter), anciens des lycées francophones d'Istanbul, associations",
+      "checklist": [
+        "ZinAI écrit les messages (français / turc)",
+        "Ali et Ruşan envoient",
+        "Lien promoteur Shotgun pour chacun"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "ADS2",
+      "date": "2026-12-08",
+      "time": "12:00",
+      "channel": "meta ads",
+      "format": "ad",
+      "mode": "meta-ads",
+      "title": "Pub de relance (~50–60 €) : vidéos vues + comptes Instagram, Paris",
+      "needs": [
+        "Billetterie ouverte",
+        "Budget confirmé"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "BZ1",
+      "date": "2026-12-10",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "carousel",
+      "mode": "auto",
+      "title": "Le Baazar : les artistes et créateurs des stands",
+      "needs": [
+        "Liste des stands, photos"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R01",
+      "date": "trigger",
+      "time": "13:00",
+      "channel": "instagram",
+      "format": "carousel",
+      "mode": "auto",
+      "title": "Carrousel photos du 27 : « identifiez-vous » (le merci et l'annonce ont déjà été postés par l'équipe le 29)",
+      "caption_fr": "Les visages du 27 novembre, au pied du pont Marie, quand Istanbul remontait la Seine.\nRetrouvez-vous sur les photos et identifiez-vous, puis envoyez-les à celles et ceux qui viennent le 19.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\n\nPhotos : [À CONFIRMER : crédit photographe]",
+      "needs": [
+        "Les photos de la soirée (10 maximum)",
+        "Crédit du photographe",
+        "Vérifier que l'équipe n'a pas déjà posté ses photos (instagram-recent)"
+      ],
+      "collaborators": [
+        "rusanfiliztek",
+        "eliyomusic"
+      ],
+      "status": "retired",
+      "trigger": "photos de la soirée reçues (le Drive n'a que des vidéos)",
+      "retired_why": "Remplacé par PH1 (carrousel de photos tirées des vidéos)."
+    },
+    {
       "id": "R03",
       "date": "2026-12-02",
       "time": "18:30",
@@ -240,346 +740,6 @@
       ],
       "status": "retired",
       "retired_why": "L'équipe a posté l'affiche et l'annonce le 2 déc. (18h41) : pas de doublon."
-    },
-    {
-      "id": "PART1",
-      "date": "2026-12-06",
-      "time": "15:00",
-      "channel": "partenaires",
-      "format": "outreach",
-      "mode": "shotgun",
-      "title": "Partenaires : Nanna (repartage, newsletter), anciens des lycées francophones d'Istanbul, associations",
-      "checklist": [
-        "ZinAI écrit les messages (français / turc)",
-        "Ali et Ruşan envoient",
-        "Lien promoteur Shotgun pour chacun"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V11",
-      "date": "2026-12-05",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel « Personne n'était assis » : la piste du 27 vue depuis la scène (son en direct)",
-      "caption_fr": "Le 27 novembre, vu depuis la scène : Ruşan Filiztek au saz, et devant lui, plus personne n'était assis.\nLe son d'Istanbul revient le samedi 19 décembre, chez Nanna, face à Notre-Dame. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [],
-      "status": "approved",
-      "visuals": [
-        "video:reel-v11"
-      ],
-      "collaborators": [
-        "rusanfiliztek"
-      ],
-      "approval": "standing",
-      "source": "Drive d'Ali, DJI_20261127234852_0063 (0–22 s), son en direct"
-    },
-    {
-      "id": "CDS1",
-      "date": "2026-12-06",
-      "time": "20:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Story compte à rebours « 19.12 »",
-      "text_fr": "Istanbul revient le 19.12.",
-      "sticker_spec": {
-        "type": "compte à rebours",
-        "titre": "Bosphore sur Seine",
-        "date": "19 décembre, 19h"
-      },
-      "status": "draft"
-    },
-    {
-      "id": "V12",
-      "date": "2026-12-06",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel « Ce que vous avez manqué » : le sourire de Doğan, la piste (son en direct)",
-      "caption_fr": "Minuit, et plus personne n'était assis.\nLe 19 décembre, on recommence, face à Notre-Dame, avec le son d'Istanbul.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Montage à faire : DJI_0062 (56–63 s) + DJI_0053"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "ANN2",
-      "date": "2026-12-07",
-      "time": "13:00",
-      "channel": "instagram",
-      "format": "carousel",
-      "mode": "auto",
-      "title": "Carrousel programmation : NETAM, Ruşan Filiztek, QOSER, la poésie, le Baazar",
-      "needs": [
-        "Photos et bios courtes des artistes",
-        "Qui lit la poésie ?",
-        "Horaires des sets"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V13",
-      "date": "2026-12-08",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel « Nanna » : la péniche face à Notre-Dame, le solstice",
-      "caption_fr": "Face à Notre-Dame, une péniche pleine de livres. Le 19 décembre, Istanbul y apporte sa musique, ses poèmes et la nuit la plus longue de l'année.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Images de Nanna (leur compte, avec accord) ou à filmer"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "ADS2",
-      "date": "2026-12-08",
-      "time": "12:00",
-      "channel": "meta ads",
-      "format": "ad",
-      "mode": "meta-ads",
-      "title": "Pub de relance (~50–60 €) : vidéos vues + comptes Instagram, Paris",
-      "needs": [
-        "Billetterie ouverte",
-        "Budget confirmé"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V14",
-      "date": "2026-12-09",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel artiste : NETAM",
-      "needs": [
-        "Vidéo de NETAM",
-        "Qui est NETAM (bio, handle)"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "BZ1",
-      "date": "2026-12-10",
-      "time": "13:00",
-      "channel": "instagram",
-      "format": "carousel",
-      "mode": "auto",
-      "title": "Le Baazar : les artistes et créateurs des stands",
-      "needs": [
-        "Liste des stands, photos"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "QZ1",
-      "date": "2026-12-10",
-      "time": "20:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Story quiz / question : « Un poème pour la nuit la plus longue ? »",
-      "sticker_spec": {
-        "type": "question",
-        "texte": "Un vers qui vous accompagne ?"
-      },
-      "status": "draft"
-    },
-    {
-      "id": "V15",
-      "date": "2026-12-07",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel Ruşan Filiztek : il chante et montre la salle (son en direct)",
-      "caption_fr": "Ruşan Filiztek, le 27 novembre sur la péniche : une voix d'Istanbul, et toute la salle avec lui.\nSamedi 19 décembre, il revient chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [],
-      "collaborators": [
-        "rusanfiliztek"
-      ],
-      "status": "approved",
-      "visuals": [
-        "video:reel-v15"
-      ],
-      "approval": "standing",
-      "source": "Drive d'Ali, DJI_20261127234006_0060 (43–62 s), son en direct"
-    },
-    {
-      "id": "V16",
-      "date": "2026-12-12",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel artiste : QOSER",
-      "needs": [
-        "Vidéo de QOSER",
-        "Bio, handle"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "TIER1",
-      "date": "2026-12-13",
-      "time": "12:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "auto",
-      "title": "Story : changement de tarif annoncé (« Les premiers billets ferment… »)",
-      "needs": [
-        "Paliers et dates de changement"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V17",
-      "date": "2026-12-14",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel : la poésie (lecture, voix)",
-      "needs": [
-        "Vidéo du ou de la poète"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V18",
-      "date": "2026-12-15",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel « Il y a trois semaines » : le meilleur moment du 27",
-      "caption_fr": "Il y a trois semaines, Istanbul remontait la Seine. Samedi, elle revient.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Vidéos de la soirée"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V19",
-      "date": "2026-12-16",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel : répétition / préparation du 19",
-      "needs": [
-        "Images de la répétition (à filmer)"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "CD17",
-      "date": "2026-12-17",
-      "time": "10:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "auto",
-      "title": "Story J-2",
-      "text_fr": "Istanbul arrive samedi.",
-      "status": "draft"
-    },
-    {
-      "id": "EM04",
-      "date": "2026-12-17",
-      "time": "11:00",
-      "channel": "shotgun newsletter",
-      "format": "email",
-      "mode": "shotgun",
-      "title": "Email « dernières places »",
-      "subject_fr": "Samedi, Istanbul revient chez Nanna. Dernières places en ligne.",
-      "needs": [
-        "État des ventes"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "V20",
-      "date": "2026-12-17",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel J-2 : le programme heure par heure",
-      "needs": [
-        "Horaires des sets"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "CD18B",
-      "date": "2026-12-18",
-      "time": "10:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "auto",
-      "title": "Story J-1",
-      "text_fr": "Demain, on traverse.",
-      "status": "draft"
-    },
-    {
-      "id": "V21",
-      "date": "2026-12-18",
-      "time": "18:30",
-      "channel": "instagram + tiktok + youtube shorts",
-      "format": "reel",
-      "mode": "auto",
-      "title": "Reel J-1 : « Demain, chez Nanna »",
-      "caption_fr": "Demain, la nuit la plus longue de l'année commence à 19h, face à Notre-Dame. Istanbul vous attend à bord.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "needs": [
-        "Vidéo"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "CD19B",
-      "date": "2026-12-19",
-      "time": "10:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "auto",
-      "title": "Story « Ce soir »",
-      "text_fr": "Ce soir, Istanbul est chez Nanna.",
-      "status": "draft"
-    },
-    {
-      "id": "LIVE1",
-      "date": "2026-12-19",
-      "time": "20:00",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Stories en direct pendant la soirée (sans verres à l'image)",
-      "checklist": [
-        "Une story par heure : arrivée, live, poésie, Baazar, la piste",
-        "Pas d'alcool à l'image"
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "ST05",
-      "date": "2026-12-05",
-      "time": "18:45",
-      "channel": "instagram",
-      "format": "story",
-      "mode": "manual",
-      "title": "Story : partager le Reel du jour + sticker lien « Billets »",
-      "text_fr": "Le 19, Istanbul revient. Chez Nanna.",
-      "needs": [],
-      "status": "approved",
-      "checklist": [
-        "Après 18h30 : ouvrir le Reel « Personne n'était assis » → Partager en story",
-        "Ajouter le sticker lien vers la billetterie (texte : Billets)"
-      ]
     }
   ],
   "account_check": {
@@ -601,6 +761,7 @@
       "0053 / 0061 : Ruşan et la foule ; 0061 fin : foule qui danse"
     ],
     "avoid": [
+      "0061 126–134 s : gobelets en plastique en main (Loi Évin) → V20 et ST15 commencent après",
       "0061 vers 2:10–2:20 : un gobelet en main (Loi Évin)",
       "0027 / 0030 / 0033 : premières parties non identifiées, ne pas nommer",
       "Tout est en lumière rouge : on garde l'ambiance, on baisse un peu la saturation"

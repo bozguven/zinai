@@ -69,6 +69,9 @@ function targets(i) {
       const fb = vid(i.variants?.facebook_feed) || reel;
       if (fb) t.push({ net: 'facebook', kind: fb.startsWith('feed') ? 'video' : 'reel', file: `video/${fb}.mp4` });
     }
+  } else if (i.format === 'carousel') {
+    const imgs = (i.visuals || []).filter((x) => !x.startsWith('video:')).map((x) => `${x}.jpg`);
+    if (imgs.length >= 2 && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'carousel', file: imgs[0], files: imgs.slice(0, 10) });
   } else if (i.format === 'post') {
     const img = (i.visuals || []).find((x) => !x.startsWith('video:'));
     if (img && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'post', file: `${img}.jpg` });
@@ -95,9 +98,11 @@ function blockers(i) {
   for (const x of i.blocked_by || []) b.push(`blocked: ${x}`);
   if (!targets(i).length) b.push('no Instagram/Facebook target or no media');
   for (const t of targets(i)) {
-    const f = path.join(OUT, t.file);
-    if (!fs.existsSync(f)) b.push(`missing file ${t.file}`);
-    else if (f.endsWith('.mp4') && !hasAudio(f)) b.push(`no sound in ${t.file}`);
+    for (const file of t.files || [t.file]) {
+      const f = path.join(OUT, file);
+      if (!fs.existsSync(f)) b.push(`missing file ${file}`);
+      else if (f.endsWith('.mp4') && !hasAudio(f)) b.push(`no sound in ${file}`);
+    }
   }
   return [...new Set(b)];
 }
@@ -161,6 +166,21 @@ async function publishInstagram(i, t) {
     const data = bytes(t.file);
     await api('POST', `https://rupload.facebook.com/ig-api-upload/${V}/${container}`, {},
       { offset: '0', file_size: String(data.length), 'Content-Type': 'application/octet-stream' }, data);
+  } else if (t.kind === 'carousel') {
+    // carousel: one container per image (JPEG, fetched by Instagram from publish-media), then the parent
+    const kids = [];
+    for (const f of t.files) {
+      const k = (await api('POST', `${ig}/media`, { image_url: `${RAW}/${f}`, is_carousel_item: true })).id;
+      await igWait(k); kids.push(k);
+    }
+    const params = { media_type: 'CAROUSEL', children: kids.join(','), caption: caption(i) };
+    const collab = (i.collaborators || []).filter((x) => /^@?[\w.]+$/.test(x)).map((x) => x.replace('@', ''));
+    if (collab.length) params.collaborators = collab;
+    container = await api('POST', `${ig}/media`, params).then((r) => r.id).catch(async (e) => {
+      if (!params.collaborators || !/not visible|collaborat/i.test(e.message)) throw e;
+      i.collab_todo = params.collaborators; delete params.collaborators;
+      return (await api('POST', `${ig}/media`, params)).id;
+    });
   } else {
     // images: Instagram fetches them itself (JPEG only), from the public publish-media branch
     const params = { image_url: `${RAW}/${t.file}` };
@@ -217,7 +237,7 @@ if (cmd === 'plan') {
 } else if (cmd === 'media') {
   const files = new Set();
   // only items that could really go out: the repo is public, so blocked media is never uploaded
-  for (const { i } of queue) if (!blockers(i).filter((b) => !b.startsWith('missing file')).length) for (const t of targets(i)) files.add(t.file);
+  for (const { i } of queue) if (!blockers(i).filter((b) => !b.startsWith('missing file')).length) for (const t of targets(i)) for (const f of t.files || [t.file]) files.add(f);
   log([...files].join('\n'));
 } else if (cmd === 'check') {
   if (!TOKEN) { log('META_PAGE_TOKEN is not set.'); process.exit(1); }

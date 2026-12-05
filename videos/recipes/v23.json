@@ -1,0 +1,46 @@
+{
+ "credit": "Images : Bosphore sur Seine, 27.11, Péniche Le Marcounet · son en direct",
+ "media_dir": "/home/claude/media/bss2",
+ "info_html": "Samedi 19.12 · 19h → 2h<br />Nanna · face à Notre-Dame",
+ "lineup_html": "NETAM · Ruşan Filiztek · QOSER · Friends<br />Poésie · Baazar",
+ "presented_by": "",
+ "id": "v23",
+ "audio": {
+  "src": "v_rusan.mp4",
+  "start": 0.0,
+  "seconds": 18
+ },
+ "shots": [
+  [
+   "v_rusan.mp4",
+   "sync",
+   8
+  ],
+  [
+   "v_rusan.mp4",
+   "sync",
+   8
+  ],
+  [
+   "v_rusan.mp4",
+   "sync",
+   99
+  ]
+ ],
+ "end_beats": 10,
+ "texts": [
+  {
+   "text": "Demain.",
+   "from": 0,
+   "to": 8,
+   "style": "hook"
+  },
+  {
+   "text": "Ruşan Filiztek, NETAM, QOSER, la poésie.",
+   "from": 8,
+   "to": 20,
+   "style": "line"
+  }
+ ],
+ "end_line": "Demain, 19h, chez Nanna."
+}

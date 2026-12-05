@@ -132,10 +132,13 @@ function buildBoard() {
         if (stale(poster)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1', '-i', src, '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '4', poster]);
         return `<button class="media vid" data-src="video/${esc(id)}.mp4" data-kind="video" aria-label="Lire la vidéo ${esc(id)}"><img src="img/poster-${esc(id)}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button>`;
       }
-      const src = path.join(OUT, v + '.png');
+      const ext = fs.existsSync(path.join(OUT, v + '.png')) ? '.png' : '.jpg';
+      const src = path.join(OUT, v + ext);
       if (!fs.existsSync(src)) return `<div class="ph">${esc(v)}</div>`;
-      fs.copyFileSync(src, path.join(dir, 'img', v + '.png'));
-      return `<button class="media" data-src="img/${esc(v)}.png" data-kind="img" aria-label="Agrandir ${esc(v)}"><img src="img/${esc(v)}.png" alt="${esc(v)}" loading="lazy"></button>`;
+      const rel = 'img/' + v.replace(/^img\//, '') + ext;
+      fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+      fs.copyFileSync(src, path.join(dir, rel));
+      return `<button class="media" data-src="${esc(rel)}" data-kind="img" aria-label="Agrandir ${esc(v)}"><img src="${esc(rel)}" alt="${esc(v)}" loading="lazy"></button>`;
     }).join('');
     const blocks = [];
     if (i.caption_fr) blocks.push(`<details><summary>Texte du post</summary><p>${mark(i.caption_fr)}</p></details>`);
