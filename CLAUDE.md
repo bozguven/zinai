@@ -59,7 +59,7 @@ clients/<client>/
   archive/<n-date-venue>/  past events (campaign.json + ads); the board shows their published items under « Archives »
   reports/instagram-recent.json  the account's latest posts + live stories (team vs ZinAI), written by the publisher every run
   slides/           picture-post specs (photo carousels, programme, infos) rendered by tools/images/slides.py
-  links.json        board artifact slug, website repo, Shotgun link
+  links.json        admin panel URL (website /admin, live board for Ali & Ruşan), board artifact slug, website repo, Shotgun link
   setup.md          what still has to be connected or confirmed (accounts, approvals, handles)
   posts/            older drafts (archive; campaign.json replaces them)
   visuals.json      which template renders which visual, with its text
