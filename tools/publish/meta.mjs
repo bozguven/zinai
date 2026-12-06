@@ -59,26 +59,32 @@ function parisToDate(date, time) {
 
 // ---------- what each item publishes ----------
 const vid = (ref) => (ref || '').replace(/^video:/, '');
+// visuals may also be public links to media uploaded from the admin panel (https://…): Instagram fetches them itself
+const isUrl = (x) => /^https?:\/\//.test(x || '');
+const isVid = (x) => /\.(mp4|mov)(\?|$)/i.test(x || '');
+const srcOf = (f) => (isUrl(f) ? f : `${RAW}/${f}`);
 function targets(i) {
   const t = [];
   const ch = (i.channel || '').toLowerCase();
   if (i.format === 'reel') {
     const reel = vid(i.variants?.instagram_reel || (i.visuals || []).find((v) => v.startsWith('video:reel')));
+    const reelUrl = (i.visuals || []).find((v) => isUrl(v) && isVid(v));
     if (reel && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'reel', file: `video/${reel}.mp4` });
+    else if (reelUrl && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'reel', file: reelUrl });
     if (FB && ch.includes('facebook')) {
       const fb = vid(i.variants?.facebook_feed) || reel;
       if (fb) t.push({ net: 'facebook', kind: fb.startsWith('feed') ? 'video' : 'reel', file: `video/${fb}.mp4` });
     }
   } else if (i.format === 'carousel') {
-    const imgs = (i.visuals || []).filter((x) => !x.startsWith('video:')).map((x) => `${x}.jpg`);
+    const imgs = (i.visuals || []).filter((x) => !x.startsWith('video:') && !isVid(x)).map((x) => (isUrl(x) ? x : `${x}.jpg`));
     if (imgs.length >= 2 && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'carousel', file: imgs[0], files: imgs.slice(0, 10) });
   } else if (i.format === 'post') {
-    const img = (i.visuals || []).find((x) => !x.startsWith('video:'));
-    if (img && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'post', file: `${img}.jpg` });
+    const img = (i.visuals || []).find((x) => !x.startsWith('video:') && !isVid(x));
+    if (img && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'post', file: isUrl(img) ? img : `${img}.jpg` });
   } else if (i.format === 'story') {
-    const v = (i.visuals || []).find((x) => x.startsWith('video:'));
-    const img = (i.visuals || []).find((x) => !x.startsWith('video:'));
-    const file = v ? `video/${vid(v)}.mp4` : img ? `${img}.jpg` : null;
+    const v = (i.visuals || []).find((x) => x.startsWith('video:') || (isUrl(x) && isVid(x)));
+    const img = (i.visuals || []).find((x) => !x.startsWith('video:') && !isVid(x));
+    const file = v ? (isUrl(v) ? v : `video/${vid(v)}.mp4`) : img ? (isUrl(img) ? img : `${img}.jpg`) : null;
     if (file && ch.includes('instagram')) t.push({ net: 'instagram', kind: 'story', file });
     if (FB && file && ch.includes('facebook')) t.push({ net: 'facebook', kind: 'story', file });
   }
@@ -99,6 +105,7 @@ function blockers(i) {
   if (!targets(i).length) b.push('no Instagram/Facebook target or no media');
   for (const t of targets(i)) {
     for (const file of t.files || [t.file]) {
+      if (isUrl(file)) continue; // uploaded media: Instagram fetches the link itself
       const f = path.join(OUT, file);
       if (!fs.existsSync(f)) b.push(`missing file ${file}`);
       else if (f.endsWith('.mp4') && !hasAudio(f)) b.push(`no sound in ${file}`);
@@ -149,10 +156,10 @@ async function igWait(container) {
 }
 async function publishInstagram(i, t) {
   const { ig } = await ids();
-  const isVideo = t.file.endsWith('.mp4');
+  const isVideo = t.file.endsWith('.mp4') || isVid(t.file);
   let container;
   if (isVideo) {
-    const params = { media_type: t.kind === 'reel' ? 'REELS' : 'STORIES', upload_type: 'resumable' };
+    const params = { media_type: t.kind === 'reel' ? 'REELS' : 'STORIES', ...(isUrl(t.file) ? { video_url: t.file } : { upload_type: 'resumable' }) };
     if (t.kind === 'reel') { params.caption = caption(i); params.share_to_feed = true;
       const collab = (i.collaborators || []).filter((x) => /^@?[\w.]+$/.test(x)).map((x) => x.replace('@', ''));
       if (collab.length) params.collaborators = collab; }
@@ -163,14 +170,16 @@ async function publishInstagram(i, t) {
       delete params.collaborators;
       return (await api('POST', `${ig}/media`, params)).id;
     });
-    const data = bytes(t.file);
-    await api('POST', `https://rupload.facebook.com/ig-api-upload/${V}/${container}`, {},
-      { offset: '0', file_size: String(data.length), 'Content-Type': 'application/octet-stream' }, data);
+    if (!isUrl(t.file)) {
+      const data = bytes(t.file);
+      await api('POST', `https://rupload.facebook.com/ig-api-upload/${V}/${container}`, {},
+        { offset: '0', file_size: String(data.length), 'Content-Type': 'application/octet-stream' }, data);
+    }
   } else if (t.kind === 'carousel') {
     // carousel: one container per image (JPEG, fetched by Instagram from publish-media), then the parent
     const kids = [];
     for (const f of t.files) {
-      const k = (await api('POST', `${ig}/media`, { image_url: `${RAW}/${f}`, is_carousel_item: true })).id;
+      const k = (await api('POST', `${ig}/media`, { image_url: srcOf(f), is_carousel_item: true })).id;
       await igWait(k); kids.push(k);
     }
     const params = { media_type: 'CAROUSEL', children: kids.join(','), caption: caption(i) };
@@ -183,7 +192,7 @@ async function publishInstagram(i, t) {
     });
   } else {
     // images: Instagram fetches them itself (JPEG only), from the public publish-media branch
-    const params = { image_url: `${RAW}/${t.file}` };
+    const params = { image_url: srcOf(t.file) };
     if (t.kind === 'story') params.media_type = 'STORIES';
     else params.caption = caption(i);
     container = (await api('POST', `${ig}/media`, params)).id;
@@ -237,7 +246,7 @@ if (cmd === 'plan') {
 } else if (cmd === 'media') {
   const files = new Set();
   // only items that could really go out: the repo is public, so blocked media is never uploaded
-  for (const { i } of queue) if (!blockers(i).filter((b) => !b.startsWith('missing file')).length) for (const t of targets(i)) for (const f of t.files || [t.file]) files.add(f);
+  for (const { i } of queue) if (!blockers(i).filter((b) => !b.startsWith('missing file')).length) for (const t of targets(i)) for (const f of t.files || [t.file]) if (!isUrl(f)) files.add(f);
   log([...files].join('\n'));
 } else if (cmd === 'check') {
   if (!TOKEN) { log('META_PAGE_TOKEN is not set.'); process.exit(1); }
