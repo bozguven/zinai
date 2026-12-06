@@ -257,7 +257,7 @@ if (cmd === 'plan') {
 } else if (cmd === 'recent') {
   if (!TOKEN) { log('META_PAGE_TOKEN is not set.'); process.exit(0); }
   const x = await ids();
-  const f = 'id,caption,media_type,media_product_type,timestamp,permalink';
+  const f = 'id,caption,media_type,media_product_type,timestamp,permalink,media_url,thumbnail_url';
   const posts = (await api('GET', `${x.ig}/media`, { fields: f, limit: '30' })).data || [];
   const stories = (await api('GET', `${x.ig}/stories`, { fields: f }).catch(() => ({ data: [] }))).data || [];
   const mine = new Set(c.items.flatMap((i) => Object.values(i.published || {}).map((p) => p?.id || p)).filter(Boolean).map(String));
@@ -265,12 +265,16 @@ if (cmd === 'plan') {
     const a = path.join(ROOT, 'clients', CLIENT, 'archive', dir, 'campaign.json');
     if (fs.existsSync(a)) for (const i of JSON.parse(fs.readFileSync(a, 'utf8')).items) for (const p of Object.values(i.published || {})) if (p) mine.add(String(p.id || p));
   }
-  const tag = (m) => ({ ...m, by: mine.has(m.id) ? 'zinai' : 'team' });
-  const out = { account: x.username, posts: posts.map(tag), stories: stories.map(tag) };
+  // thumb = picture for the admin panel's grid (Instagram's links are signed and change every call:
+  // they are only refreshed when something else changed or every 12 h, so the file isn't committed every run)
+  const tag = ({ media_url, thumbnail_url, ...m }) => ({ ...m, by: mine.has(m.id) ? 'zinai' : 'team', thumb: thumbnail_url || (m.media_type === 'VIDEO' ? undefined : media_url) });
+  const out = { account: x.username, thumbs_at: new Date().toISOString(), posts: posts.map(tag), stories: stories.map(tag) };
   const file = path.join(ROOT, 'clients', CLIENT, 'reports', 'instagram-recent.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const txt = JSON.stringify(out, null, 2) + '\n';
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== txt) fs.writeFileSync(file, txt);
+  const strip = (o) => JSON.stringify({ ...o, thumbs_at: 0, posts: o.posts.map(({ thumb, ...m }) => m), stories: (o.stories || []).map(({ thumb, ...m }) => m) });
+  let old = null; try { old = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+  const stale = !old?.thumbs_at || Date.now() - Date.parse(old.thumbs_at) > 12 * 3600e3;
+  if (!old || stale || strip(old) !== strip(out)) fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
   log(`recent: ${posts.length} posts, ${stories.length} stories (${[...posts, ...stories].filter((m) => !mine.has(m.id)).length} posted by the team)`);
 } else if (cmd === 'run') {
   // the team posts on the same account by hand: read reports/instagram-recent.json (refreshed by `recent`, run just before)
