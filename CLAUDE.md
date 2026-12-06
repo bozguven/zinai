@@ -64,6 +64,7 @@ clients/<client>/
   archive/<n-date-venue>/  past events (campaign.json + ads); the board shows their published items under « Archives »
   reports/instagram-recent.json  the account's latest posts + live stories (team vs ZinAI), written by the publisher every run
   slides/           picture-post specs (photo carousels, programme, infos) rendered by tools/images/slides.py
+  chat.json         the shared ZinAI chat of the admin panel (Ali, Ruşan, Bertuğ ↔ ZinAI); public like the rest of the repo
   links.json        admin panel URL (website /admin, live board for Ali & Ruşan), board artifact slug, website repo, Shotgun link
   setup.md          what still has to be connected or confirmed (accounts, approvals, handles)
   posts/            older drafts (archive; campaign.json replaces them)
@@ -71,6 +72,9 @@ clients/<client>/
 .claude/agents/     strategist, copywriter, designer, clipper, publisher, analyst, ads-manager, web-updater
 .claude/commands/   /today, /campaign, /week-plan, /post, /clips, /approval, /publish, /site, /ads, /report
 tools/campaign.mjs  today | list | pending | approve | status | board | pack
+tools/worker/run.mjs  ZinAI's hands (GitHub Actions zinai-worker.yml): edits posts the admin chat planned (status `making`:
+                    moment pick with Loi Évin check, 9:16 cut with hook + end card, photo crops), uploads to publish-media,
+                    marks them approved (standing approval) and reports in clients/<client>/chat.json; `daily` = morning round
 tools/publish/      meta.mjs (Instagram via Meta's API: Reels, stories, posts, carousels; `recent` reads the account), upload-media.sh (approved videos → branch "publish-media")
 .github/workflows/  publish.yml: every 10 min, publishes approved items that are due
 tools/images/slides.py  picture posts 1080×1350 from stills (4:5 crop + house style) → out/<client>/img/<id>-<n>.jpg

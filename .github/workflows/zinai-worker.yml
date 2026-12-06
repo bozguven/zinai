@@ -1,0 +1,54 @@
+# ZinAI worker: edits the posts ZinAI planned in the admin chat (video moment, Loi Évin check, 9:16 cut with hook
+# and end card, photo crops), puts the media on branch publish-media and tells the team in the chat.
+# Also the manager's morning round (plans empty days, asks for what is missing).
+#
+# Triggered by: the admin panel (repository_dispatch "zinai-work") right after ZinAI plans a post,
+# every morning at 08:41 Paris, and by hand (Actions → zinai-worker → Run workflow).
+# Setup (once): GitHub → this repo → Settings → Secrets and variables → Actions → Secret ANTHROPIC_API_KEY.
+name: zinai-worker
+
+on:
+  repository_dispatch:
+    types: [zinai-work]
+  schedule:
+    - cron: '41 7 * * *'   # 08:41 Paris in winter
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'work | daily'
+        default: 'work'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zinai-worker
+  cancel-in-progress: false
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Git identity (for the publish-media branch)
+        run: |
+          git config user.name "zinai-worker"
+          git config user.email "zinai-worker@users.noreply.github.com"
+      - name: Run
+        run: |
+          CMD="${{ github.event.inputs.command }}"
+          if [ -z "$CMD" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then CMD=daily; else CMD=work; fi
+          fi
+          node tools/worker/run.mjs "$CMD"
