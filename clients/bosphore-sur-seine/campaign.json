@@ -191,8 +191,17 @@
       ],
       "caption_fr": "Ces sourires-là, le 27 novembre sur la péniche : la basse, les percussions de Doğan Poyraz, Ruşan Filiztek au milieu, et Istanbul dans toute la salle.\nLe 19 décembre, la traversée continue chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "DJI_0062 49–64 s",
-      "status": "approved",
-      "approval": "standing"
+      "status": "published",
+      "approval": "standing",
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18120634747821373",
+          "at": "2026-12-06T17:33:17.534Z"
+        }
+      }
     },
     {
       "id": "CDS1",
