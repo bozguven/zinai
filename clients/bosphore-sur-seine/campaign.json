@@ -162,8 +162,17 @@
         "michael_wakko_havard"
       ],
       "caption_fr": "Le 27 novembre, au pied du pont Marie, quand le son d'Istanbul remontait la Seine.\nRetrouvez-vous sur les photos et identifiez-vous, puis envoyez-les à celles et ceux qui viennent le 19. 🖤\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
-      "approval": "standing"
+      "status": "published",
+      "approval": "standing",
+      "attempts": {
+        "instagram_carousel": 1
+      },
+      "published": {
+        "instagram_carousel": {
+          "id": "17992747680089039",
+          "at": "2026-12-06T12:05:38.284Z"
+        }
+      }
     },
     {
       "id": "V12",
