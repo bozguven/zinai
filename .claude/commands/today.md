@@ -3,6 +3,9 @@ description: What happens today (or on a date): auto posts, phone stories with s
 argument-hint: "[YYYY-MM-DD, default today]"
 ---
 
+> **Before anything:** read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't make or schedule anything the team already posted on @birkleyn_sound (same announcement, poster, footage moment or news). See CLAUDE.md, step 3.
+
+
 Run `node tools/campaign.mjs today $ARGUMENTS` and turn it into a short checklist for me, in this order:
 
 1. **Phone stories (manual)**: for each, the PNG to post (`out/bosphore-sur-seine/<visual>.png`), the exact sticker to add (type, question, options, link, countdown end) and the time. These can't be published by the Instagram API, so I post them from the Birkleyn Sound account on the phone.

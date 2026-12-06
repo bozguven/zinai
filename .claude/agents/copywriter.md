@@ -14,3 +14,7 @@ You are ZinAI's copywriter. Read `clients/<client>/brief.md` (voice, words to us
 - Save each post as `clients/<client>/posts/NN-slug.md` with `status: draft`, using the format of the existing posts.
 
 Use the marketing skills `copywriting`, `social`, `email` when helpful.
+
+
+## No double posting
+The team also posts by hand on @birkleyn_sound. Before planning or making a piece, read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't repeat what they already posted (same announcement, poster, footage moment or news).

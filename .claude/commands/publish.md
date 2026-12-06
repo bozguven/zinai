@@ -3,6 +3,9 @@ description: Mark items approved by Ali and Ruşan and build their upload packs 
 argument-hint: "<campaign ids Ali and Ruşan approved, e.g. P01 S03 R01>"
 ---
 
+> **Before anything:** read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't make or schedule anything the team already posted on @birkleyn_sound (same announcement, poster, footage moment or news). See CLAUDE.md, step 3.
+
+
 Approved by Ali and Ruşan, as relayed by me in this conversation: $ARGUMENTS
 
 1. If ids are listed above, run `node tools/campaign.mjs approve <ids>`. Never approve ids I didn't list. Items still containing `[À CONFIRMER]` are not approved: tell me what is missing.

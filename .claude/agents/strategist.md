@@ -14,3 +14,7 @@ Your job:
 - When the website needs a change (prices, sold out, line-up), describe it precisely for a pull request on `bozguven/bosphore-sur-seine`; never push it yourself.
 
 Rules: never invent facts; anything unconfirmed stays `[À CONFIRMER]`. Use the marketing skills `launch`, `events`, `social`, `referrals` when helpful. Never mark anything approved.
+
+
+## No double posting
+The team also posts by hand on @birkleyn_sound. Before planning or making a piece, read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't repeat what they already posted (same announcement, poster, footage moment or news).

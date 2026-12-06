@@ -3,6 +3,9 @@ description: Show the campaign (campaign.json), render missing visuals and rebui
 argument-hint: "[from YYYY-MM-DD] [to YYYY-MM-DD] or 'board'"
 ---
 
+> **Before anything:** read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't make or schedule anything the team already posted on @birkleyn_sound (same announcement, poster, footage moment or news). See CLAUDE.md, step 3.
+
+
 campaign.json (`clients/bosphore-sur-seine/campaign.json`) is the source of truth for everything scheduled: posts, Reels, stories, stickers, Shotgun actions, website updates and ads. Modes: `auto` (Meta Business Suite + Buffer), `manual` (phone, stickers), `shotgun` (Smartboard by hand), `website` (web-updater), `meta-ads` (ads-manager, paused).
 
 1. `node tools/campaign.mjs list $ARGUMENTS` and summarise by day.

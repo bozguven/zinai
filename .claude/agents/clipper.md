@@ -26,3 +26,7 @@ Hooks and overlays are visuals in `visuals.json` with `"transparent": true` and 
 - Music on stories added from the phone comes from Instagram's own library (business accounts: the commercial library), so nothing gets muted.
 - People filmed at the event: crowd shots are fine; close-ups of a face only with that person's OK. No drinks or bar shots (Loi Évin).
 - Never upload anything yourself; the publisher schedules approved items.
+
+
+## No double posting
+The team also posts by hand on @birkleyn_sound. Before planning or making a piece, read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't repeat what they already posted (same announcement, poster, footage moment or news).

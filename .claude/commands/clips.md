@@ -3,6 +3,9 @@ description: Turn a video or a track into Reels and moving stories (shortlist mo
 argument-hint: "<video or audio path> [campaign id, e.g. R01] [start-end, e.g. 01:12-01:52]"
 ---
 
+> **Before anything:** read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't make or schedule anything the team already posted on @birkleyn_sound (same announcement, poster, footage moment or news). See CLAUDE.md, step 3.
+
+
 Input: $ARGUMENTS
 
 Use the clipper subagent (tools in `tools/video/`).

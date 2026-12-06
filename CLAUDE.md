@@ -13,9 +13,13 @@ Built and run by Bertuğ. First client: **Bosphore sur Seine** (27 November 2026
    the marketing skills in `.claude/skills/` pick it up too.
 2. Read `clients/bosphore-sur-seine/campaign.json` (or run `node tools/campaign.mjs list`) to see what is
    planned, drafted, approved, scheduled or done. It is the single source of truth for everything scheduled.
-3. **All French copy follows `.claude/skills/voix-horde/SKILL.md`** (Horde's voice: *vous*, the Istanbul → Paris
+3. **Check what the team already posted** on @birkleyn_sound: `clients/bosphore-sur-seine/reports/instagram-recent.json`
+   (refreshed by the publisher every run; `by: team` = posted by Ali/Ruşan by hand, `by: zinai` = ours). Never make or schedule
+   something they already posted: same announcement, same poster, same footage moment, same news. Retire the item instead
+   (`status: retired`, `retired_why`), and list what you saw in `account_check` on campaign.json (the board shows it).
+4. **All French copy follows `.claude/skills/voix-horde/SKILL.md`** (Horde's voice: *vous*, the Istanbul → Paris
    crossing, Istanbul in every piece; saz only as Ruşan's instrument credit, never halay). Run its self-check before handing over copy.
-4. Use the marketing skills when they fit: `social`, `events`, `launch`, `ads`, `ad-creative`,
+5. Use the marketing skills when they fit: `social`, `events`, `launch`, `ads`, `ad-creative`,
    `influencer-marketing`, `referrals`, `copywriting`, `video`, `analytics`.
 
 ## Rules (never break these)
@@ -25,6 +29,8 @@ Built and run by Bertuğ. First client: **Bosphore sur Seine** (27 November 2026
   12 h before it posts when possible) and is listed in the reply; if Ali, Ruşan or Bertuğ ask for a change or a stop,
   ZinAI applies it before the post goes out. Items still missing a fact (`[À CONFIRMER]`), a file or a right stay drafts.
   The hard rules below still apply to every piece.
+- **No double posting.** The team posts on the same account by hand. Before scheduling, check `reports/instagram-recent.json`
+  (step 3 above). The publisher also waits if the team posted in the last 90 minutes, so two posts don't land together.
 - **Never invent facts.** Line-up names, prices, times, capacity and partners come from the brief.
   Anything unconfirmed is written as `[À CONFIRMER]` and the post stays a draft.
 - **Never change ad budgets or launch ads.** Ads are created paused; a person launches them.
@@ -51,6 +57,8 @@ clients/<client>/
                     visuals, sticker, checklist, needs, status, approval
   ads/meta.json     Meta ad campaigns (created paused), audiences, copy, tracking
   archive/<n-date-venue>/  past events (campaign.json + ads); the board shows their published items under « Archives »
+  reports/instagram-recent.json  the account's latest posts + live stories (team vs ZinAI), written by the publisher every run
+  slides/           picture-post specs (photo carousels, programme, infos) rendered by tools/images/slides.py
   links.json        board artifact slug, website repo, Shotgun link
   setup.md          what still has to be connected or confirmed (accounts, approvals, handles)
   posts/            older drafts (archive; campaign.json replaces them)
@@ -58,8 +66,10 @@ clients/<client>/
 .claude/agents/     strategist, copywriter, designer, clipper, publisher, analyst, ads-manager, web-updater
 .claude/commands/   /today, /campaign, /week-plan, /post, /clips, /approval, /publish, /site, /ads, /report
 tools/campaign.mjs  today | list | pending | approve | status | board | pack
-tools/publish/      meta.mjs (Instagram + Facebook via Meta's API), upload-media.sh (approved videos → branch "publish-media")
+tools/publish/      meta.mjs (Instagram via Meta's API: Reels, stories, posts, carousels; `recent` reads the account), upload-media.sh (approved videos → branch "publish-media")
 .github/workflows/  publish.yml: every 10 min, publishes approved items that are due
+tools/images/slides.py  picture posts 1080×1350 from stills (4:5 crop + house style) → out/<client>/img/<id>-<n>.jpg
+tools/video/hf_reel.py  Reels/stories from a recipe (videos/recipes/*.json); shot time "sync" keeps live footage on its own sound
 tools/video/        highlights.py, clip.py (Reels with hook + subtitles + end card), beatcut.py, alive.py (animated rive)
 .mcp.json           MCP connectors (none needed for publishing: we use free tools)
 templates/          HTML templates for Instagram posts (1080×1350) and stories (1080×1920)

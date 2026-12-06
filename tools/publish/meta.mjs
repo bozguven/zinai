@@ -264,6 +264,16 @@ if (cmd === 'plan') {
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== txt) fs.writeFileSync(file, txt);
   log(`recent: ${posts.length} posts, ${stories.length} stories (${[...posts, ...stories].filter((m) => !mine.has(m.id)).length} posted by the team)`);
 } else if (cmd === 'run') {
+  // the team posts on the same account by hand: read reports/instagram-recent.json (refreshed by `recent`, run just before)
+  // and don't land a post right on top of theirs. Stories don't count (they stack naturally).
+  const TEAM_GAP_MIN = 90;
+  var teamJustPosted = (i) => {
+    if (i.format === 'story') return false;
+    try {
+      const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'clients', CLIENT, 'reports', 'instagram-recent.json'), 'utf8'));
+      return (r.posts || []).some((m) => m.by === 'team' && now - new Date(m.timestamp) < TEAM_GAP_MIN * 60e3 && now - new Date(m.timestamp) >= 0);
+    } catch { return false; }
+  };
   const only = args[0] === '--now' ? args[1] : null;
   if (LIVE && !TOKEN) { log('PUBLISH_ENABLED is true but META_PAGE_TOKEN is missing.'); process.exit(1); }
   let changed = false, failures = 0;
@@ -272,6 +282,7 @@ if (cmd === 'plan') {
     if (i.status === 'draft') continue;
     const b = blockers(i).filter((x) => !x.startsWith('status publishing'));
     if (b.length) { log(`skip ${i.id}: ${b.join('; ')}`); continue; }
+    if (!only && teamJustPosted(i)) { log(`wait ${i.id}: the team posted on the account less than ${TEAM_GAP_MIN} min ago`); continue; }
     if (!only && now - due > LATE_MS) {
       if (LIVE && i.status !== 'missed') { i.status = 'missed'; i.notes = `${i.notes || ''} [publisher: more than 12 h late, not posted]`.trim(); changed = true; }
       log(`missed ${i.id} (due ${due.toISOString()})`); continue;

@@ -3,6 +3,9 @@ description: Plan and draft the next 7 days of content for the active client
 argument-hint: "[client, default bosphore-sur-seine]"
 ---
 
+> **Before anything:** read `clients/bosphore-sur-seine/reports/instagram-recent.json` and don't make or schedule anything the team already posted on @birkleyn_sound (same announcement, poster, footage moment or news). See CLAUDE.md, step 3.
+
+
 Client: ${ARGUMENTS:-bosphore-sur-seine}
 
 1. Use the analyst subagent to write a short status from `reports/` (sales, survey, last report).

@@ -61,6 +61,7 @@ jobs:
           if [ "$CMD" = "check" ]; then node tools/publish/meta.mjs check; fi
           if [ "$CMD" = "delete" ]; then node tools/publish/meta.mjs delete $ITEM; fi
           if [ "$CMD" = "run" ]; then
+            node tools/publish/meta.mjs recent || true   # fresh view of the team's posts before publishing
             if [ -n "$ITEM" ]; then node tools/publish/meta.mjs run --now "$ITEM"; else node tools/publish/meta.mjs run; fi
           fi
           node tools/publish/meta.mjs recent || true
