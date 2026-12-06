@@ -1,1 +1,68 @@
-{"id": "ann2", "slides": [{"photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0063_3_0.4.jpg", "cx": 0.6, "shade": "full", "center": true, "kicker": "Samedi 19 décembre · Nanna", "title": "Le programme.", "body": "19h → 2h, face à Notre-Dame", "size": 120}, {"kicker": "Musique", "title": "NETAM", "body": "Il nous rejoint spécialement d'Allemagne.", "size": 150, "center": true}, {"photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0060_49_-0.4.jpg", "cx": 0.47, "kicker": "Musique", "title": "Ruşan Filiztek", "body": "Le saz et la voix d'Istanbul.", "size": 96, "credit": "Photo : 27.11, Péniche Le Marcounet"}, {"kicker": "Musique", "title": "QOSER", "size": 150, "center": true}, {"kicker": "Et aussi", "title": "Friends\n& poésie", "size": 120, "center": true}, {"kicker": "Baazar · pop-up", "title": "Stands de créateurs et d'artistes", "body": "Broderie et ateliers participatifs tout au long de la soirée.", "size": 84, "center": true}, {"photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0062_15_0.4.jpg", "cx": 0.7, "shade": "full", "center": true, "kicker": "Infos", "title": "Le 19, chez Nanna.", "body": "Samedi · 19h → 2h\nPort de Montebello, face à Notre-Dame", "pill": "Billets : lien en bio", "size": 96}]}
+{
+ "id": "ann2",
+ "slides": [
+  {
+   "photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0063_3_0.4.jpg",
+   "cx": 0.6,
+   "shade": "full",
+   "center": true,
+   "kicker": "Samedi 19 décembre · Nanna",
+   "title": "Le programme.",
+   "body": "19h → 2h, face à Notre-Dame",
+   "size": 120
+  },
+  {
+   "kicker": "Musique",
+   "title": "NETAM",
+   "body": "Il nous rejoint spécialement d'Allemagne.",
+   "size": 150,
+   "center": true
+  },
+  {
+   "photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0060_49_-0.4.jpg",
+   "cx": 0.47,
+   "kicker": "Musique",
+   "title": "Ruşan Filiztek",
+   "body": "Le saz et la voix d'Istanbul.",
+   "size": 96,
+   "credit": "Photo : 27.11, Péniche Le Marcounet"
+  },
+  {
+   "kicker": "Musique",
+   "title": "ELIYO",
+   "body": "De retour aux platines, après le 27 novembre.",
+   "size": 150,
+   "center": true
+  },
+  {
+   "kicker": "Musique",
+   "title": "QOSER",
+   "size": 150,
+   "center": true
+  },
+  {
+   "kicker": "Et aussi",
+   "title": "Friends\n& poésie",
+   "size": 120,
+   "center": true
+  },
+  {
+   "kicker": "Baazar · pop-up",
+   "title": "Stands de créateurs et d'artistes",
+   "body": "Broderie et ateliers participatifs tout au long de la soirée.",
+   "size": 84,
+   "center": true
+  },
+  {
+   "photo": "/mnt/user-data/uploads/zinai/out/bss2/stills/0062_15_0.4.jpg",
+   "cx": 0.7,
+   "shade": "full",
+   "center": true,
+   "kicker": "Infos",
+   "title": "Le 19, chez Nanna.",
+   "body": "Samedi · 19h → 2h\nPort de Montebello, face à Notre-Dame",
+   "pill": "Billets : lien en bio",
+   "size": 96
+  }
+ ]
+}

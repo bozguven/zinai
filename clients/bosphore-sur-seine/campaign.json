@@ -10,10 +10,11 @@
     "weekday_fr": "samedi",
     "venue": "Nanna, Port de Montebello (75005), face à Notre-Dame",
     "city": "Paris",
-    "tickets": "[À CONFIRMER]",
-    "lineup": "NETAM · Ruşan Filiztek · QOSER · Friends · & poésie · Baazar (pop-up)",
+    "tickets": "Early Birds 10 € · Late 15 € (Shotgun)",
+    "lineup": "Ruşan Filiztek · ELIYO · NETAM · QOSER · poésie · Baazar (pop-up)",
     "hours": "19h → 2h",
-    "theme": "solstice d'hiver"
+    "theme": "solstice d'hiver",
+    "ticket_url": "https://shotgun.live/fr/events/bosphore-sur-seine"
   },
   "strategy": {
     "title": "Stratégie #2 · du 30 novembre au 19 décembre · Nanna",
@@ -207,7 +208,7 @@
       "channel": "instagram",
       "format": "carousel",
       "mode": "auto",
-      "title": "Carrousel programme du 19 : NETAM, Ruşan Filiztek, QOSER, Friends & poésie, Baazar",
+      "title": "Carrousel programme du 19 : Ruşan Filiztek, ELIYO, NETAM, QOSER, poésie, Baazar",
       "visuals": [
         "img/ann2-1",
         "img/ann2-2",
@@ -215,14 +216,15 @@
         "img/ann2-4",
         "img/ann2-5",
         "img/ann2-6",
-        "img/ann2-7"
+        "img/ann2-7",
+        "img/ann2-8"
       ],
       "collaborators": [
         "rusanfiliztek",
-        "netammusic",
-        "nanna.paris"
+        "eliyomusic",
+        "netammusic"
       ],
-      "caption_fr": "Le programme du samedi 19 décembre, chez Nanna, face à Notre-Dame.\nNETAM, qui nous rejoint spécialement d'Allemagne, Ruşan Filiztek, QOSER, Friends et la poésie. Et tout au long de la soirée, le Baazar : stands de créateurs et d'artistes, broderie, ateliers participatifs.\nD'Istanbul à Paris, la nuit la plus longue de l'année se passe en musique.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "caption_fr": "Le programme du samedi 19 décembre, chez Nanna, face à Notre-Dame.\nLa soirée commence en douceur avec des lectures de poésie et de la musique instrumentale, puis les musiques joyeuses d'Istanbul, et au fil de la nuit, l'électronique rencontre les instruments d'Anatolie et de Mésopotamie.\nRuşan Filiztek, Eliyo, NETAM, qui nous rejoint spécialement d'Allemagne, et QOSER. Et toute la soirée, le Baazar : stands de créateurs et d'artistes, broderie, ateliers pour personnaliser ses vêtements.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "status": "approved",
       "approval": "standing"
     },
@@ -507,7 +509,7 @@
       "collaborators": [
         "rusanfiliztek"
       ],
-      "caption_fr": "Dans deux jours, le son d'Istanbul revient sur la Seine.\nSamedi 19 décembre : NETAM, Ruşan Filiztek, QOSER, Friends, la poésie et le Baazar, chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "caption_fr": "Dans deux jours, le son d'Istanbul revient sur la Seine.\nSamedi 19 décembre : Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et le Baazar, chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "status": "approved",
       "approval": "standing"
     },
@@ -538,9 +540,10 @@
       ],
       "collaborators": [
         "rusanfiliztek",
+        "eliyomusic",
         "netammusic"
       ],
-      "caption_fr": "Demain, 19h. Ruşan Filiztek, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "status": "approved",
       "approval": "standing"
     },

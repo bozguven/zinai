@@ -31,6 +31,11 @@ Built and run by Bertuğ. First client: **Bosphore sur Seine** (27 November 2026
   The hard rules below still apply to every piece.
 - **No double posting.** The team posts on the same account by hand. Before scheduling, check `reports/instagram-recent.json`
   (step 3 above). The publisher also waits if the team posted in the last 90 minutes, so two posts don't land together.
+- **The website follows the active event.** When an event is announced or its facts change (date, venue, line-up, prices,
+  Shotgun link), the web-updater prepares the site update the same day on a branch of bozguven/bosphore-sur-seine
+  (`src/config.ts`, `src/data/live.json`, `src/i18n/strings.ts` FR/EN/TR, `public/bosphore-sur-seine.ics`), checks it
+  (`npm run build`, `npm run check`, preview link) and asks for a go; it merges to `main` only after an explicit yes from
+  Bertuğ, Ali or Ruşan. Past events go under `editions` in `src/config.ts` with real photos/video from that night only.
 - **Never invent facts.** Line-up names, prices, times, capacity and partners come from the brief.
   Anything unconfirmed is written as `[À CONFIRMER]` and the post stays a draft.
 - **Never change ad budgets or launch ads.** Ads are created paused; a person launches them.
@@ -92,8 +97,9 @@ ZinAI itself through Meta's API (`.github/workflows/publish.yml`); TikTok + YouT
 - `manual`: stories with a poll, quiz, question, link or countdown sticker. The Instagram API can't add
   stickers, so they are posted from the phone; `/today` lists them with the exact sticker.
 - `shotgun`: Smartboard actions (pixel, reward programme, promoter links, push, newsletter). Done by hand.
-- `website`: banner, ticket stage, sold-out tiers. The web-updater edits the site's `src/data/live.json`,
-  checks SEO, and merges to `main` (Vercel deploys) only when Bertuğ says go live.
+- `website`: banner, ticket stage, sold-out tiers, new event facts. The web-updater edits the site on a branch, checks SEO,
+  and merges to `main` (Vercel deploys) only after an explicit go. Admin panel: bosphore-sur-seine.vercel.app/admin
+  (« Admin » link in the footer; password = Vercel env ADMIN_PASSWORD).
 - `meta-ads`: the ads-manager prepares them from `ads/meta.json` and creates them paused, only with a
   confirmed budget. A person launches them.
 

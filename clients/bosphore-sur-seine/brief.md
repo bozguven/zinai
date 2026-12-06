@@ -174,3 +174,11 @@ Sold out (~150), 50+ on the waiting list, 1,000+ opted-in contacts, +500 Instagr
 - **Tickets / prices:** [À CONFIRMER].
 - **The team posts on @birkleyn_sound themselves:** before scheduling anything, check `reports/instagram-recent.json` (written by the publisher every run) so we never post the same thing twice.
 - Same night in Paris: Disco Salam at L'Alimentation Générale (SWANA electronic, 19 Dec 2026).
+
+## Edition #2 from the Shotgun page (read 6 Dec 2026, shotgun.live/fr/events/bosphore-sur-seine, linked in the Instagram bio)
+
+- Title on Shotgun: "Bosphore Sur Seine - Edition II". Organised by Nanna and L'Heur du Spectacle.
+- Line-up on Shotgun: ELIYO, NETAM, QOSER, Ruşan Filiztek (Eliyo is on it even if the poster brief didn't list him).
+- Tickets: Early Birds 10 €, Late 15 €.
+- Programme (their words): starts gently with poetry readings and instrumental music, then the joyful music of Istanbul, then a fusion of electronic music and traditional instruments of Anatolia and Mesopotamia. All evening: makers' and artists' stands, participatory workshops (embroidery, customising your clothes).
+- Access: Métro 10 Maubert-Mutualité, RER B Saint-Michel Notre-Dame; parking Lagrange-Maubert.
