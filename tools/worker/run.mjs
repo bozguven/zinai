@@ -216,6 +216,7 @@ const when = (i) => `${new Date(i.date + 'T12:00:00').toLocaleDateString('fr-FR'
 
 async function work() {
   const { data: c } = await readJSON(CAMPAIGN, { items: [] });
+  if (c.paused) { log('paused: no editing'); return; }
   const todo = c.items.filter((i) => i.status === 'making' && (!i.job?.status || i.job.status === 'queued' || (i.job.status === 'running' && Date.now() - Date.parse(i.job.started || 0) > 40 * 60e3)));
   log(`${todo.length} post(s) à monter`);
   for (const item of todo) {
@@ -261,6 +262,7 @@ async function daily() {
   if (!KEY) { log('no ANTHROPIC_API_KEY'); return; }
   const read = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch { return ''; } };
   const { data: c } = await readJSON(CAMPAIGN, { items: [] });
+  if (c.paused) { log('paused: no morning round'); return; }
   const { data: t } = await readJSON(CHAT, { messages: [] });
   const plan = c.items.filter((i) => i.status !== 'retired' && (i.date === 'trigger' || i.date >= today())).map((i) => `- ${i.id} · ${i.date} ${i.time || ''} · ${i.format} · ${i.status} · ${i.title}${i.needs?.length ? ' · manque : ' + i.needs.join(', ') : ''}`).join('\n');
   const used = new Set(c.items.flatMap((i) => (i.job?.sources || []).map((s) => s.url)));
