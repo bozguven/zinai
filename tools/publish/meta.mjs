@@ -277,6 +277,8 @@ if (cmd === 'plan') {
   if (!old || stale || strip(old) !== strip(out)) fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
   log(`recent: ${posts.length} posts, ${stories.length} stories (${[...posts, ...stories].filter((m) => !mine.has(m.id)).length} posted by the team)`);
 } else if (cmd === 'run') {
+  // pause switch: campaign.json "paused" (set when Ali, Ruşan or Bertuğ ask to stop posting); nothing goes out, not even --now
+  if (c.paused) { log(`Publishing paused: ${c.paused.why || ''} (${c.paused.since || ''}). Remove "paused" from campaign.json to resume.`); process.exit(0); }
   // the team posts on the same account by hand: read reports/instagram-recent.json (refreshed by `recent`, run just before)
   // and don't land a post right on top of theirs. Stories don't count (they stack naturally).
   const TEAM_GAP_MIN = 90;
