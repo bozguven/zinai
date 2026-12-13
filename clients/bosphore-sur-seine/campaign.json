@@ -508,14 +508,15 @@
       "approval": "standing (Ali, 13 déc.)",
       "caption_fr": "Fasciné par la dimension fédératrice de la musique assistée par ordinateur, le projet Qoser s'intéresse à la fusion des sons et des grooves d'ici et d'ailleurs, d'aujourd'hui et de jadis. Il cherche à comprendre les origines de l'alchimie qui en découle : si les mélodies et même les rythmes existent déjà dans la nature sous toutes leurs formes, maîtriser et façonner le « groove » est en revanche une pure invention culturelle de l'esprit humain, l'expression même de sa maîtrise du son, du rythme et de la temporalité pour en faire de la musique.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "job": {
-        "status": "queued",
+        "status": "running",
         "asis": true,
         "sources": [
           {
             "url": "https://drive.google.com/file/d/1czY3o1GcNJ1xpht9F9X06cS7phGvuwA7/view"
           }
         ],
-        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche"
+        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche",
+        "started": "2026-12-13T16:00:46.466Z"
       },
       "source": "Drive : QOSER REELS No Rabbitz Ederlezi.MOV (Ali)",
       "visuals": []
