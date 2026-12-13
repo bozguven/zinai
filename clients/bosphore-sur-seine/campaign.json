@@ -1,7 +1,7 @@
 {
   "client": "bosphore-sur-seine",
   "timezone": "Europe/Paris",
-  "updated": "2026-11-29",
+  "updated": "2026-12-13",
   "event": {
     "n": 2,
     "name": "Bosphore sur Seine #2",
@@ -441,14 +441,15 @@
       "approval": "standing (Ali, 13 déc.)",
       "caption_fr": "La musique de Netam reflète son approche de l'arrangement, qui épouse la structure sans cesse changeante et en perpétuelle évolution de la musique.\n\nIl produit une musique libre de toute étiquette, qui mêle instruments acoustiques et synthétiseurs à des sons enregistrés dans la vie de tous les jours.\n\nOriginaire d'Istanbul, il nous rejoint depuis Berlin pour un live set.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "job": {
-        "status": "queued",
+        "status": "running",
         "asis": true,
         "sources": [
           {
             "url": "https://drive.google.com/file/d/1Dp-hR0yHmESSP3hNuwTb3fzdmYdB2-jY/view"
           }
         ],
-        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche"
+        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche",
+        "started": "2026-12-13T15:58:45.841Z"
       },
       "source": "Drive : Netam_reels.mp4 (Ali)",
       "visuals": []
