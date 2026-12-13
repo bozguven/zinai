@@ -76,11 +76,13 @@ async function download(url, dir, i) {
   let u = url;
   const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
   if (drive) u = `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`;
-  const r = await fetch(u, { redirect: 'follow' });
-  if (!r.ok) throw new Error(`téléchargement impossible (${r.status}) : ${url}`);
-  const type = r.headers.get('content-type') || '';
+  // curl (with retries) copes with big Drive videos better than fetch
+  const tmp = path.join(dir, `dl${i}`);
+  let type = '';
+  try { type = execFileSync('curl', ['-sSfL', '--retry', '4', '--retry-delay', '5', '--max-time', '900', '-o', tmp, '-w', '%{content_type}', u]).toString(); }
+  catch (e) { throw new Error(`téléchargement impossible : ${url} (${String(e.stderr || e.message).slice(0, 120)})`); }
   if (type.includes('text/html')) throw new Error(`le lien n'est pas un fichier public : ${url}`);
-  const buf = Buffer.from(await r.arrayBuffer());
+  const buf = fs.readFileSync(tmp); fs.rmSync(tmp);
   // Drive sends application/octet-stream: tell the kind from the file's first bytes
   const sig = buf.subarray(4, 8).toString('latin1');
   const ext = sig === 'ftyp' || sig === 'moov' || sig === 'wide' || sig === 'mdat' || type.includes('video') ? '.mp4'
