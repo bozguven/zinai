@@ -434,14 +434,14 @@
       "mode": "auto",
       "title": "Reel artiste : NETAM",
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "collaborators": [
         "netammusic"
       ],
-      "approval": "standing (Ali, 13 déc.)",
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-13",
       "caption_fr": "La musique de Netam reflète son approche de l'arrangement, qui épouse la structure sans cesse changeante et en perpétuelle évolution de la musique.\n\nIl produit une musique libre de toute étiquette, qui mêle instruments acoustiques et synthétiseurs à des sons enregistrés dans la vie de tous les jours.\n\nOriginaire d'Istanbul, il nous rejoint depuis Berlin pour un live set.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "job": {
-        "status": "running",
+        "status": "done",
         "asis": true,
         "sources": [
           {
@@ -449,10 +449,16 @@
           }
         ],
         "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche",
-        "started": "2026-12-13T15:58:45.841Z"
+        "started": "2026-12-13T15:58:45.841Z",
+        "done": "2026-12-13T15:59:10.587Z",
+        "notes": [
+          "vidéo de l’équipe publiée telle quelle"
+        ]
       },
       "source": "Drive : Netam_reels.mp4 (Ali)",
-      "visuals": []
+      "visuals": [
+        "video:reel-v14"
+      ]
     },
     {
       "id": "V20",
