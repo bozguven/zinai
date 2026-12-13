@@ -434,7 +434,7 @@
       "mode": "auto",
       "title": "Reel artiste : NETAM",
       "needs": [],
-      "status": "approved",
+      "status": "draft",
       "collaborators": [
         "netammusic"
       ],
@@ -448,12 +448,13 @@
           }
         ],
         "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche",
-        "status": "done",
+        "status": "failed",
         "started": "2026-12-13T16:03:09.751Z",
         "done": "2026-12-13T16:03:39.419Z",
         "notes": [
           "vidéo de l’équipe publiée telle quelle"
-        ]
+        ],
+        "error": "fetch failed"
       },
       "source": "Drive : Netam_reels.mp4 (Ali)",
       "visuals": [
