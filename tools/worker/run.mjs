@@ -51,7 +51,9 @@ async function mutateJSON(file, fallback, fn, message) {
   }
 }
 const mutateCampaign = (fn, msg) => mutateJSON(CAMPAIGN, { items: [] }, (c) => { const r = fn(c); c.updated = today(); return r; }, msg);
-const say = (text, items = [], extra = {}) => mutateJSON(CHAT, { messages: [] }, (t) => {
+// a chat message that fails to post (network blip) must never undo a finished post: retry once, then just log
+const say = (text, items = [], extra = {}) => sayOnce(text, items, extra).catch(() => new Promise((r) => setTimeout(r, 4000)).then(() => sayOnce(text, items, extra))).catch((e) => log(`chat message not posted: ${e.message}`));
+const sayOnce = (text, items = [], extra = {}) => mutateJSON(CHAT, { messages: [] }, (t) => {
   t.messages = t.messages || [];
   t.messages.push({ id: Math.random().toString(36).slice(2, 10), at: new Date().toISOString(), from: 'ZinAI', text, items, ...extra });
   t.messages = t.messages.slice(-300);
