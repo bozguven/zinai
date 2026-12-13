@@ -75,14 +75,18 @@ const probe = (f) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_e
 async function download(url, dir, i) {
   let u = url;
   const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
-  if (drive) u = `https://drive.google.com/uc?export=download&confirm=t&id=${drive[1]}`;
+  if (drive) u = `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`;
   const r = await fetch(u, { redirect: 'follow' });
   if (!r.ok) throw new Error(`téléchargement impossible (${r.status}) : ${url}`);
   const type = r.headers.get('content-type') || '';
   if (type.includes('text/html')) throw new Error(`le lien n'est pas un fichier public : ${url}`);
-  const ext = type.includes('video') || /\.(mp4|mov)/i.test(url) ? (/(quicktime|\.mov)/i.test(type + url) ? '.mov' : '.mp4') : type.includes('png') ? '.png' : '.jpg';
+  const buf = Buffer.from(await r.arrayBuffer());
+  // Drive sends application/octet-stream: tell the kind from the file's first bytes
+  const sig = buf.subarray(4, 8).toString('latin1');
+  const ext = sig === 'ftyp' || sig === 'moov' || sig === 'wide' || sig === 'mdat' || type.includes('video') ? '.mp4'
+    : buf[0] === 0x89 && buf[1] === 0x50 ? '.png' : '.jpg';
   const f = path.join(dir, `src${i}${ext}`);
-  fs.writeFileSync(f, Buffer.from(await r.arrayBuffer()));
+  fs.writeFileSync(f, buf);
   return f;
 }
 const isVideo = (f) => /\.(mp4|mov)$/i.test(f);
@@ -130,6 +134,21 @@ function renderVideo({ src, start, end, hook, info, endLines, kind, dir, out }) 
   if (!hasA) args.push('-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=44100:cl=stereo');
   ff([...args, '-filter_complex', `${g}[v];[${hasA ? '0:a' : '1:a'}]afade=t=out:st=${Math.max(dur - 0.8, 0)}:d=0.8[au]`, '-map', '[v]', '-map', '[au]',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', '-t', String(dur), out]);
+  return out;
+}
+// a video the team already edited: only made Instagram-ready (9:16 1080x1920, H.264/AAC), nothing cut or added
+function renderAsIs({ src, out }) {
+  const p = probe(src); const hasA = p.streams.some((s) => s.codec_type === 'audio');
+  const vf = '[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30[v]';
+  // + 3 s poster end card (assets/endcard-edition-2.jpg) while the sound fades out
+  const D = Math.min(+p.format.duration, 86), E = 3, end = path.join(ROOT, 'assets', 'endcard-edition-2.jpg');
+  const args = ['-i', src, '-loop', '1', '-t', String(E), '-i', end];
+  if (!hasA) args.push('-f', 'lavfi', '-t', String(D + E), '-i', 'anullsrc=r=44100:cl=stereo');
+  const vfx = vf.replace('fps=30[v]', `fps=30,trim=0:${D},setpts=PTS-STARTPTS[m]`) +
+    `;[1:v]scale=1080:1920,setsar=1,fps=30,fade=t=in:d=0.4[e];[m][e]concat=n=2:v=1:a=0[v]` +
+    `;[${hasA ? '0:a' : '2:a'}]apad,atrim=0:${D + E},afade=t=out:st=${D + E - 2.5}:d=2.5[a]`;
+  ff([...args, '-filter_complex', vfx, '-map', '[v]', '-map', '[a]', '-t', String(D + E),
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', out]);
   return out;
 }
 function renderImage({ src, kind, out }) {
@@ -185,7 +204,11 @@ async function make(item, c) {
   const vids = srcs.filter((s) => isVideo(s.file)), imgs = srcs.filter((s) => !isVideo(s.file));
   const visuals = [], notes = [];
   fs.mkdirSync(path.join(OUT, 'video'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
-  if (['reel', 'story'].includes(item.format) && vids.length) {
+  if (job.asis && vids.length) {
+    const name = `${item.format === 'reel' ? 'reel' : 'st'}-${id.toLowerCase()}`;
+    renderAsIs({ src: vids[0].file, out: path.join(OUT, 'video', `${name}.mp4`) });
+    visuals.push(`video:${name}`); notes.push('vidéo de l’équipe publiée telle quelle');
+  } else if (['reel', 'story'].includes(item.format) && vids.length) {
     const s = vids[0]; const dur = +probe(s.file).format.duration;
     const want = item.format === 'reel' ? Math.min(job.seconds || 16, Math.max(6, dur)) : Math.min(job.seconds || 12, Math.max(5, dur));
     let m = s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir);

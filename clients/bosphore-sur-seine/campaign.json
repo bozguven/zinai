@@ -131,11 +131,12 @@
       "title": "Story : partager le Reel du jour + sticker lien « Billets »",
       "text_fr": "Le 19, Istanbul revient. Chez Nanna.",
       "needs": [],
-      "status": "approved",
+      "status": "retired",
       "checklist": [
         "Après 18h30 : ouvrir le Reel « Personne n'était assis » → Partager en story",
         "Ajouter le sticker lien vers la billetterie (texte : Billets)"
-      ]
+      ],
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "PH1",
@@ -217,12 +218,13 @@
         "titre": "Bosphore sur Seine",
         "date": "19 décembre, 19h"
       },
-      "status": "approved"
+      "status": "retired",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "ANN2",
-      "date": "2026-12-07",
-      "time": "13:00",
+      "date": "2026-12-16",
+      "time": "10:00",
       "channel": "instagram",
       "format": "carousel",
       "mode": "auto",
@@ -259,12 +261,13 @@
       "collaborators": [
         "rusanfiliztek"
       ],
-      "status": "approved",
+      "status": "retired",
       "visuals": [
         "video:reel-v15"
       ],
       "approval": "standing",
-      "source": "Drive d'Ali, DJI_20261127234006_0060 (43–62 s), son en direct"
+      "source": "Drive d'Ali, DJI_20261127234006_0060 (43–62 s), son en direct",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "ST08",
@@ -277,8 +280,9 @@
       "visuals": [
         "video:story-st08"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "V13",
@@ -297,13 +301,14 @@
       ],
       "caption_fr": "Le 27 novembre, le saxophone de Michaël Wakko Havard sur la péniche, et le son d'Istanbul tout autour.\nLa traversée continue le samedi 19 décembre, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "DJI_0049 33–51 s",
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "INFO1",
-      "date": "2026-12-09",
-      "time": "13:00",
+      "date": "2026-12-18",
+      "time": "10:00",
       "channel": "instagram",
       "format": "post",
       "mode": "auto",
@@ -327,7 +332,8 @@
         "type": "question",
         "texte": "Un vers qui vous accompagne ?"
       },
-      "status": "approved"
+      "status": "retired",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "V16",
@@ -345,8 +351,9 @@
       ],
       "caption_fr": "Toute la salle, le 27 novembre au Marcounet : Ruşan Filiztek sur scène, et devant lui, le son d'Istanbul repris par tout le monde.\nLe 19 décembre, on remet ça chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "DJI_0053 18–32 s",
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "V19",
@@ -364,8 +371,9 @@
       ],
       "caption_fr": "Le saz de Ruşan Filiztek et les platines, la même nuit, sur la même péniche. C'est ça, le son d'Istanbul à Paris.\nSamedi 19 décembre, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "DJI_0044 0–20 s",
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "ST12",
@@ -378,8 +386,9 @@
       "visuals": [
         "video:story-st12"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "V18",
@@ -398,8 +407,9 @@
       ],
       "caption_fr": "Au début, ça commence doucement : un saz, des percussions, et Istanbul qui s'installe sur la Seine.\nDans une semaine, le samedi 19 décembre, tout recommence dès 19h chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "DJI_0042 0–24 s",
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "date passée pendant la pause (7–13 déc.), pas publié"
     },
     {
       "id": "TIER1",
@@ -412,7 +422,8 @@
       "needs": [
         "Paliers et dates de changement"
       ],
-      "status": "draft"
+      "status": "retired",
+      "retired_why": "Ali, 13 déc. : les stories sont postées par l'équipe ; ZinAI publie seulement 1 post + 1 Reel par jour. La vidéo reste dans l'onglet Médias."
     },
     {
       "id": "V14",
@@ -422,15 +433,29 @@
       "format": "reel",
       "mode": "auto",
       "title": "Reel artiste : NETAM",
-      "needs": [
-        "Vidéo de NETAM",
-        "Qui est NETAM (bio, handle)"
+      "needs": [],
+      "status": "making",
+      "collaborators": [
+        "netammusic"
       ],
-      "status": "draft"
+      "approval": "standing (Ali, 13 déc.)",
+      "caption_fr": "La musique de Netam reflète son approche de l'arrangement, qui épouse la structure sans cesse changeante et en perpétuelle évolution de la musique.\n\nIl produit une musique libre de toute étiquette, qui mêle instruments acoustiques et synthétiseurs à des sons enregistrés dans la vie de tous les jours.\n\nOriginaire d'Istanbul, il nous rejoint depuis Berlin pour un live set.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "job": {
+        "status": "queued",
+        "asis": true,
+        "sources": [
+          {
+            "url": "https://drive.google.com/file/d/1Dp-hR0yHmESSP3hNuwTb3fzdmYdB2-jY/view"
+          }
+        ],
+        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche"
+      },
+      "source": "Drive : Netam_reels.mp4 (Ali)",
+      "visuals": []
     },
     {
       "id": "V20",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "time": "18:30",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
@@ -455,22 +480,37 @@
       "visuals": [
         "video:story-st15"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "Ali, 13 déc. : les stories sont postées par l'équipe ; ZinAI publie seulement 1 post + 1 Reel par jour. La vidéo reste dans l'onglet Médias."
     },
     {
       "id": "QOS1",
-      "date": "2026-12-15",
-      "time": "18:30",
+      "date": "2026-12-14",
+      "time": "18:00",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
       "title": "Reel artiste : QOSER",
-      "needs": [
-        "Vidéo de QOSER",
-        "Bio, handle"
+      "needs": [],
+      "status": "making",
+      "collaborators": [
+        "qoser___"
       ],
-      "status": "draft"
+      "approval": "standing (Ali, 13 déc.)",
+      "caption_fr": "Fasciné par la dimension fédératrice de la musique assistée par ordinateur, le projet Qoser s'intéresse à la fusion des sons et des grooves d'ici et d'ailleurs, d'aujourd'hui et de jadis. Il cherche à comprendre les origines de l'alchimie qui en découle : si les mélodies et même les rythmes existent déjà dans la nature sous toutes leurs formes, maîtriser et façonner le « groove » est en revanche une pure invention culturelle de l'esprit humain, l'expression même de sa maîtrise du son, du rythme et de la temporalité pour en faire de la musique.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "job": {
+        "status": "queued",
+        "asis": true,
+        "sources": [
+          {
+            "url": "https://drive.google.com/file/d/1czY3o1GcNJ1xpht9F9X06cS7phGvuwA7/view"
+          }
+        ],
+        "hint": "vidéo montée par l'équipe : la publier telle quelle, + carte de fin affiche"
+      },
+      "source": "Drive : QOSER REELS No Rabbitz Ederlezi.MOV (Ali)",
+      "visuals": []
     },
     {
       "id": "V17",
@@ -496,8 +536,9 @@
       "visuals": [
         "video:story-cd17"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "Ali, 13 déc. : les stories sont postées par l'équipe ; ZinAI publie seulement 1 post + 1 Reel par jour. La vidéo reste dans l'onglet Médias."
     },
     {
       "id": "EM04",
@@ -542,8 +583,9 @@
       "visuals": [
         "video:story-cd18b"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "Ali, 13 déc. : les stories sont postées par l'équipe ; ZinAI publie seulement 1 post + 1 Reel par jour. La vidéo reste dans l'onglet Médias."
     },
     {
       "id": "V23",
@@ -576,8 +618,9 @@
       "visuals": [
         "video:story-cd19b"
       ],
-      "status": "approved",
-      "approval": "standing"
+      "status": "retired",
+      "approval": "standing",
+      "retired_why": "Ali, 13 déc. : les stories sont postées par l'équipe ; ZinAI publie seulement 1 post + 1 Reel par jour. La vidéo reste dans l'onglet Médias."
     },
     {
       "id": "LIVE1",
@@ -770,16 +813,53 @@
       ],
       "status": "retired",
       "retired_why": "L'équipe a posté l'affiche et l'annonce le 2 déc. (18h41) : pas de doublon."
+    },
+    {
+      "id": "EL1",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "channel": "instagram + facebook",
+      "format": "post",
+      "mode": "auto",
+      "title": "Post artiste : ELIYO (photo de Robin Ocal, style affiche)",
+      "visuals": [
+        "img/el1-1"
+      ],
+      "collaborators": [
+        "eliyomusic"
+      ],
+      "caption_fr": "Après le live hybride du 27 novembre, Eliyo revient sur scène avec un set qui mêle la house aux instruments d'Anatolie et de Mésopotamie, accompagné de Rusan Filiztek & friends.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "Drive : ELIYO POST.jpeg (photo Robin Ocal)",
+      "status": "approved",
+      "approval": "standing (Ali, 13 déc.)",
+      "made_by": "ZinAI"
+    },
+    {
+      "id": "RU1",
+      "date": "2026-12-15",
+      "time": "10:00",
+      "channel": "instagram + facebook",
+      "format": "post",
+      "mode": "auto",
+      "title": "Post artiste : Ruşan Filiztek (photo de Robin Ocal, style affiche)",
+      "visuals": [
+        "img/ru1-1"
+      ],
+      "collaborators": [
+        "rusanfiliztek"
+      ],
+      "caption_fr": "Né à Adana, entre Diyarbakır et Istanbul, Ruşan Filiztek vit à Paris depuis 2015. Sa voix porte des répertoires kurdes, turcs, grecs et arméniens, de l'Olympia aux Suds à Arles.\n\nSamedi, il ouvre la traversée avec l'orchestre : la brise d'Istanbul, sur la Seine.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
+      "source": "Drive : RUSAN POST.jpeg (photo Robin Ocal) ; bio du brief",
+      "status": "approved",
+      "approval": "standing (Ali, 13 déc.)",
+      "made_by": "ZinAI"
     }
   ],
   "account_check": {
-    "date": "2026-12-06",
+    "date": "2026-12-13",
     "seen": [
-      "5 déc. 18h32 · ZinAI : Reel « Personne n'était assis » (V11), publié",
-      "5 déc. 13h22 · story de l'équipe : un atelier avec @palomapradal_officiel (Baazar ?)",
-      "2 déc. 18h41 · affiche + annonce du 19 par l'équipe (NETAM vient d'Allemagne, ateliers, broderie) : ZinAI ne la refait pas",
-      "29 nov. · Reel souvenir de l'équipe ; les Reels de ZinAI utilisent d'autres moments",
-      "Le publisher relit le compte avant chaque publication et attend 90 min si l'équipe vient de poster"
+      "Dernier post de l'équipe lu : 2 déc. (affiche du 19) ; le publisher relit le compte avant chaque publication et attend 90 min si l'équipe vient de poster",
+      "Netam, Eliyo, Qoser, Ruşan : aucun post artiste encore publié, rien en double"
     ]
   },
   "footage": {
@@ -798,9 +878,9 @@
       "Tout est en lumière rouge : on garde l'ambiance, on baisse un peu la saturation"
     ]
   },
-  "paused": {
-    "since": "2026-12-07 12:45",
-    "by": "Ali et Ruşan (via Bertuğ)",
-    "why": "Ali et Ruşan ont demandé d’arrêter les publications pour le moment"
+  "resumed": {
+    "since": "2026-12-13 17:10",
+    "by": "Ali (via Bertuğ)",
+    "rule": "à partir du 14 déc. : 1 post + 1 Reel par jour par ZinAI ; les stories par l’équipe"
   }
 }

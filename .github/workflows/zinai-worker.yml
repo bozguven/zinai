@@ -12,6 +12,9 @@ on:
     types: [zinai-work]
   schedule:
     - cron: '41 7 * * *'   # 08:41 Paris in winter
+  push:                      # a plan change pushed by hand (Bertuğ / Claude) starts the edits at once
+    branches: [main]
+    paths: ['clients/*/campaign.json']
   workflow_dispatch:
     inputs:
       command:
