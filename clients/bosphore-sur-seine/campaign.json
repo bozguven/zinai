@@ -434,7 +434,7 @@
       "mode": "auto",
       "title": "Reel artiste : NETAM",
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "collaborators": [
         "netammusic"
       ],
@@ -458,7 +458,16 @@
       "source": "Drive : Netam_reels.mp4 (Ali)",
       "visuals": [
         "video:reel-v14"
-      ]
+      ],
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18384194482213418",
+          "at": "2026-12-13T17:33:22.497Z"
+        }
+      }
     },
     {
       "id": "V20",
