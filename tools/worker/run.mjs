@@ -216,7 +216,7 @@ const when = (i) => `${new Date(i.date + 'T12:00:00').toLocaleDateString('fr-FR'
 
 async function work() {
   const { data: c } = await readJSON(CAMPAIGN, { items: [] });
-  if (c.paused) { log('paused: no editing'); return; }
+  if (c.paused) log('publishing paused: editing anyway, posts wait for « reprends »');
   const todo = c.items.filter((i) => i.status === 'making' && (!i.job?.status || i.job.status === 'queued' || (i.job.status === 'running' && Date.now() - Date.parse(i.job.started || 0) > 40 * 60e3)));
   log(`${todo.length} post(s) à monter`);
   for (const item of todo) {
@@ -243,7 +243,7 @@ async function work() {
         execFileSync('git', ['pull', '-q', '--rebase', 'origin', 'main'], { cwd: ROOT, stdio: 'inherit' });
         uploadMedia();
         const hours = (Date.parse(`${done.date}T${done.time}:00+01:00`) - Date.now()) / 36e5;
-        await say(`« ${done.title} » est prêt : il part ${when(done)}${hours < 12 ? ` (dans ${Math.max(0, Math.round(hours))} h)` : ''}, sauf si vous me dites non. ${r.notes.join(' · ')}.`, [done.id]);
+        await say(c.paused ? `« ${done.title} » est prêt (${r.notes.join(' · ')}). Les publications sont en pause : il partira ${when(done)} dès que vous me dites « reprends ».` : `« ${done.title} » est prêt : il part ${when(done)}${hours < 12 ? ` (dans ${Math.max(0, Math.round(hours))} h)` : ''}, sauf si vous me dites non. ${r.notes.join(' · ')}.`, [done.id]);
       } else {
         await say(`« ${done.title} » est monté, mais il me manque : ${block.join(', ')}. Dites-le moi et il partira ${when(done)}.`, [done.id]);
       }
