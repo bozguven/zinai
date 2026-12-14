@@ -509,7 +509,7 @@
       "mode": "auto",
       "title": "Reel artiste : QOSER",
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "collaborators": [
         "qoser___"
       ],
@@ -533,7 +533,16 @@
       "source": "Drive : QOSER REELS No Rabbitz Ederlezi.MOV (Ali)",
       "visuals": [
         "video:reel-qos1"
-      ]
+      ],
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18014250662828892",
+          "at": "2026-12-14T17:04:10.133Z"
+        }
+      }
     },
     {
       "id": "V17",
