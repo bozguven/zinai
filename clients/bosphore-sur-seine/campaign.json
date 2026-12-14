@@ -853,9 +853,18 @@
       ],
       "caption_fr": "Après le live hybride du 27 novembre, Eliyo revient sur scène avec un set qui mêle la house aux instruments d'Anatolie et de Mésopotamie, accompagné de Rusan Filiztek & friends.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "Drive : ELIYO POST.jpeg (photo Robin Ocal)",
-      "status": "approved",
+      "status": "published",
       "approval": "standing (Ali, 13 déc.)",
-      "made_by": "ZinAI"
+      "made_by": "ZinAI",
+      "attempts": {
+        "instagram_post": 1
+      },
+      "published": {
+        "instagram_post": {
+          "id": "18029373563947539",
+          "at": "2026-12-14T09:03:40.229Z"
+        }
+      }
     },
     {
       "id": "RU1",
