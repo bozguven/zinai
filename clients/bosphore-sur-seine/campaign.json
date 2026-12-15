@@ -891,9 +891,19 @@
       ],
       "caption_fr": "Né à Adana, entre Diyarbakır et Istanbul, Ruşan Filiztek vit à Paris depuis 2015. Sa voix porte des répertoires kurdes, turcs, grecs et arméniens, de l'Olympia aux Suds à Arles.\n\nSamedi, il ouvre la traversée avec l'orchestre : la brise d'Istanbul, sur la Seine.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "source": "Drive : RUSAN POST.jpeg (photo Robin Ocal) ; bio du brief",
-      "status": "approved",
+      "status": "publishing",
       "approval": "standing (Ali, 13 déc.)",
-      "made_by": "ZinAI"
+      "made_by": "ZinAI",
+      "attempts": {
+        "instagram_post": 1
+      },
+      "publish_errors": [
+        {
+          "key": "instagram_post",
+          "at": "2026-12-15T09:02:50.306Z",
+          "error": "POST /v25.0/17841427408016997/media_publish: Media ID is not available"
+        }
+      ]
     }
   ],
   "account_check": {
