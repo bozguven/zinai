@@ -245,8 +245,17 @@
         "netammusic"
       ],
       "caption_fr": "Le programme du samedi 19 décembre, chez Nanna, face à Notre-Dame.\nLa soirée commence en douceur avec des lectures de poésie et de la musique instrumentale, puis les musiques joyeuses d'Istanbul, et au fil de la nuit, l'électronique rencontre les instruments d'Anatolie et de Mésopotamie.\nRuşan Filiztek, Eliyo, NETAM, qui nous rejoint spécialement d'Allemagne, et QOSER. Et toute la soirée, le Baazar : stands de créateurs et d'artistes, broderie, ateliers pour personnaliser ses vêtements.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
-      "approval": "standing"
+      "status": "published",
+      "approval": "standing",
+      "attempts": {
+        "instagram_carousel": 1
+      },
+      "published": {
+        "instagram_carousel": {
+          "id": "18119123198200641",
+          "at": "2026-12-16T09:03:42.806Z"
+        }
+      }
     },
     {
       "id": "V15",
