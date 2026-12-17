@@ -1071,12 +1071,14 @@
       "channel": "instagram + tiktok + youtube shorts",
       "title": "Reel aftermovie Nanna « East Breeze »",
       "caption_fr": "Face à Notre-Dame, la péniche s'illumine, les voix se mêlent, les sourires circulent. Ce soir, le son d'Istanbul se retrouve au chaud, au bord de la Seine. 🌉\n\nSamedi 19 décembre · 19h → 2h\nPéniche Nanna, Port de Montebello, Paris 5e\nBillets : lien en bio",
-      "visuals": [],
+      "visuals": [
+        "video:reel-z1219qlx"
+      ],
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "running",
+        "status": "done",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
@@ -1088,7 +1090,13 @@
         "hint": "DSC_1984 : moments chaleureux et conviviaux, sans verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
         "music_start": "3:16",
-        "started": "2026-12-17T21:18:32.794Z"
+        "started": "2026-12-17T21:18:32.794Z",
+        "done": "2026-12-17T21:19:23.794Z",
+        "notes": [
+          "1 plan : 3–14 s (image redressée de -90°)",
+          "musique de l'équipe à partir de 3:16",
+          "moment 0–11 s, hook « Istanbul sur Seine » (L'image est couchée : les pieds sont à gauche et les têtes à droite, donc rotation de -90. Un verre à pied est visible dans la main de la femme de 0 à 2 s, je commence donc à 3 s. Les plans suivants ne montrent aucune boisson : la femme en noir et son amie en pantalon léopard bougent devant la bibliothèque rouge, avec une lumière chaude. Cela fait environ 11,3 s, dans la durée acceptée (10 à 19 s). Le son de la caméra est remplacé par la musique de l'équipe, j'ai donc choisi sur l'image seule. À 12 s, ses mains sont près de la poitrine et rien n'indique un verre, mais je n'en suis pas totalement certain.)"
+        ]
       },
       "edited": "chat Ali 2026-12-17",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
