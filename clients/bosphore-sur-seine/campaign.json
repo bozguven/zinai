@@ -674,14 +674,16 @@
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [],
+      "visuals": [
+        "video:reel-v23"
+      ],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "making",
+      "status": "approved",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
@@ -694,14 +696,17 @@
         ],
         "hint": "aftermovie Nanna : moments chaleureux et conviviaux (sourires, gens ensemble, la salle), sans aucun verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
-        "status": "running",
+        "status": "done",
         "music_start": "3:16",
-        "started": "2026-12-17T21:21:16.026Z"
+        "started": "2026-12-17T21:21:16.026Z",
+        "done": "2026-12-17T21:22:43.167Z",
+        "notes": [
+          "3 plans : 8–13 s, 19–23 s, 25–29 s",
+          "musique de l'équipe à partir de 3:16",
+          "moment 0–13 s, hook « Chaleur sur la Seine » (Je commence sur le DJ en gros plan, puis la danseuse et le groupe en lumière rouge, ensuite la femme qui sourit avec la déco chaleureuse, et enfin la salle qui danse les mains en l'air. J'ai écarté tous les plans avec verres, bouteilles ou bière (16, 18, 23, 30, 31, 33, 35-37), et les plans de l'équipe ne dépassent pas 29 s pour éviter le verre de la seconde 29.)"
+        ]
       },
-      "needs": [
-        "un autre média : réponse du monteur illisible : {\"segments\": [[8, 13], [20, 23], [24, 29]], \"rotate\": 0, \"hook\": \"Rendez-vous demain soir\", \"",
-        "un autre média : réponse du monteur illisible : [vide : max_tokens]"
-      ],
+      "needs": [],
       "edited": "chat Ali 2026-12-17",
       "time_why": "Ali, 17 déc. : 18h"
     },
