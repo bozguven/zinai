@@ -87,13 +87,23 @@ async function download(url, dir, i) {
   const buf = fs.readFileSync(tmp); fs.rmSync(tmp);
   // Drive sends application/octet-stream: tell the kind from the file's first bytes
   const sig = buf.subarray(4, 8).toString('latin1');
-  const ext = sig === 'ftyp' || sig === 'moov' || sig === 'wide' || sig === 'mdat' || type.includes('video') ? '.mp4'
-    : buf[0] === 0x89 && buf[1] === 0x50 ? '.png' : '.jpg';
-  const f = path.join(dir, `src${i}${ext}`);
+  let ext = sig === 'ftyp' || sig === 'moov' || sig === 'wide' || sig === 'mdat' || type.includes('video') ? '.mp4'
+    : buf[0] === 0x89 && buf[1] === 0x50 ? '.png' : buf[0] === 0xff && buf[1] === 0xd8 ? '.jpg' : '.bin';
+  let f = path.join(dir, `src${i}${ext}`);
   fs.writeFileSync(f, buf);
+  // sound only (sound check, voice memo: m4a, mp3, wav…): no picture stream → kept as audio
+  if (ext !== '.jpg' && ext !== '.png') {
+    let st = [];
+    try { st = probe(f).streams || []; } catch { throw new Error(`fichier illisible : ${url}`); }
+    const hasV = st.some((x) => x.codec_type === 'video' && x.width), hasA = st.some((x) => x.codec_type === 'audio');
+    const to = hasV ? (st.length === 1 && !hasA && ext === '.bin' ? '.jpg' : '.mp4') : hasA ? '.m4a' : null;
+    if (!to) throw new Error(`fichier non reconnu : ${url}`);
+    if (to !== ext) { const g = path.join(dir, `src${i}${to}`); fs.renameSync(f, g); f = g; }
+  }
   return f;
 }
 const isVideo = (f) => /\.(mp4|mov)$/i.test(f);
+const isAudio = (f) => /\.m4a$/i.test(f);
 const jpgB64 = (f) => fs.readFileSync(f).toString('base64');
 
 // loudness per 2-second block (dB), for the moment picker
@@ -155,6 +165,24 @@ function renderAsIs({ src, out }) {
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', out]);
   return out;
 }
+// sound + stills → 9:16 video (each still fitted over its blurred self), then the poster end card while the sound fades
+function renderAudioReel({ audio, start = 0, seconds = 25, stills, out }) {
+  const total = +probe(audio).format.duration;
+  const D = Math.max(5, Math.min(seconds, total - start)), E = 3, per = D / stills.length;
+  const end = path.join(ROOT, 'assets', 'endcard-edition-2.jpg');
+  const args = []; stills.forEach((f) => args.push('-loop', '1', '-t', per.toFixed(2), '-i', f));
+  args.push('-loop', '1', '-t', String(E), '-i', end, '-ss', String(start), '-i', audio);
+  const n = stills.length, parts = [];
+  let fc = '';
+  for (let k = 0; k < n; k++) {
+    fc += `[${k}:v]split[a${k}][b${k}];[a${k}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[g${k}];[b${k}]scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos[f${k}];[g${k}][f${k}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,fade=t=in:d=0.3[s${k}];`;
+    parts.push(`[s${k}]`);
+  }
+  fc += `[${n}:v]scale=1080:1920,setsar=1,fps=30,fade=t=in:d=0.4[e];${parts.join('')}[e]concat=n=${n + 1}:v=1:a=0[v];[${n + 1}:a]apad,atrim=0:${D + E},afade=t=out:st=${D + E - 2.5}:d=2.5[au]`;
+  ff([...args, '-filter_complex', fc, '-map', '[v]', '-map', '[au]', '-t', String(D + E),
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', out]);
+  return D;
+}
 function renderImage({ src, kind, out }) {
   const [w, h] = kind === 'story' ? [1080, 1920] : [1080, 1350];
   ff(['-i', src, '-vf', `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},setsar=1`, '-frames:v', '1', '-q:v', '2', out]);
@@ -205,13 +233,26 @@ async function make(item, c) {
   const srcs = [];
   for (const [k, s] of (job.sources || []).entries()) srcs.push({ ...s, file: await download(s.url, dir, k) });
   if (!srcs.length) throw new Error('aucun média à monter');
-  const vids = srcs.filter((s) => isVideo(s.file)), imgs = srcs.filter((s) => !isVideo(s.file));
+  const vids = srcs.filter((s) => isVideo(s.file)), auds = srcs.filter((s) => isAudio(s.file)), imgs = srcs.filter((s) => !isVideo(s.file) && !isAudio(s.file));
   const visuals = [], notes = [];
   fs.mkdirSync(path.join(OUT, 'video'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
   if (job.asis && vids.length) {
     const name = `${item.format === 'reel' ? 'reel' : 'st'}-${id.toLowerCase()}`;
     renderAsIs({ src: vids[0].file, out: path.join(OUT, 'video', `${name}.mp4`) });
     visuals.push(`video:${name}`); notes.push('vidéo de l’équipe publiée telle quelle');
+  } else if (['reel', 'story'].includes(item.format) && auds.length && !vids.length) {
+    // a sound (sound check…) becomes a Reel over the team's photos, or over the poster if none came with it
+    let stills = [];
+    if (imgs.length) {
+      const prepared = imgs.map((s, k) => { const f = path.join(dir, `in${k}.jpg`); ff(['-i', s.file, '-vf', 'scale=1080:-2', '-frames:v', '1', '-q:v', '3', f]); return f; });
+      const chk = await checkImages(prepared);
+      (chk.drop || []).forEach((d) => notes.push(`photo écartée : ${d.why}`));
+      stills = (chk.keep || []).filter((k) => prepared[k]).map((k) => prepared[k]).slice(0, 8);
+    }
+    if (!stills.length) { stills = [path.join(ROOT, 'assets', 'affiche-edition-2.jpg')]; notes.push('sur l’affiche (pas de photo jointe)'); }
+    const name = `${item.format === 'reel' ? 'reel' : 'st'}-${id.toLowerCase()}`;
+    const D = renderAudioReel({ audio: auds[0].file, start: +(auds[0].start || 0), seconds: job.seconds || (item.format === 'reel' ? 25 : 15), stills, out: path.join(OUT, 'video', `${name}.mp4`) });
+    visuals.push(`video:${name}`); notes.push(`son de ${Math.round(D)} s sur ${stills.length} image${stills.length > 1 ? 's' : ''}`);
   } else if (['reel', 'story'].includes(item.format) && vids.length) {
     const s = vids[0]; const dur = +probe(s.file).format.duration;
     const want = item.format === 'reel' ? Math.min(job.seconds || 16, Math.max(6, dur)) : Math.min(job.seconds || 12, Math.max(5, dur));
@@ -231,7 +272,7 @@ async function make(item, c) {
     if (!n || (item.format === 'carousel' && n < 2)) return { rejected: `pas assez de photos utilisables${chk.drop?.length ? ' (' + chk.drop.map((d) => d.why).join(' ; ') + ')' : ''}` };
     order.slice(0, n).forEach((k, j) => { const name = `img/${id.toLowerCase()}-${j + 1}`; renderImage({ src: prepared[k], kind: item.format, out: path.join(OUT, `${name}.jpg`) }); visuals.push(name); });
     notes.push(`${n} photo${n > 1 ? 's' : ''}`);
-  } else throw new Error(`format ${item.format} : il faut ${['reel'].includes(item.format) ? 'une vidéo' : 'des photos'}`);
+  } else throw new Error(`format ${item.format} : il faut ${['reel', 'story'].includes(item.format) ? 'une vidéo ou un son' : 'des photos'}`);
   return { visuals, notes };
 }
 
