@@ -1010,7 +1010,7 @@
       "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "queued",
+        "status": "running",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537380202-PHOTO-2026-12-16-14-36-48-UhDQmIYXUUVJ8PsbJj9AyfqbgbMUn8.jpg"
@@ -1031,7 +1031,7 @@
         "hook": "",
         "hint": "Affiches des stands telles quelles, sans modification, une par image",
         "seconds": null,
-        "started": "2026-12-17T19:57:01.245Z",
+        "started": "2026-12-17T20:29:36.703Z",
         "done": "2026-12-17T19:57:09.512Z",
         "notes": [
           "3 photos"
