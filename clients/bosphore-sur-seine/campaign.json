@@ -1006,10 +1006,10 @@
         "img/z1218yxn-3"
       ],
       "needs": [],
-      "status": "approved",
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "done",
+        "status": "queued",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537380202-PHOTO-2026-12-16-14-36-48-UhDQmIYXUUVJ8PsbJj9AyfqbgbMUn8.jpg"
@@ -1019,6 +1019,9 @@
           },
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537383462-PHOTO-2026-12-16-14-58-09-FV6VfI7skd9UE2JbDPZ3sDnvaYjDvB.jpg"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537385419-PHOTO-2026-12-17-12-24-41-eMAnrr3mrzdGI4uvQ1Zvmynv3xWCDK.jpg"
           }
         ],
         "hook": "",
