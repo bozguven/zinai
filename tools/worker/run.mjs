@@ -124,7 +124,7 @@ function sheets(f, dur, dir) {
 // ---------- the editor ----------
 function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, '\u2019'); }
 function txtFile(dir, name, s) { const f = path.join(dir, name); fs.writeFileSync(f, s); return f; }
-function renderVideo({ src, start, end, hook, info, endLines, kind, dir, out }) {
+function renderVideo({ src, start, end, hook, info, endLines, kind, dir, out, music, musicStart = 0 }) {
   const p = probe(src); const v = p.streams.find((s) => s.codec_type === 'video'); const hasA = p.streams.some((s) => s.codec_type === 'audio');
   const landscape = v.width > v.height * 1.05;
   const dur = end - start;
@@ -145,8 +145,11 @@ function renderVideo({ src, start, end, hook, info, endLines, kind, dir, out }) 
     ...el.map((t, k) => lines([t], k < 2 ? U : F, k === 0 ? 70 : k === 1 ? 58 : 56, `(h-${el.length * 92})/2`, 0, `gte(t,${tEnd})`, `+${k * 92}`)[0]),
   ].filter(Boolean).join(',');
   const args = ['-ss', String(start), '-t', String(dur), '-i', src];
-  if (!hasA) args.push('-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=44100:cl=stereo');
-  ff([...args, '-filter_complex', `${g}[v];[${hasA ? '0:a' : '1:a'}]afade=t=out:st=${Math.max(dur - 0.8, 0)}:d=0.8[au]`, '-map', '[v]', '-map', '[au]',
+  // the team's music replaces the camera sound, from the second they asked for
+  if (music) args.push('-ss', String(musicStart), '-t', String(dur), '-i', music);
+  else if (!hasA) args.push('-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=44100:cl=stereo');
+  const aIn = music || !hasA ? '1:a' : '0:a';
+  ff([...args, '-filter_complex', `${g}[v];[${aIn}]apad,atrim=0:${dur},afade=t=in:d=${music ? 0.3 : 0},afade=t=out:st=${Math.max(dur - (music ? 1.5 : 0.8), 0)}:d=${music ? 1.5 : 0.8}[au]`, '-map', '[v]', '-map', '[au]',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', '-t', String(dur), out]);
   return out;
 }
@@ -194,11 +197,13 @@ Règles absolues :
 - Loi Évin : AUCUN verre, gobelet, bouteille, canette ou boisson visible dans le moment choisi. Si tu vois une boisson, choisis un autre moment ; s'il n'y en a pas sans boisson, réponds reject.
 - Les 3 premières secondes décident : commence sur un geste fort, un visage, un pic de musique (les blocs les plus forts en dB aident), pas sur un plan vide.
 - Le hook : 2 à 5 mots en français, à l'image, sans nom d'artiste que tu ne connais pas, sans point d'exclamation, sans emoji.
-Réponds seulement en JSON : {"start": secondes, "end": secondes, "hook": "...", "reject": false, "reason": "pourquoi ce moment"} ou {"reject": true, "reason": "..."}.`;
+- Tu peux monter 1 à 4 plans propres (chacun d'au moins 2 s) pour atteindre la durée voulue, si un seul plan sans boisson ne suffit pas. Préfère cela à un reject.
+- Si l'équipe donne sa propre musique, le son de la caméra est remplacé : ignore le volume, choisis sur l'image (chaleur, sourires, gens ensemble, lumière).
+Réponds seulement en JSON : {"segments": [[début, fin], ...], "hook": "...", "reject": false, "reason": "pourquoi ces plans"} ou {"reject": true, "reason": "ce qui pose problème, précisément"}.`;
 const SYS_IMG = `Tu vérifies des photos pour Instagram (Bosphore sur Seine). Loi Évin : aucune boisson, verre, gobelet, bouteille ou canette visible. Floues ou ratées : à écarter.
 Réponds seulement en JSON : {"keep": [indices des photos à garder, dans le meilleur ordre, la plus forte d'abord], "drop": [{"i": indice, "why": "..."}]}`;
 
-async function pickMoment(src, dur, want, item, dir) {
+async function pickMoment(src, dur, want, item, dir, withMusic = false) {
   const L = loudness(src, dur);
   if (DRY || !KEY) { // local test only: loudest window
     let best = 0, bi = 0; const n = Math.max(1, Math.round(want / 2));
@@ -210,9 +215,14 @@ async function pickMoment(src, dur, want, item, dir) {
     ...files.slice(0, 6).flatMap((f, k) => [{ type: 'text', text: `Planche ${k + 1} (une image toutes les ${step} s, l'heure est écrite en haut à gauche) :` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: jpgB64(f) } }]),
     { type: 'text', text: `Durée totale : ${dur.toFixed(1)} s. Volume par bloc de 2 s (dB, du début à la fin) : ${L.map((x) => Math.round(x)).join(', ')}.
 Post : ${item.format} « ${item.title} ». Durée voulue : environ ${want} s (entre ${Math.round(want * 0.7)} et ${Math.round(want * 1.3)}).
-${item.job?.hint ? `Ce que l'équipe a demandé : ${item.job.hint}` : ''}${item.job?.hook ? `\nHook proposé par ZinAI (garde-le s'il colle au moment) : ${item.job.hook}` : ''}` },
+${withMusic ? "La musique de l'équipe remplace le son : choisis sur l'image seulement.\n" : ''}${item.job?.hint ? `Ce que l'équipe a demandé : ${item.job.hint}` : ''}${item.job?.hook ? `\nHook proposé par ZinAI (garde-le s'il colle au moment) : ${item.job.hook}` : ''}` },
   ];
-  return jsonIn(await claude(content, SYS_EDIT, 600));
+  let reply = '';
+  for (let k = 0; k < 2; k++) {
+    reply = await claude(content, SYS_EDIT, 1200);
+    try { const m = jsonIn(reply); if (m) return m; } catch {}
+  }
+  return { reject: true, reason: `réponse du monteur illisible : ${reply.slice(0, 160)}` };
 }
 async function checkImages(files) {
   if (DRY || !KEY) return { keep: files.map((_, k) => k), drop: [] };
@@ -254,13 +264,29 @@ async function make(item, c) {
     const D = renderAudioReel({ audio: auds[0].file, start: +(auds[0].start || 0), seconds: job.seconds || (item.format === 'reel' ? 25 : 15), stills, out: path.join(OUT, 'video', `${name}.mp4`) });
     visuals.push(`video:${name}`); notes.push(`son de ${Math.round(D)} s sur ${stills.length} image${stills.length > 1 ? 's' : ''}`);
   } else if (['reel', 'story'].includes(item.format) && vids.length) {
-    const s = vids[0]; const dur = +probe(s.file).format.duration;
+    let s = vids[0]; let dur = +probe(s.file).format.duration;
+    const music = auds[0]?.file;
+    const mt = String(job.music_start ?? auds[0]?.start ?? (job.hint || '').match(/(\d{1,2}:\d{2})/)?.[1] ?? 0);
+    const musicStart = mt.includes(':') ? mt.split(':').reduce((a, b) => a * 60 + +b, 0) : +mt || 0;
     const want = item.format === 'reel' ? Math.min(job.seconds || 16, Math.max(6, dur)) : Math.min(job.seconds || 12, Math.max(5, dur));
-    let m = s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir);
+    let m = s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir, !!music);
     if (!m || m.reject) return { rejected: m?.reason || 'pas de moment utilisable' };
+    if (Array.isArray(m.segments) && m.segments.length) {
+      // join the chosen clean shots into one clip, then edit it as one moment
+      const segs = m.segments.map(([a, b]) => [Math.max(0, +a), Math.min(dur, +b)]).filter(([a, b]) => b - a >= 1.5).slice(0, 4);
+      if (!segs.length) return { rejected: m.reason || 'pas de plan utilisable' };
+      const joined = path.join(dir, 'joined.mp4'), hasA0 = probe(s.file).streams.some((x) => x.codec_type === 'audio');
+      const fc = segs.map(([a, b], k) => `[0:v]trim=${a}:${b},setpts=PTS-STARTPTS[v${k}]` + (hasA0 ? `;[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[a${k}]` : '')).join(';') +
+        `;${segs.map((_, k) => `[v${k}]` + (hasA0 ? `[a${k}]` : '')).join('')}concat=n=${segs.length}:v=1:a=${hasA0 ? 1 : 0}[v]` + (hasA0 ? '[a]' : '');
+      ff(['-i', s.file, '-filter_complex', fc, '-map', '[v]', ...(hasA0 ? ['-map', '[a]'] : []), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', ...(hasA0 ? ['-c:a', 'aac'] : []), joined]);
+      s = { ...s, file: joined }; dur = +probe(joined).format.duration; m.start = 0; m.end = dur;
+      notes.push(`${segs.length} plan${segs.length > 1 ? 's' : ''} : ${segs.map(([a, b]) => `${Math.round(a)}–${Math.round(b)} s`).join(', ')}`);
+    }
+    if (!Number.isFinite(+m.start) || !Number.isFinite(+m.end)) return { rejected: m.reason || 'pas de moment utilisable' };
     m.start = Math.max(0, Math.min(m.start, dur - 3)); m.end = Math.min(dur, Math.max(m.end, m.start + 4));
     const name = `${item.format === 'reel' ? 'reel' : 'st'}-${id.toLowerCase()}`;
-    renderVideo({ src: s.file, start: m.start, end: m.end + 2.5 > dur ? m.end : m.end + 2.5, hook: m.hook || job.hook || '', info, endLines, kind: item.format, dir, out: path.join(OUT, 'video', `${name}.mp4`) });
+    renderVideo({ src: s.file, start: m.start, end: m.end + 2.5 > dur ? m.end : m.end + 2.5, hook: m.hook || job.hook || '', info, endLines, kind: item.format, dir, out: path.join(OUT, 'video', `${name}.mp4`), music, musicStart });
+    if (music) notes.push(`musique de l'équipe à partir de ${Math.floor(musicStart / 60)}:${String(Math.round(musicStart % 60)).padStart(2, '0')}`);
     visuals.push(`video:${name}`);
     notes.push(`moment ${Math.round(m.start)}–${Math.round(m.end)} s${m.hook ? `, hook « ${m.hook} »` : ''}${m.reason ? ` (${m.reason})` : ''}`);
   } else if (imgs.length) {

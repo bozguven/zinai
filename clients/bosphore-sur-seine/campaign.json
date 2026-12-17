@@ -669,21 +669,19 @@
     {
       "id": "V23",
       "date": "2026-12-18",
-      "time": "18:30",
+      "time": "18:00",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [
-        "video:reel-v23"
-      ],
+      "visuals": [],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "draft",
+      "status": "making",
       "approval": "standing",
       "job": {
         "sources": [
@@ -696,14 +694,14 @@
         ],
         "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
         "seconds": 15,
-        "status": "failed",
-        "started": "2026-12-17T20:43:43.505Z",
-        "error": "pas de moment utilisable"
+        "status": "queued",
+        "music_start": "3:16"
       },
       "needs": [
         "un autre média : pas de moment utilisable"
       ],
-      "edited": "chat Ali 2026-12-17"
+      "edited": "chat Ali 2026-12-17",
+      "time_why": "Ali, 17 déc. : 18h"
     },
     {
       "id": "CD19B",
@@ -1074,20 +1072,22 @@
       "needs": [
         "un autre média : pas de moment utilisable"
       ],
-      "status": "draft",
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "failed",
+        "status": "queued",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
           }
         ],
         "hook": "Ce soir, chez Nanna",
         "hint": "Garder les moments chaleureux et conviviaux : sourires, gens ensemble, échanges. Écarter tout verre ou gobelet. Musique « East Breeze » (NETAM) à lancer à 3:16 : https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav",
         "seconds": 20,
-        "started": "2026-12-17T20:26:08.340Z",
-        "error": "pas de moment utilisable"
+        "music_start": "3:16"
       }
     }
   ],
