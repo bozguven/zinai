@@ -326,8 +326,18 @@
         "img/info1-1"
       ],
       "caption_fr": "Tout ce qu'il faut savoir pour samedi 19 décembre.\n19h → 2h, chez Nanna, la péniche du port de Montebello, face à Notre-Dame.\nMétro 10 Maubert-Mutualité · RER B et C Saint-Michel Notre-Dame.\nEnregistrez ce post, et venez écouter Istanbul de l'autre côté de la Seine.\n\nBillets : lien en bio",
-      "status": "approved",
-      "approval": "standing"
+      "status": "making",
+      "approval": "standing",
+      "job": {
+        "sources": [
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg"
+          }
+        ],
+        "status": "queued"
+      },
+      "needs": [],
+      "edited": "chat Ali 2026-12-17"
     },
     {
       "id": "QZ1",
