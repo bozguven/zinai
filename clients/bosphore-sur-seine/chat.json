@@ -331,6 +331,19 @@
       "at": "2026-12-17T20:23:19.139Z",
       "from": "ZinAI",
       "text": "C’est noté."
+    },
+    {
+      "id": "8zchrtr9",
+      "at": "2026-12-17T20:23:32.644Z",
+      "from": "Ali",
+      "text": "",
+      "media": [
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg",
+          "name": "EXTERIEUR6.jpeg",
+          "kind": "image"
+        }
+      ]
     }
   ]
 }
