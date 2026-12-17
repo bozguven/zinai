@@ -957,7 +957,7 @@
       "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "queued",
+        "status": "running",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537084532-PHOTO-2026-12-16-14-36-48-rWZv2VC8sNltca5UbWgrqsqXa909qj.jpg"
@@ -965,7 +965,8 @@
         ],
         "hook": "",
         "hint": "recadrage 4:5 (1080×1350), garder le sujet principal visible ; pas de verre ni de gobelet à l'image",
-        "seconds": null
+        "seconds": null,
+        "started": "2026-12-17T19:51:56.914Z"
       }
     }
   ],
