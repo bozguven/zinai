@@ -213,7 +213,7 @@ Règles absolues :
 - Tu peux monter 1 à 4 plans propres (chacun d'au moins 2 s) pour atteindre la durée voulue, si un seul plan sans boisson ne suffit pas. Préfère cela à un reject.
 - Si l'image est couchée (filmée à la verticale mais enregistrée de côté : sol sur un bord gauche ou droit, gens allongés), ajoute "rotate": 90 (à tourner dans le sens des aiguilles d'une montre), -90 (dans l'autre sens) ou 180 (à l'envers). Sinon "rotate": 0.
 - Si l'équipe donne sa propre musique, le son de la caméra est remplacé : ignore le volume, choisis sur l'image (chaleur, sourires, gens ensemble, lumière).
-Pas de guillemets droits (") dans tes textes : utilise « ».
+Pas de guillemets droits (") dans tes textes : utilise « ». « reason » : deux phrases au plus.
 Réponds seulement en JSON : {"segments": [[début, fin], ...], "rotate": 0, "hook": "...", "reject": false, "reason": "pourquoi ces plans"} ou {"reject": true, "reason": "ce qui pose problème, précisément"}.`;
 const SYS_IMG = `Tu vérifies des photos pour Instagram (Bosphore sur Seine). Loi Évin : aucune boisson, verre, gobelet, bouteille ou canette visible. Floues ou ratées : à écarter.
 Réponds seulement en JSON : {"keep": [indices des photos à garder, dans le meilleur ordre, la plus forte d'abord], "drop": [{"i": indice, "why": "..."}]}`;
@@ -234,7 +234,7 @@ ${withMusic ? "La musique de l'équipe remplace le son : choisis sur l'image seu
   ];
   let reply = '';
   for (let k = 0; k < 2; k++) {
-    reply = await claude(k === 0 ? content : content.slice(Math.max(0, content.length - 1 - 2 * 3)), SYS_EDIT, 1200); // 2nd try: last 3 sheets only
+    reply = await claude(k === 0 ? content : content.slice(Math.max(0, content.length - 1 - 2 * 3)), SYS_EDIT, 4000); // 2nd try: last 3 sheets only
     try { const m = jsonIn(reply); if (m) return m; } catch {}
   }
   return { reject: true, reason: `réponse du monteur illisible : ${reply.slice(0, 160)}` };
