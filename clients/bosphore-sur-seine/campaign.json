@@ -966,13 +966,13 @@
         "img/z12196nm-1"
       ],
       "needs": [],
-      "status": "approved",
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "done",
+        "status": "queued",
         "sources": [
           {
-            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537084532-PHOTO-2026-12-16-14-36-48-rWZv2VC8sNltca5UbWgrqsqXa909qj.jpg"
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538964494-Nanna_face_a_Notre-Dame-jBczL8lRgFtV29F1tGW7Uf0klGwkNj.jpeg"
           }
         ],
         "hook": "",
@@ -984,7 +984,8 @@
           "1 photo"
         ]
       },
-      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
+      "edited": "chat Ali 2026-12-17"
     },
     {
       "id": "Z1218YXN",
