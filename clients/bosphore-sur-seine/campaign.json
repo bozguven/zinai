@@ -669,42 +669,33 @@
     {
       "id": "V23",
       "date": "2026-12-18",
-      "time": "18:30",
+      "time": "18:00",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [
-        "video:reel-v23"
-      ],
+      "visuals": [],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "draft",
+      "status": "making",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
           }
         ],
         "hint": "aftermovie Nanna : moments chaleureux et conviviaux (sourires, gens ensemble, la salle), sans aucun verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
-        "status": "failed",
-        "music_start": "3:16",
-        "started": "2026-12-17T21:00:11.371Z",
-        "rotate": -90,
-        "hook": "Rendez-vous demain soir",
-        "done": "2026-12-17T20:55:45.908Z",
-        "notes": [
-          "1 plan : 3–14 s (image redressée de -90°)",
-          "musique de l'équipe à partir de 3:16",
-          "moment 0–11 s, hook « Rendez-vous demain soir »"
-        ],
-        "error": "réponse du monteur illisible : {\"segments\": [[8, 13], [20, 23], [24, 29]], \"rotate\": 0, \"hook\": \"Rendez-vous demain soir\", \""
+        "status": "queued",
+        "music_start": "3:16"
       },
       "needs": [
         "un autre média : réponse du monteur illisible : {\"segments\": [[8, 13], [20, 23], [24, 29]], \"rotate\": 0, \"hook\": \"Rendez-vous demain soir\", \""
@@ -1077,30 +1068,23 @@
       "channel": "instagram + tiktok + youtube shorts",
       "title": "Reel aftermovie Nanna « East Breeze »",
       "caption_fr": "Face à Notre-Dame, la péniche s'illumine, les voix se mêlent, les sourires circulent. Ce soir, le son d'Istanbul se retrouve au chaud, au bord de la Seine. 🌉\n\nSamedi 19 décembre · 19h → 2h\nPéniche Nanna, Port de Montebello, Paris 5e\nBillets : lien en bio",
-      "visuals": [
-        "video:reel-z1219qlx"
-      ],
+      "visuals": [],
       "needs": [],
-      "status": "approved",
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "done",
+        "status": "queued",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
           }
         ],
-        "hook": "C'est ce soir",
         "hint": "DSC_1984 : moments chaleureux et conviviaux, sans verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
-        "music_start": "3:16",
-        "started": "2026-12-17T21:00:52.604Z",
-        "error": "réponse du monteur illisible : ",
-        "done": "2026-12-17T21:01:29.003Z",
-        "notes": [
-          "1 plan : 4–14 s (image redressée de -90°)",
-          "moment 0–10 s, hook « C'est ce soir » (L'image est couchée : le sol est sur le bord gauche et les têtes pointent vers la droite, donc rotation de -90. Une coupe est visible dans la main aux secondes 0 à 2, et peut-être encore à 3. Je commence donc à 4 s et garde un seul plan propre jusqu'à la fin, soit 10,3 s, dans la durée acceptée. Je ne vois aucune boisson sur ce plan. On y voit des gens ensemble dans la lumière chaude rouge de la bibliothèque, avec des gestes et des échanges, ce qui correspond à la demande « chaleureux et convivial ». La musique de l'équipe remplace le son de la caméra, donc je n'ai pas tenu compte du volume. Le hook proposé convient à l'ambiance d'avant-soirée.)"
-        ]
+        "music_start": "3:16"
       },
       "edited": "chat Ali 2026-12-17",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
@@ -1247,6 +1231,5 @@
       "from": "Ali",
       "at": "2026-12-17T19:51:26.535Z"
     }
-  ],
-  "worker_kick": "2026-12-17 22:13"
+  ]
 }
