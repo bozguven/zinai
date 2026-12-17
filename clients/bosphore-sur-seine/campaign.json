@@ -619,13 +619,22 @@
         "rusanfiliztek"
       ],
       "caption_fr": "Dans deux jours, le son d'Istanbul revient sur la Seine.\nSamedi 19 décembre : Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et le Baazar, chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
+      "status": "published",
       "approval": "standing",
       "job": {
         "sources": []
       },
       "needs": [],
-      "edited": "chat Bertuğ 2026-12-17"
+      "edited": "chat Bertuğ 2026-12-17",
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18127570807937210",
+          "at": "2026-12-17T16:03:24.433Z"
+        }
+      }
     },
     {
       "id": "CD18B",
