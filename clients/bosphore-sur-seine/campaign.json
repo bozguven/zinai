@@ -674,15 +674,17 @@
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [],
+      "visuals": [
+        "video:reel-v23"
+      ],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "making",
-      "approval": "standing",
+      "status": "approved",
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
           {
@@ -694,13 +696,17 @@
         ],
         "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
         "seconds": 15,
-        "status": "running",
+        "status": "done",
         "music_start": "3:16",
-        "started": "2026-12-17T20:49:33.412Z"
+        "started": "2026-12-17T20:49:33.412Z",
+        "done": "2026-12-17T20:50:28.436Z",
+        "notes": [
+          "1 plan : 3–14 s",
+          "musique de l'équipe à partir de 3:16",
+          "moment 0–11 s, hook « Rendez-vous demain soir » (Au début (0 à environ 2,5 s), une des deux femmes tient un verre à pied, et à 2 s elle semble encore tenir un objet en main : je coupe ces secondes pour respecter la Loi Évin. De 3 s à la fin, je ne vois plus de verre, de gobelet ni de bouteille. Ce plan continu de 11,3 s est dans la durée voulue (10 à 19 s). On y voit des gens ensemble dans la lumière chaude rouge de la bibliothèque, avec des échanges conviviaux et un geste expressif à la fin. Comme la musique de l'équipe remplace le son, je choisis sur l'image seulement. Le hook rappelle le thème « Demain » du Reel J-1.)"
+        ]
       },
-      "needs": [
-        "un autre média : pas de moment utilisable"
-      ],
+      "needs": [],
       "edited": "chat Ali 2026-12-17",
       "time_why": "Ali, 17 déc. : 18h"
     },
