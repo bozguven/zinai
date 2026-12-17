@@ -975,6 +975,29 @@
         ]
       },
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
+    },
+    {
+      "id": "Z1218YXN",
+      "date": "2026-12-18",
+      "time": "13:00",
+      "format": "carousel",
+      "mode": "auto",
+      "channel": "instagram",
+      "title": "Carrousel stands Baazar pop-up (DIDA, Stéphanie, Mathi)",
+      "caption_fr": "Avant la musique, il y a les mains. Samedi, Istanbul s'installe chez Nanna avec le pop-up Baazar : des artistes et des créateurs, et des ateliers à faire soi-même (broderie, customisation de vos vêtements).\n\nAvec @dida.broderie, @stephanieandresartiste et @mathipinblu.\n\nSamedi 19 décembre · 19h → 2h\nNanna, péniche littéraire, Port de Montebello, 75005 Paris, face à Notre-Dame\nBillets : lien en bio 🌉",
+      "visuals": [],
+      "needs": [
+        "un média (vidéo ou photos)"
+      ],
+      "status": "draft",
+      "made_by": "ZinAI (chat, Ali)",
+      "job": {
+        "status": "waiting",
+        "sources": [],
+        "hook": "",
+        "hint": "Une affiche par stand, dans l'ordre : DIDA, Stéphanie, Mathi. Les 3 affiches d'Ali, sans les modifier.",
+        "seconds": null
+      }
     }
   ],
   "account_check": {
