@@ -1087,7 +1087,7 @@
       "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "queued",
+        "status": "running",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov"
@@ -1100,7 +1100,7 @@
         "hint": "Garder les moments chaleureux et conviviaux : sourires, gens ensemble, échanges. Écarter tout verre ou gobelet. Musique « East Breeze » (NETAM) à lancer à 3:16 : https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav",
         "seconds": 20,
         "music_start": "3:16",
-        "started": "2026-12-17T20:52:16.593Z"
+        "started": "2026-12-17T20:57:09.041Z"
       }
     }
   ],
