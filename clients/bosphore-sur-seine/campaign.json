@@ -674,21 +674,21 @@
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [
-        "video:reel-v23"
-      ],
+      "visuals": [],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
+      "status": "making",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
           {
-            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV",
+            "start": 3,
+            "end": 14.3
           },
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
@@ -696,15 +696,11 @@
         ],
         "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
         "seconds": 15,
-        "status": "done",
+        "status": "queued",
         "music_start": "3:16",
         "started": "2026-12-17T20:49:33.412Z",
-        "done": "2026-12-17T20:50:28.436Z",
-        "notes": [
-          "1 plan : 3–14 s",
-          "musique de l'équipe à partir de 3:16",
-          "moment 0–11 s, hook « Rendez-vous demain soir » (Au début (0 à environ 2,5 s), une des deux femmes tient un verre à pied, et à 2 s elle semble encore tenir un objet en main : je coupe ces secondes pour respecter la Loi Évin. De 3 s à la fin, je ne vois plus de verre, de gobelet ni de bouteille. Ce plan continu de 11,3 s est dans la durée voulue (10 à 19 s). On y voit des gens ensemble dans la lumière chaude rouge de la bibliothèque, avec des échanges conviviaux et un geste expressif à la fin. Comme la musique de l'équipe remplace le son, je choisis sur l'image seulement. Le hook rappelle le thème « Demain » du Reel J-1.)"
-        ]
+        "rotate": -90,
+        "hook": "Rendez-vous demain soir"
       },
       "needs": [],
       "edited": "chat Ali 2026-12-17",
@@ -1080,10 +1076,10 @@
         "un autre média : pas de moment utilisable",
         "un autre média : réponse du monteur illisible : "
       ],
-      "status": "draft",
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "failed",
+        "status": "queued",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov"
@@ -1096,8 +1092,7 @@
         "hint": "Garder les moments chaleureux et conviviaux : sourires, gens ensemble, échanges. Écarter tout verre ou gobelet. Musique « East Breeze » (NETAM) à lancer à 3:16 : https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav",
         "seconds": 20,
         "music_start": "3:16",
-        "started": "2026-12-17T20:52:16.593Z",
-        "error": "réponse du monteur illisible : "
+        "started": "2026-12-17T20:52:16.593Z"
       }
     }
   ],

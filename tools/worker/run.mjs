@@ -198,8 +198,9 @@ Règles absolues :
 - Les 3 premières secondes décident : commence sur un geste fort, un visage, un pic de musique (les blocs les plus forts en dB aident), pas sur un plan vide.
 - Le hook : 2 à 5 mots en français, à l'image, sans nom d'artiste que tu ne connais pas, sans point d'exclamation, sans emoji.
 - Tu peux monter 1 à 4 plans propres (chacun d'au moins 2 s) pour atteindre la durée voulue, si un seul plan sans boisson ne suffit pas. Préfère cela à un reject.
+- Si l'image est couchée (filmée à la verticale mais enregistrée de côté : sol sur un bord gauche ou droit, gens allongés), ajoute "rotate": 90 (à tourner dans le sens des aiguilles d'une montre), -90 (dans l'autre sens) ou 180 (à l'envers). Sinon "rotate": 0.
 - Si l'équipe donne sa propre musique, le son de la caméra est remplacé : ignore le volume, choisis sur l'image (chaleur, sourires, gens ensemble, lumière).
-Réponds seulement en JSON : {"segments": [[début, fin], ...], "hook": "...", "reject": false, "reason": "pourquoi ces plans"} ou {"reject": true, "reason": "ce qui pose problème, précisément"}.`;
+Réponds seulement en JSON : {"segments": [[début, fin], ...], "rotate": 0, "hook": "...", "reject": false, "reason": "pourquoi ces plans"} ou {"reject": true, "reason": "ce qui pose problème, précisément"}.`;
 const SYS_IMG = `Tu vérifies des photos pour Instagram (Bosphore sur Seine). Loi Évin : aucune boisson, verre, gobelet, bouteille ou canette visible. Floues ou ratées : à écarter.
 Réponds seulement en JSON : {"keep": [indices des photos à garder, dans le meilleur ordre, la plus forte d'abord], "drop": [{"i": indice, "why": "..."}]}`;
 
@@ -271,16 +272,18 @@ async function make(item, c) {
     const want = item.format === 'reel' ? Math.min(job.seconds || 16, Math.max(6, dur)) : Math.min(job.seconds || 12, Math.max(5, dur));
     let m = s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir, !!music);
     if (!m || m.reject) return { rejected: m?.reason || 'pas de moment utilisable' };
+    const rot = +(job.rotate ?? m.rotate ?? 0);
+    if (rot && !(Array.isArray(m.segments) && m.segments.length)) m.segments = [[+m.start, +m.end]];
     if (Array.isArray(m.segments) && m.segments.length) {
       // join the chosen clean shots into one clip, then edit it as one moment
       const segs = m.segments.map(([a, b]) => [Math.max(0, +a), Math.min(dur, +b)]).filter(([a, b]) => b - a >= 1.5).slice(0, 4);
       if (!segs.length) return { rejected: m.reason || 'pas de plan utilisable' };
       const joined = path.join(dir, 'joined.mp4'), hasA0 = probe(s.file).streams.some((x) => x.codec_type === 'audio');
-      const fc = segs.map(([a, b], k) => `[0:v]trim=${a}:${b},setpts=PTS-STARTPTS[v${k}]` + (hasA0 ? `;[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[a${k}]` : '')).join(';') +
+      const fc = segs.map(([a, b], k) => `[0:v]trim=${a}:${b},setpts=PTS-STARTPTS${rot === 90 ? ',transpose=1' : rot === -90 || rot === 270 ? ',transpose=2' : rot === 180 ? ',hflip,vflip' : ''}[v${k}]` + (hasA0 ? `;[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[a${k}]` : '')).join(';') +
         `;${segs.map((_, k) => `[v${k}]` + (hasA0 ? `[a${k}]` : '')).join('')}concat=n=${segs.length}:v=1:a=${hasA0 ? 1 : 0}[v]` + (hasA0 ? '[a]' : '');
       ff(['-i', s.file, '-filter_complex', fc, '-map', '[v]', ...(hasA0 ? ['-map', '[a]'] : []), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', ...(hasA0 ? ['-c:a', 'aac'] : []), joined]);
       s = { ...s, file: joined }; dur = +probe(joined).format.duration; m.start = 0; m.end = dur;
-      notes.push(`${segs.length} plan${segs.length > 1 ? 's' : ''} : ${segs.map(([a, b]) => `${Math.round(a)}–${Math.round(b)} s`).join(', ')}`);
+      notes.push(`${segs.length} plan${segs.length > 1 ? 's' : ''} : ${segs.map(([a, b]) => `${Math.round(a)}–${Math.round(b)} s`).join(', ')}${rot ? ` (image redressée de ${rot}°)` : ''}`);
     }
     if (!Number.isFinite(+m.start) || !Number.isFinite(+m.end)) return { rejected: m.reason || 'pas de moment utilisable' };
     m.start = Math.max(0, Math.min(m.start, dur - 3)); m.end = Math.min(dur, Math.max(m.end, m.start + 4));
