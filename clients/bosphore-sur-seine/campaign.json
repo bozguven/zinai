@@ -696,7 +696,8 @@
         ],
         "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
         "seconds": 15,
-        "status": "queued"
+        "status": "running",
+        "started": "2026-12-17T20:43:43.505Z"
       },
       "needs": [],
       "edited": "chat Ali 2026-12-17"
