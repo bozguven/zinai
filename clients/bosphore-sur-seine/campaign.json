@@ -669,7 +669,7 @@
     {
       "id": "V23",
       "date": "2026-12-18",
-      "time": "18:00",
+      "time": "18:30",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
@@ -683,22 +683,17 @@
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
+      "status": "making",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
           {
-            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV",
-            "start": 3,
-            "end": 14.3
-          },
-          {
-            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov"
           }
         ],
-        "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
+        "hint": "aftermovie Nanna : moments chaleureux et conviviaux (sourires, gens ensemble, la salle), sans aucun verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
-        "status": "done",
+        "status": "queued",
         "music_start": "3:16",
         "started": "2026-12-17T20:55:17.679Z",
         "rotate": -90,
