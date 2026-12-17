@@ -67,7 +67,9 @@ async function claude(content, system, max = 1200) {
   });
   if (!r.ok) throw new Error(`Claude API ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const out = await r.json();
-  return out.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
+  const text = out.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
+  if (!text.trim()) log(`Claude gave no text (stop_reason: ${out.stop_reason})`);
+  return text.trim() ? text : `[vide : ${out.stop_reason}]`;
 }
 const jsonIn = (s) => { const m = s.match(/\{[\s\S]*\}/); return m ? JSON.parse(m[0]) : null; };
 
@@ -204,7 +206,7 @@ Réponds seulement en JSON : {"segments": [[début, fin], ...], "rotate": 0, "ho
 const SYS_IMG = `Tu vérifies des photos pour Instagram (Bosphore sur Seine). Loi Évin : aucune boisson, verre, gobelet, bouteille ou canette visible. Floues ou ratées : à écarter.
 Réponds seulement en JSON : {"keep": [indices des photos à garder, dans le meilleur ordre, la plus forte d'abord], "drop": [{"i": indice, "why": "..."}]}`;
 
-async function pickMoment(src, dur, want, item, dir, withMusic = false) {
+async function pickMoment(src, dur, want, item, dir, withMusic = false, maxSheets = 6) {
   const L = loudness(src, dur);
   if (DRY || !KEY) { // local test only: loudest window
     let best = 0, bi = 0; const n = Math.max(1, Math.round(want / 2));
@@ -213,14 +215,14 @@ async function pickMoment(src, dur, want, item, dir, withMusic = false) {
   }
   const { files, step } = sheets(src, dur, dir);
   const content = [
-    ...files.slice(0, 6).flatMap((f, k) => [{ type: 'text', text: `Planche ${k + 1} (une image toutes les ${step} s, l'heure est écrite en haut à gauche) :` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: jpgB64(f) } }]),
+    ...files.slice(0, maxSheets).flatMap((f, k) => [{ type: 'text', text: `Planche ${k + 1} (une image toutes les ${step} s, l'heure est écrite en haut à gauche) :` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: jpgB64(f) } }]),
     { type: 'text', text: `Durée totale : ${dur.toFixed(1)} s. Volume par bloc de 2 s (dB, du début à la fin) : ${L.map((x) => Math.round(x)).join(', ')}.
 Post : ${item.format} « ${item.title} ». Durée voulue : environ ${want} s (entre ${Math.round(want * 0.7)} et ${Math.round(want * 1.3)}).
 ${withMusic ? "La musique de l'équipe remplace le son : choisis sur l'image seulement.\n" : ''}${item.job?.hint ? `Ce que l'équipe a demandé : ${item.job.hint}` : ''}${item.job?.hook ? `\nHook proposé par ZinAI (garde-le s'il colle au moment) : ${item.job.hook}` : ''}` },
   ];
   let reply = '';
   for (let k = 0; k < 2; k++) {
-    reply = await claude(content, SYS_EDIT, 1200);
+    reply = await claude(k === 0 ? content : content.slice(Math.max(0, content.length - 1 - 2 * 3)), SYS_EDIT, 1200); // 2nd try: last 3 sheets only
     try { const m = jsonIn(reply); if (m) return m; } catch {}
   }
   return { reject: true, reason: `réponse du monteur illisible : ${reply.slice(0, 160)}` };
