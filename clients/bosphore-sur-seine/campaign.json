@@ -1076,7 +1076,7 @@
       "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "queued",
+        "status": "running",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
@@ -1087,7 +1087,8 @@
         ],
         "hint": "DSC_1984 : moments chaleureux et conviviaux, sans verre ni gobelet à l'image ; musique « East Breeze » (Netam Edit) à partir de 3:16",
         "seconds": 15,
-        "music_start": "3:16"
+        "music_start": "3:16",
+        "started": "2026-12-17T21:18:32.794Z"
       },
       "edited": "chat Ali 2026-12-17",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
