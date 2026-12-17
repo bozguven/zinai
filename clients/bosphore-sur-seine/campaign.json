@@ -984,20 +984,29 @@
       "mode": "auto",
       "channel": "instagram",
       "title": "Carrousel stands Baazar pop-up (DIDA, Stéphanie, Mathi)",
-      "caption_fr": "Avant la musique, il y a les mains. Samedi, Istanbul s'installe chez Nanna avec le pop-up Baazar : des artistes et des créateurs, et des ateliers à faire soi-même (broderie, customisation de vos vêtements).\n\nAvec @dida.broderie, @stephanieandresartiste et @mathipinblu.\n\nSamedi 19 décembre · 19h → 2h\nNanna, péniche littéraire, Port de Montebello, 75005 Paris, face à Notre-Dame\nBillets : lien en bio 🌉",
+      "caption_fr": "Avant que le son d'Istanbul prenne la salle, la nuit commence par des mains qui créent.\nAu Baazar pop-up, trois univers à découvrir chez Nanna : @dida.broderie, @stephanieandresartiste et @mathipinblu. Passez de stand en stand, participez aux ateliers de broderie et de customisation de vêtements. 🌙\n\nSamedi 19 décembre · 19h → 2h\nPéniche Nanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "visuals": [],
-      "needs": [
-        "un média (vidéo ou photos)"
-      ],
-      "status": "draft",
+      "needs": [],
+      "status": "making",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "waiting",
-        "sources": [],
+        "status": "queued",
+        "sources": [
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537380202-PHOTO-2026-12-16-14-36-48-UhDQmIYXUUVJ8PsbJj9AyfqbgbMUn8.jpg"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537382040-PHOTO-2026-12-16-14-57-53-ln48GXpm0YvpcccyzbXelqWNLcqcQL.jpg"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537383462-PHOTO-2026-12-16-14-58-09-FV6VfI7skd9UE2JbDPZ3sDnvaYjDvB.jpg"
+          }
+        ],
         "hook": "",
-        "hint": "Une affiche par stand, dans l'ordre : DIDA, Stéphanie, Mathi. Les 3 affiches d'Ali, sans les modifier.",
+        "hint": "Affiches des stands telles quelles, sans modification, une par image",
         "seconds": null
-      }
+      },
+      "edited": "chat Ali 2026-12-17"
     }
   ],
   "account_check": {
