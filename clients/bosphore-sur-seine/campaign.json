@@ -1,7 +1,7 @@
 {
   "client": "bosphore-sur-seine",
   "timezone": "Europe/Paris",
-  "updated": "2026-12-13",
+  "updated": "2026-12-17",
   "event": {
     "n": 2,
     "name": "Bosphore sur Seine #2",
@@ -607,7 +607,7 @@
     {
       "id": "V22",
       "date": "2026-12-17",
-      "time": "18:30",
+      "time": "17:00",
       "channel": "instagram + tiktok + youtube shorts",
       "format": "reel",
       "mode": "auto",
@@ -620,7 +620,12 @@
       ],
       "caption_fr": "Dans deux jours, le son d'Istanbul revient sur la Seine.\nSamedi 19 décembre : Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et le Baazar, chez Nanna, face à Notre-Dame.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
       "status": "approved",
-      "approval": "standing"
+      "approval": "standing",
+      "job": {
+        "sources": []
+      },
+      "needs": [],
+      "edited": "chat Bertuğ 2026-12-17"
     },
     {
       "id": "CD18B",
