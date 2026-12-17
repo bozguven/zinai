@@ -284,7 +284,7 @@ async function make(item, c) {
     const mt = String(job.music_start ?? auds[0]?.start ?? (job.hint || '').match(/(\d{1,2}:\d{2})/)?.[1] ?? 0);
     const musicStart = mt.includes(':') ? mt.split(':').reduce((a, b) => a * 60 + +b, 0) : +mt || 0;
     const want = item.format === 'reel' ? Math.min(job.seconds || 16, Math.max(6, dur)) : Math.min(job.seconds || 12, Math.max(5, dur));
-    let m = s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir, !!music);
+    let m = Array.isArray(job.segments) && job.segments.length ? { segments: job.segments, hook: job.hook || '', rotate: job.rotate || 0 } : s.start != null && s.end != null ? { start: +s.start, end: +s.end, hook: job.hook || '' } : await pickMoment(s.file, dur, want, item, dir, !!music);
     if (!m || m.reject) return { rejected: m?.reason || 'pas de moment utilisable' };
     const rot = +(job.rotate ?? m.rotate ?? 0);
     if (rot && !(Array.isArray(m.segments) && m.segments.length)) m.segments = [[+m.start, +m.end]];
