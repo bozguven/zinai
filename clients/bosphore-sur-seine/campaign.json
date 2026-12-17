@@ -985,12 +985,16 @@
       "channel": "instagram",
       "title": "Carrousel stands Baazar pop-up (DIDA, Stéphanie, Mathi)",
       "caption_fr": "Avant que le son d'Istanbul prenne la salle, la nuit commence par des mains qui créent.\nAu Baazar pop-up, trois univers à découvrir chez Nanna : @dida.broderie, @stephanieandresartiste et @mathipinblu. Passez de stand en stand, participez aux ateliers de broderie et de customisation de vêtements. 🌙\n\nSamedi 19 décembre · 19h → 2h\nPéniche Nanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "visuals": [],
+      "visuals": [
+        "img/z1218yxn-1",
+        "img/z1218yxn-2",
+        "img/z1218yxn-3"
+      ],
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "running",
+        "status": "done",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537380202-PHOTO-2026-12-16-14-36-48-UhDQmIYXUUVJ8PsbJj9AyfqbgbMUn8.jpg"
@@ -1005,9 +1009,14 @@
         "hook": "",
         "hint": "Affiches des stands telles quelles, sans modification, une par image",
         "seconds": null,
-        "started": "2026-12-17T19:57:01.245Z"
+        "started": "2026-12-17T19:57:01.245Z",
+        "done": "2026-12-17T19:57:09.512Z",
+        "notes": [
+          "3 photos"
+        ]
       },
-      "edited": "chat Ali 2026-12-17"
+      "edited": "chat Ali 2026-12-17",
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
     }
   ],
   "account_check": {
