@@ -683,8 +683,23 @@
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "approved",
-      "approval": "standing"
+      "status": "making",
+      "approval": "standing",
+      "job": {
+        "sources": [
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538684687-East_Breeze_Netam_Edit_-AckjfhLc9ps22o32czWPLt8sW3jazd.wav"
+          }
+        ],
+        "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
+        "seconds": 15,
+        "status": "queued"
+      },
+      "needs": [],
+      "edited": "chat Ali 2026-12-17"
     },
     {
       "id": "CD19B",
