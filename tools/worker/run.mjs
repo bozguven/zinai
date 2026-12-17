@@ -71,7 +71,18 @@ async function claude(content, system, max = 1200) {
   if (!text.trim()) log(`Claude gave no text (stop_reason: ${out.stop_reason})`);
   return text.trim() ? text : `[vide : ${out.stop_reason}]`;
 }
-const jsonIn = (s) => { const m = s.match(/\{[\s\S]*\}/); return m ? JSON.parse(m[0]) : null; };
+// the model's JSON can break on a quote inside "reason": fall back to reading the fields one by one
+const jsonIn = (s) => {
+  const m = s.match(/\{[\s\S]*\}?/); if (!m) return null;
+  try { return JSON.parse(m[0]); } catch {}
+  const t = m[0], out = {};
+  const seg = t.match(/"segments"\s*:\s*(\[\s*\[[\d.,\s\[\]]*\]\s*\])/); if (seg) try { out.segments = JSON.parse(seg[1]); } catch {}
+  for (const k of ['start', 'end', 'rotate']) { const v = t.match(new RegExp(`"${k}"\\s*:\\s*(-?[\\d.]+)`)); if (v) out[k] = +v[1]; }
+  for (const k of ['hook', 'reason']) { const v = t.match(new RegExp(`"${k}"\\s*:\\s*"([^"]*)`)); if (v) out[k] = v[1]; }
+  const r = t.match(/"reject"\s*:\s*(true|false)/); out.reject = r ? r[1] === 'true' : false;
+  for (const k of ['keep']) { const v = t.match(new RegExp(`"${k}"\\s*:\\s*(\\[[\\d,\\s]*\\])`)); if (v) try { out[k] = JSON.parse(v[1]); } catch {} }
+  return out.segments || out.start != null || out.reject || out.keep ? out : null;
+};
 
 // ---------- media helpers ----------
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -202,6 +213,7 @@ Règles absolues :
 - Tu peux monter 1 à 4 plans propres (chacun d'au moins 2 s) pour atteindre la durée voulue, si un seul plan sans boisson ne suffit pas. Préfère cela à un reject.
 - Si l'image est couchée (filmée à la verticale mais enregistrée de côté : sol sur un bord gauche ou droit, gens allongés), ajoute "rotate": 90 (à tourner dans le sens des aiguilles d'une montre), -90 (dans l'autre sens) ou 180 (à l'envers). Sinon "rotate": 0.
 - Si l'équipe donne sa propre musique, le son de la caméra est remplacé : ignore le volume, choisis sur l'image (chaleur, sourires, gens ensemble, lumière).
+Pas de guillemets droits (") dans tes textes : utilise « ».
 Réponds seulement en JSON : {"segments": [[début, fin], ...], "rotate": 0, "hook": "...", "reject": false, "reason": "pourquoi ces plans"} ou {"reject": true, "reason": "ce qui pose problème, précisément"}.`;
 const SYS_IMG = `Tu vérifies des photos pour Instagram (Bosphore sur Seine). Loi Évin : aucune boisson, verre, gobelet, bouteille ou canette visible. Floues ou ratées : à écarter.
 Réponds seulement en JSON : {"keep": [indices des photos à garder, dans le meilleur ordre, la plus forte d'abord], "drop": [{"i": indice, "why": "..."}]}`;
