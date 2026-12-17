@@ -1004,13 +1004,15 @@
       "visuals": [
         "img/z1218yxn-1",
         "img/z1218yxn-2",
-        "img/z1218yxn-3"
+        "img/z1218yxn-3",
+        "img/z1218yxn-4",
+        "img/z1218yxn-5"
       ],
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "running",
+        "status": "done",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537380202-PHOTO-2026-12-16-14-36-48-UhDQmIYXUUVJ8PsbJj9AyfqbgbMUn8.jpg"
@@ -1032,9 +1034,9 @@
         "hint": "Affiches des stands telles quelles, sans modification, une par image",
         "seconds": null,
         "started": "2026-12-17T20:29:36.703Z",
-        "done": "2026-12-17T19:57:09.512Z",
+        "done": "2026-12-17T20:29:47.448Z",
         "notes": [
-          "3 photos"
+          "5 photos"
         ]
       },
       "edited": "chat Ali 2026-12-17",
