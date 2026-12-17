@@ -322,20 +322,23 @@
       "format": "post",
       "mode": "auto",
       "title": "Post infos pratiques : horaires, adresse, métro",
-      "visuals": [
-        "img/info1-1"
-      ],
+      "visuals": [],
       "caption_fr": "Tout ce qu'il faut savoir pour samedi 19 décembre.\n19h → 2h, chez Nanna, la péniche du port de Montebello, face à Notre-Dame.\nMétro 10 Maubert-Mutualité · RER B et C Saint-Michel Notre-Dame.\nEnregistrez ce post, et venez écouter Istanbul de l'autre côté de la Seine.\n\nBillets : lien en bio",
-      "status": "making",
-      "approval": "standing",
+      "status": "approved",
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg"
           }
         ],
-        "status": "running",
-        "started": "2026-12-17T20:24:24.340Z"
+        "status": "done",
+        "started": "2026-12-17T20:24:24.340Z",
+        "done": "2026-12-17T20:24:31.427Z",
+        "notes": [
+          "photo écartée : Un verre à boisson orangée (type spritz) est visible à droite, sur la table près des passagers de l'arrière du bateau. Des bouteilles ou verres sont aussi devinables dans le bar éclairé au fond. Cela pose un risque au regard de la loi Évin. L'image est par ailleurs très sombre.",
+          "1 photo"
+        ]
       },
       "needs": [],
       "edited": "chat Ali 2026-12-17"
