@@ -292,6 +292,39 @@
       "at": "2026-12-17T20:19:10.489Z",
       "from": "ZinAI",
       "text": "Ali, j'ai bien reçu la musique « East Breeze », mais aucune vidéo n'est arrivée avec elle, seulement le fichier audio. Je n'ai donc rien programmé. Mettre ce son sur les affiches des stands, déjà publiées ou prévues, donnerait un Reel froid, et ce n'est pas ce que vous voulez.\n\nVoilà ce que je fais dès que les vidéos arrivent :\n- **Le son :** je lance la musique à 3:16, comme vous le demandez.\n- **Les images :** je cherche les moments chaleureux et conviviaux : les sourires, les gens ensemble, la piste. Je laisse de côté tout ce qui montre un verre ou un gobelet.\n- **Le créneau :** je vise le Reel de samedi, pour donner envie le jour même. Vendredi 18h30 reste pour le Reel J-1 « Demain », déjà approuvé. Si les vidéos sont très fortes, je décale l'horaire de samedi pour garder 3 h d'écart avec les stories de 20h.\n\nVous n'avez rien à trier : envoyez-les en vrac, je choisis. Si l'envoi a échoué, pouvez-vous les renvoyer directement dans le chat, comme des fichiers vidéo et non comme un lien WeTransfer ?"
+    },
+    {
+      "id": "nhq2ft0n",
+      "at": "2026-12-17T20:22:53.512Z",
+      "from": "Ali",
+      "text": "",
+      "media": [
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538792692-aftermovie_nanna-uc9VPHVszaigVO0dnZpfJU0YUFsc2q.mov",
+          "name": "aftermovie nanna.mov",
+          "kind": "video"
+        },
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV",
+          "name": "DSC_1984.MOV",
+          "kind": "video"
+        },
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538952169-Espace_bookclub_5_-_Nanna-Zajse5bTKFiK90ZZ2ox3ekeO1XEAXN.jpeg",
+          "name": "Espace bookclub  5 - Nanna.jpeg",
+          "kind": "image"
+        },
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538955930-Espace_bookclub_6_-_Nanna-ZwODESneS4cZSdoCo6gkrDoJunOGx1.jpeg",
+          "name": "Espace bookclub  6 - Nanna.jpeg",
+          "kind": "image"
+        },
+        {
+          "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538964494-Nanna_face_a_Notre-Dame-jBczL8lRgFtV29F1tGW7Uf0klGwkNj.jpeg",
+          "name": "Nanna face à Notre-Dame.jpeg",
+          "kind": "image"
+        }
+      ]
     }
   ]
 }
