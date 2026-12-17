@@ -942,6 +942,31 @@
           "at": "2026-12-15T09:07:17.296Z"
         }
       }
+    },
+    {
+      "id": "Z12196NM",
+      "date": "2026-12-19",
+      "time": "13:00",
+      "format": "post",
+      "mode": "auto",
+      "channel": "instagram",
+      "title": "Post du jour : c'est ce soir chez Nanna",
+      "caption_fr": "Ce soir, Istanbul accoste face à Notre-Dame.\nÀ l'approche du solstice, venez vous retrouver au chaud, entre musique, poésie et stands de créateurs. 🌉\n\nSamedi 19 décembre · 19h → 2h\nNanna, péniche littéraire, Port de Montebello, 75005 Paris\nMétro 10 Maubert-Mutualité · RER B/C Saint-Michel Notre-Dame\nBillets : lien en bio\n\n#BosphoreSurSeine #SoundOfIstanbul",
+      "visuals": [],
+      "needs": [],
+      "status": "making",
+      "made_by": "ZinAI (chat, Ali)",
+      "job": {
+        "status": "queued",
+        "sources": [
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797537084532-PHOTO-2026-12-16-14-36-48-rWZv2VC8sNltca5UbWgrqsqXa909qj.jpg"
+          }
+        ],
+        "hook": "",
+        "hint": "recadrage 4:5 (1080×1350), garder le sujet principal visible ; pas de verre ni de gobelet à l'image",
+        "seconds": null
+      }
     }
   ],
   "account_check": {
