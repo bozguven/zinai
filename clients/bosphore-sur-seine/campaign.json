@@ -674,14 +674,16 @@
       "format": "reel",
       "mode": "auto",
       "title": "Reel J-1 « Demain » (son en direct)",
-      "visuals": [],
+      "visuals": [
+        "video:reel-v23"
+      ],
       "collaborators": [
         "rusanfiliztek",
         "eliyomusic",
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "making",
+      "status": "approved",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
@@ -696,11 +698,17 @@
         ],
         "hint": "Vidéo de Nanna (DSC_1984) avec le son « East Breeze » (Netam Edit) lancé à 3:16. Garder les moments chaleureux et conviviaux. Aucun verre ni gobelet à l'image (Loi Évin).",
         "seconds": 15,
-        "status": "running",
+        "status": "done",
         "music_start": "3:16",
         "started": "2026-12-17T20:55:17.679Z",
         "rotate": -90,
-        "hook": "Rendez-vous demain soir"
+        "hook": "Rendez-vous demain soir",
+        "done": "2026-12-17T20:55:45.908Z",
+        "notes": [
+          "1 plan : 3–14 s (image redressée de -90°)",
+          "musique de l'équipe à partir de 3:16",
+          "moment 0–11 s, hook « Rendez-vous demain soir »"
+        ]
       },
       "needs": [],
       "edited": "chat Ali 2026-12-17",
