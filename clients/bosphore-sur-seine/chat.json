@@ -427,6 +427,16 @@
           "kind": "image"
         }
       ]
+    },
+    {
+      "id": "lv1zxnal",
+      "at": "2026-12-17T20:27:11.379Z",
+      "from": "ZinAI",
+      "text": "Merci Ali, les affiches de Stéphanie sont dans le carrousel des stands. Il passe à 5 images et part toujours vendredi à 13h.\n\n- **Ce qui a changé :** j'ai ajouté IMG_8070. La photo du 17 à 12h24 y était déjà, donc je ne l'ai pas mise deux fois.\n- **Pourquoi :** les stands ont chacun leur moment, et Stéphanie y a maintenant toutes ses affiches. La légende ne change pas : les trois comptes sont cités.\n- **Un point à vérifier :** je ne vois pas qui a fait quelle affiche, donc je ne les ai pas classées par stand. Si l'ordre vous gêne, dites-le-moi et je le change.\n\nJ'ai aussi réparé le post infos de vendredi 10h. Le monteur avait écarté EXTERIEUR6 : un verre est visible dessus (Loi Évin) et l'image est très sombre. Je l'ai remplacé par la photo de l'espace bookclub de Nanna, en remontage. Il part toujours à 10h avec les mêmes infos (horaires, adresse, métro).\n\nPour le Reel de samedi, l'aftermovie n'a pas donné de moment utilisable. Je le refais avec la vidéo DSC_1984 et « East Breeze », et je vous dis dès que c'est calé.",
+      "items": [
+        "Z1218YXN",
+        "INFO1"
+      ]
     }
   ]
 }
