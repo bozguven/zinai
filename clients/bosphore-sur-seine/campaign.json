@@ -970,10 +970,10 @@
         "img/z12196nm-1"
       ],
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "running",
+        "status": "done",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538964494-Nanna_face_a_Notre-Dame-jBczL8lRgFtV29F1tGW7Uf0klGwkNj.jpeg"
@@ -983,7 +983,7 @@
         "hint": "recadrage 4:5 (1080×1350), garder le sujet principal visible ; pas de verre ni de gobelet à l'image",
         "seconds": null,
         "started": "2026-12-17T20:25:55.592Z",
-        "done": "2026-12-17T19:52:01.563Z",
+        "done": "2026-12-17T20:26:03.797Z",
         "notes": [
           "1 photo"
         ]
