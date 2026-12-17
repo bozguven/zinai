@@ -1077,12 +1077,14 @@
       "channel": "instagram + tiktok + youtube shorts",
       "title": "Reel aftermovie Nanna « East Breeze »",
       "caption_fr": "Face à Notre-Dame, la péniche s'illumine, les voix se mêlent, les sourires circulent. Ce soir, le son d'Istanbul se retrouve au chaud, au bord de la Seine. 🌉\n\nSamedi 19 décembre · 19h → 2h\nPéniche Nanna, Port de Montebello, Paris 5e\nBillets : lien en bio",
-      "visuals": [],
+      "visuals": [
+        "video:reel-z1219qlx"
+      ],
       "needs": [],
-      "status": "making",
+      "status": "approved",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
-        "status": "running",
+        "status": "done",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538902403-DSC_1984-1XYH2W5wpFsqSKBmQkYAKyWJNWcQAw.MOV"
@@ -1093,9 +1095,15 @@
         "seconds": 15,
         "music_start": "3:16",
         "started": "2026-12-17T21:00:52.604Z",
-        "error": "réponse du monteur illisible : "
+        "error": "réponse du monteur illisible : ",
+        "done": "2026-12-17T21:01:29.003Z",
+        "notes": [
+          "1 plan : 4–14 s (image redressée de -90°)",
+          "moment 0–10 s, hook « C'est ce soir » (L'image est couchée : le sol est sur le bord gauche et les têtes pointent vers la droite, donc rotation de -90. Une coupe est visible dans la main aux secondes 0 à 2, et peut-être encore à 3. Je commence donc à 4 s et garde un seul plan propre jusqu'à la fin, soit 10,3 s, dans la durée acceptée. Je ne vois aucune boisson sur ce plan. On y voit des gens ensemble dans la lumière chaude rouge de la bibliothèque, avec des gestes et des échanges, ce qui correspond à la demande « chaleureux et convivial ». La musique de l'équipe remplace le son de la caméra, donc je n'ai pas tenu compte du volume. Le hook proposé convient à l'ambiance d'avant-soirée.)"
+        ]
       },
-      "edited": "chat Ali 2026-12-17"
+      "edited": "chat Ali 2026-12-17",
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
     }
   ],
   "account_check": {
