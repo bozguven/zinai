@@ -696,9 +696,9 @@
         ],
         "hint": "Garder l'aftermovie Nanna presque tel quel, au moins 40 s, dans l'ordre du film, avec la séquence d'intro Notre-Dame puis l'arrivée vers Nanna. Musique East Breeze (Netam Edit) à partir de 3:16. Texte à l'écran : titre « Bosphore sur Seine », 19.12, Nanna, bien lisible au début. Ne couper que les plans où un verre, gobelet ou bouteille est visible (Loi Évin).",
         "seconds": 40,
-        "status": "queued",
+        "status": "running",
         "music_start": "3:16",
-        "started": "2026-12-18T06:45:07.291Z",
+        "started": "2026-12-18T06:49:19.019Z",
         "done": "2026-12-17T21:26:00.727Z",
         "segments": [
           [
