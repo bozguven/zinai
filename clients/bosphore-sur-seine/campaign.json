@@ -683,7 +683,7 @@
         "netammusic"
       ],
       "caption_fr": "Demain, 19h. Ruşan Filiztek, Eliyo, NETAM, QOSER, la poésie et les stands du Baazar : la nuit la plus longue de l'année, avec Istanbul, chez Nanna.\n\nSamedi 19 décembre · 19h → 2h\nNanna, Port de Montebello, face à Notre-Dame\nBillets : lien en bio",
-      "status": "making",
+      "status": "draft",
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
       "job": {
         "sources": [
@@ -696,7 +696,7 @@
         ],
         "hint": "Aftermovie Nanna gardé presque tel quel, environ 40 s minimum. Garder impérativement la séquence d'introduction : images de Notre-Dame puis arrivée vers Nanna. Musique East Breeze (Netam Edit) à partir de 3:16. Pas de recoupe en moments choisis : suivre le fil du film. Seuls les plans où un verre ou un gobelet est visible sont écartés (Loi Évin). Titre Bosphore sur Seine bien lisible au début, avec 19.12.2026 et Nanna.",
         "seconds": 40,
-        "status": "running",
+        "status": "failed",
         "music_start": "3:16",
         "started": "2026-12-18T06:42:02.690Z",
         "done": "2026-12-17T21:26:00.727Z",
@@ -720,7 +720,8 @@
           "2 plans : 8–13 s, 19–23 s",
           "musique de l'équipe à partir de 3:16",
           "moment 0–9 s, hook « Chaleur sur la Seine »"
-        ]
+        ],
+        "error": "fetch failed"
       },
       "needs": [],
       "edited": "chat Ali 2026-12-18",
