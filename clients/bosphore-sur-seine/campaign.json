@@ -1059,7 +1059,7 @@
         "img/z1218yxn-5"
       ],
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
         "status": "done",
@@ -1090,7 +1090,16 @@
         ]
       },
       "edited": "chat Ali 2026-12-17",
-      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
+      "attempts": {
+        "instagram_carousel": 1
+      },
+      "published": {
+        "instagram_carousel": {
+          "id": "18104372897085098",
+          "at": "2026-12-18T12:52:48.550Z"
+        }
+      }
     },
     {
       "id": "Z1219QLX",
