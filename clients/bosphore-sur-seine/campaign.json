@@ -1123,7 +1123,7 @@
         "video:reel-z1219qlx"
       ],
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
         "status": "done",
@@ -1147,7 +1147,16 @@
         ]
       },
       "edited": "chat Ali 2026-12-17",
-      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17"
+      "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
+      "attempts": {
+        "instagram_reel": 1
+      },
+      "published": {
+        "instagram_reel": {
+          "id": "18355712818253548",
+          "at": "2026-12-19T15:02:53.475Z"
+        }
+      }
     }
   ],
   "account_check": {
