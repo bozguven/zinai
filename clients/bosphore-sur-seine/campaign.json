@@ -1,7 +1,7 @@
 {
   "client": "bosphore-sur-seine",
   "timezone": "Europe/Paris",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "event": {
     "n": 2,
     "name": "Bosphore sur Seine #2",
@@ -1210,7 +1210,8 @@
       "kind": "image",
       "note": "",
       "from": "Ali",
-      "at": "2026-12-17T20:22:52.161Z"
+      "at": "2026-12-17T20:22:52.161Z",
+      "gone": true
     },
     {
       "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538955930-Espace_bookclub_6_-_Nanna-ZwODESneS4cZSdoCo6gkrDoJunOGx1.jpeg",
