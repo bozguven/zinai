@@ -1021,7 +1021,7 @@
         "img/z12196nm-1"
       ],
       "needs": [],
-      "status": "approved",
+      "status": "published",
       "made_by": "ZinAI (chat, Ali)",
       "job": {
         "status": "done",
@@ -1040,7 +1040,16 @@
         ]
       },
       "approval": "standing approval (18 Nov 2026), made by ZinAI 2026-12-17",
-      "edited": "chat Ali 2026-12-17"
+      "edited": "chat Ali 2026-12-17",
+      "attempts": {
+        "instagram_post": 1
+      },
+      "published": {
+        "instagram_post": {
+          "id": "18126743809959856",
+          "at": "2026-12-19T12:03:21.159Z"
+        }
+      }
     },
     {
       "id": "Z1218YXN",
