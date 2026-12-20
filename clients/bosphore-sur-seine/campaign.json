@@ -1,7 +1,7 @@
 {
   "client": "bosphore-sur-seine",
   "timezone": "Europe/Paris",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "event": {
     "n": 2,
     "name": "Bosphore sur Seine #2",
@@ -1156,6 +1156,33 @@
           "id": "18355712818253548",
           "at": "2026-12-19T15:02:53.475Z"
         }
+      }
+    },
+    {
+      "id": "Z1221S0D",
+      "date": "2026-12-21",
+      "time": "13:00",
+      "format": "carousel",
+      "mode": "auto",
+      "channel": "instagram",
+      "title": "Merci, Nanna face à Notre-Dame",
+      "caption_fr": "Samedi soir, Istanbul a accosté face à Notre-Dame.\nMerci à vous qui êtes montés à bord et qui avez fait de cette péniche un lieu chaleureux.\n\nBosphore sur Seine · Nanna, face à Notre-Dame\nUne autre rive, un même mouvement. 🌙",
+      "visuals": [],
+      "needs": [],
+      "status": "making",
+      "made_by": "ZinAI (tournée du matin)",
+      "job": {
+        "status": "queued",
+        "sources": [
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg"
+          },
+          {
+            "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797538955930-Espace_bookclub_6_-_Nanna-ZwODESneS4cZSdoCo6gkrDoJunOGx1.jpeg"
+          }
+        ],
+        "hook": "",
+        "hint": "Photos du lieu, extérieur puis espace bookclub. Vérifier qu'aucun verre ni bouteille ne se voit sur l'espace bookclub. Si les vraies photos de la soirée arrivent avant demain 13h, je les mets à la place."
       }
     }
   ],
