@@ -1172,7 +1172,7 @@
       "status": "making",
       "made_by": "ZinAI (tournée du matin)",
       "job": {
-        "status": "queued",
+        "status": "running",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg"
@@ -1182,7 +1182,8 @@
           }
         ],
         "hook": "",
-        "hint": "Photos du lieu, extérieur puis espace bookclub. Vérifier qu'aucun verre ni bouteille ne se voit sur l'espace bookclub. Si les vraies photos de la soirée arrivent avant demain 13h, je les mets à la place."
+        "hint": "Photos du lieu, extérieur puis espace bookclub. Vérifier qu'aucun verre ni bouteille ne se voit sur l'espace bookclub. Si les vraies photos de la soirée arrivent avant demain 13h, je les mets à la place.",
+        "started": "2026-12-20T13:45:24.996Z"
       }
     }
   ],
