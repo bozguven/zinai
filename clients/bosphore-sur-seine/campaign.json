@@ -1169,10 +1169,10 @@
       "caption_fr": "Samedi soir, Istanbul a accosté face à Notre-Dame.\nMerci à vous qui êtes montés à bord et qui avez fait de cette péniche un lieu chaleureux.\n\nBosphore sur Seine · Nanna, face à Notre-Dame\nUne autre rive, un même mouvement. 🌙",
       "visuals": [],
       "needs": [],
-      "status": "making",
+      "status": "draft",
       "made_by": "ZinAI (tournée du matin)",
       "job": {
-        "status": "running",
+        "status": "failed",
         "sources": [
           {
             "url": "https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg"
@@ -1183,7 +1183,8 @@
         ],
         "hook": "",
         "hint": "Photos du lieu, extérieur puis espace bookclub. Vérifier qu'aucun verre ni bouteille ne se voit sur l'espace bookclub. Si les vraies photos de la soirée arrivent avant demain 13h, je les mets à la place.",
-        "started": "2026-12-20T13:45:24.996Z"
+        "started": "2026-12-20T13:45:24.996Z",
+        "error": "téléchargement impossible : https://uh8vnkhbfo9bu4av.public.blob.vercel-storage.com/inbox/1797539009833-EXTERIEUR6-9GlyD5yLXvN4bkP9sPdgtnY2ivFRuy.jpeg (curl: (22) The requested URL returned error: 403\n)"
       }
     }
   ],
